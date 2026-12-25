@@ -1,0 +1,12 @@
+{
+  "name": "aura-furniture-website",
+  "private": true,
+  "description": "Static website for Aura Furniture (www.aurafurnitureshop.com) with precompiled Tailwind CSS.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
