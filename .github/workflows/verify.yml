@@ -1,0 +1,44 @@
+name: Website verification
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install Tailwind CLI
+        run: npm ci
+      - name: Verify precompiled CSS is up to date
+        run: |
+          npm run build:css
+          git diff --exit-code assets/styles.css
+      - name: Verify HTML asset integrity and no Play CDN or inline data images
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          html = Path('index.html').read_text(encoding='utf-8')
+          assert 'cdn.tailwindcss.com' not in html, 'Tailwind Play CDN reference found in index.html'
+          assert 'data:image/' not in html, 'Inline data:image base64 payload found in index.html'
+          assert len(html.encode('utf-8')) < 500_000, f'index.html unexpectedly large: {len(html.encode("utf-8"))} bytes'
+
+          refs = sorted(set(re.findall(r'assets/[A-Za-z0-9_./-]+', html)))
+          assert refs, 'No assets/ references found in index.html'
+          missing = [r for r in refs if not Path(r).is_file() or Path(r).stat().st_size == 0]
+          assert not missing, f'Missing or empty assets: {missing}'
+          print(f'Verified {len(refs)} static asset references; index.html = {len(html.encode("utf-8")):,} bytes')
+          PY
