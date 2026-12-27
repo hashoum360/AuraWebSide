@@ -3,8 +3,13 @@
   "private": true,
   "description": "Static website for Aura Furniture (www.aurafurnitureshop.com) with precompiled Tailwind CSS.",
   "scripts": {
+    "start": "node server.js",
+    "build": "echo build",
     "build:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
     "watch:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"
