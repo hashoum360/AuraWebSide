@@ -307,113 +307,59 @@
         </div>
       </div>
 <style>
-#dressing {overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 32% 12%,#fff8ea,transparent 70%),linear-gradient(#c4b5a2 76%,#98846d 76%,#dbc9b1 77%,#eee1ce);direction:ltr;touch-action:pan-y;cursor:grab;user-select:none}
-#dressing:active {cursor:grabbing}
-#dressing .stage {position:absolute;inset:0 0 60px;perspective:1050px}
-#dressing .unit {position:absolute;left:50%;top:50%;width:320px;height:246px;margin:-123px -160px;transform-style:preserve-3d}
-#dressing .unit * {position:absolute;box-sizing:border-box;transform-style:preserve-3d}
-#dressing .wood {background:repeating-linear-gradient(91deg,#fff1 0 1px,transparent 2px 6px,#30150010 8px 9px),linear-gradient(100deg,#42291c,#855d41 47%,#533421);box-shadow:inset 0 0 0 1px #362416}
-#dressing .bay {top:5px;width:101px;height:233px;background:linear-gradient(#ffdc9c,#ab7952 21%,#593a27);box-shadow:inset 0 0 22px #301705}
-#dressing .shelf {width:100%;height:4px;background:#795034;box-shadow:0 3px 7px #30150499,0 -1px #edc499}
-#dressing .door {width:78px;height:238px;top:2px;background-color:#493224;background-image:repeating-linear-gradient(90deg,#1c100979 0 1px,#ffe5b82e 1px 2px,transparent 3px 5px),linear-gradient(110deg,#916848,#503220);box-shadow:inset 0 0 0 1px #26190f;transition:transform .85s ease}
-#dressing .door i {width:3px;height:62px;top:96px;background:linear-gradient(90deg,#84592d,#ffe1a1,#ac8045);box-shadow:1px 2px 3px #231508}
-#dressing .controls {position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
-#dressing button {border:1px solid #fff8;background:#fffcf4ed;color:#253c30;border-radius:24px;min-width:42px;height:42px;font-size:18px;font-weight:bold;cursor:pointer}
-#dressing button:nth-child(2) {background:#193e32;color:white;padding:0 18px;font-size:14px}
-#dressing button:focus-visible {outline:3px solid #b47c32}
-@media(max-width:768px){#dressing {min-height:330px;aspect-ratio:auto}}
-@media(prefers-reduced-motion:reduce){#dressing .door {transition:none}}
+#dressing {position:relative;overflow:hidden;display:grid;align-items:center;background:#c9ae8f;direction:ltr;min-height:0;aspect-ratio:auto}
+#dressing::before {content:"";position:absolute;inset:-30px;background:url(assets/images/walnut.png) center/cover;filter:blur(20px)}
+#dressing .room-view {position:relative;width:100%;aspect-ratio:3/2;touch-action:pan-y;user-select:none;cursor:grab}
+#dressing .room-view:active {cursor:grabbing}
+#dressing .glass-pair {position:absolute;top:7.3%;height:79.3%;display:flex;perspective:1800px}
+#dressing .glass-pair i {width:50%;height:100%;transform-origin:left;transform:rotateY(calc(-1 * var(--swing)));border:clamp(1px,.19vw,3px) solid #382e24;background:linear-gradient(100deg,#fff6e530,transparent 32%,#110e0c29 72%),linear-gradient(90deg,#ffedd51c 9%,transparent 10% 12%,#ffecd312 13% 35%,transparent 36%),#261e1852;box-shadow:inset 0 0 0 1px #d6b69477,2px 2px 6px #190c0340;transition:transform .85s cubic-bezier(.22,.68,.26,1)}
+#dressing .glass-pair i+i {transform-origin:right;transform:rotateY(var(--swing))}
+#dressing .glass-pair i::after {content:"";position:absolute;right:4%;width:3%;height:19%;top:43%;background:linear-gradient(90deg,#654329,#f5dbac,#946c41);box-shadow:1px 2px 3px #0008}
+#dressing .glass-pair i+i::after {right:auto;left:4%}
+#dressing button {position:absolute;left:50%;bottom:2%;transform:translateX(-50%);border:1px solid #ffffff60;background:#143c30f2;color:white;padding:0 1.2rem;min-height:42px;border-radius:30px;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 3px 16px #261c122b}
+#dressing button:focus-visible {outline:3px solid white}
+body.room-visible #floatingQuoteBtn [data-i18n],body.room-visible #backToTopBtn {display:none}
+body.room-visible #floatingQuoteBtn {padding:8px;gap:4px}
+body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
+@media(max-width:900px){#dressing {padding-bottom:48px;background:#e7d7c3}#dressing::before{display:none}#dressing button{bottom:4px;min-height:40px}}
+@media(prefers-reduced-motion:reduce){#dressing .glass-pair i{transition:none}}
 </style>
-<div class="hero-media" id="dressing">
-  <div class="stage" aria-hidden="true"><div class="unit"></div></div>
-  <div class="controls">
-    <button type="button">↶</button><button type="button"></button><button type="button">↷</button>
+<div class="hero-media" id="dressing" style="--swing:84deg">
+  <div class="room-view">
+    <img src="assets/images/walnut.png" alt="دريسنج من خشب الجوز بإضاءة داخلية دافئة" width="1536" height="1024" draggable="false" fetchpriority="high">
+    <div class="glass-pair" style="left:15.4%;width:23.3%"><i></i><i></i></div>
+    <div class="glass-pair" style="left:38.7%;width:23%"><i></i><i></i></div>
+    <div class="glass-pair" style="left:61.7%;width:23.2%"><i></i><i></i></div>
   </div>
+  <button type="button"></button>
 </div>
 <script>
-(() => {
-  const root=document.getElementById('dressing'), unit=root.querySelector('.unit');
-  const [left,toggle,right]=root.querySelectorAll('button');
-  function part(parent,cls,style){
-    const el=document.createElement('div');
-    el.className=cls;
-    el.style.cssText=style;
-    parent.append(el);
-    return el;
-  }
-  part(unit,'','top:245px;left:-22px;width:370px;height:106px;transform-origin:top;transform:translateZ(40px) rotateX(-90deg);background:radial-gradient(#2a160bcc,transparent 72%)');
-  part(unit,'wood','inset:0;transform:translateZ(-32px)');
-  for(const x of [0,106,211,316]){
-    part(unit,'wood','left:'+x+'px;width:64px;height:246px;transform-origin:left;transform:translateZ(32px) rotateY(90deg)');
-    part(unit,'wood','left:'+x+'px;width:4px;height:246px;transform:translateZ(32px)');
-  }
-  for(const y of [0,240]){
-    part(unit,'wood','top:'+y+'px;width:320px;height:64px;transform-origin:top;transform:translateZ(32px) rotateX(-90deg)');
-    part(unit,'wood','top:'+y+'px;width:320px;height:6px;transform:translateZ(32px)');
-  }
-  for(let k=0;k<3;k++){
-    const bay=part(unit,'bay','left:'+(5+k*105)+'px;transform:translateZ(-31px)');
-    for(const y of (k===1?[42,88,134,180]:[42,180])){
-      part(bay,'wood','width:100%;height:60px;top:'+y+'px;transform-origin:top;transform:translateZ(60px) rotateX(-90deg)');
-      part(bay,'shelf','top:'+y+'px;transform:translateZ(60px)');
-      part(bay,'','width:95%;height:2px;left:2%;top:'+(y-40)+'px;background:#ffedbb;box-shadow:0 4px 10px 3px #ffcc71;transform:translateZ(24px)');
-      if(y===42) part(bay,'','left:18px;width:65px;height:27px;top:15px;background:linear-gradient(#b59e83 15%,#806950 17%,#bdab95 22%);transform:translateZ(20px);box-shadow:0 2px 5px #38261a');
-      else if(k===1) for(let j=0;j<3;j++) part(bay,'','left:'+(17+j*2)+'px;width:65px;height:10px;border-radius:4px;top:'+(y-10-j*10)+'px;background:'+['#38483f','#c7aa85','#f3e4ce'][j]+';box-shadow:inset 0 -3px 4px #33221142;transform:translateZ(26px)');
-    }
-    if(k!==1){
-      part(bay,'','top:57px;width:100%;height:3px;background:#cfab70;transform:translateZ(30px)');
-      ['#eee1cd','#b08f6c','#34443e','#857768','#faf0db','#44505c'].forEach((c,i)=>{
-        const x=6+i*14;
-        part(bay,'','left:'+(x+7)+'px;top:56px;height:14px;width:2px;background:#392c21;transform:translateZ(30px)');
-        part(bay,'','left:'+x+'px;top:65px;width:18px;height:'+(k?104-i*3:78+i*3)+'px;background:linear-gradient(90deg,#0005,transparent 42%,#0004),'+c+';border-radius:9px 9px 2px 2px;transform:translateZ('+(30+i)+'px)');
-      });
-    }
-    for(const y of [184,209]){
-      const drawer=part(bay,'wood','width:100%;height:24px;top:'+y+'px;transform:translateZ(60px)');
-      part(drawer,'','left:36px;top:6px;width:28px;height:2px;background:#dfbb79');
-    }
-  }
-  const doors=[0,1,2,3].map(i=>{
-    const door=part(unit,'door','left:'+(2+i*79)+'px;transform-origin:'+(i<2?'left':'right'));
-    if(i===1||i===2) door.style.background='linear-gradient(115deg,#776e62,#ded7c8 36%,#aaa396 40%,#d1c9bb 72%,#82796c)';
-    door.append(document.createElement('i'));
-    door.firstChild.style.left=i%2?'6px':'69px';
-    return door;
-  });
-  let open=true, angle=-16;
-  function labels(){
+(()=>{
+  const root=document.getElementById('dressing'),view=root.querySelector('.room-view'),btn=root.querySelector('button');
+  let open=true,start;
+  function render(){
     const en=document.documentElement.lang==='en';
-    left.ariaLabel=en?'Rotate left':'تدوير لليسار';
-    right.ariaLabel=en?'Rotate right':'تدوير لليمين';
-    toggle.textContent=open?(en?'Close doors':'اقفل الضلف'):(en?'Open doors':'افتح الضلف');
-    toggle.setAttribute('aria-expanded',String(open));
+    root.style.setProperty('--swing',open?'84deg':'0deg');
+    btn.textContent=en?(open?'Close glass doors':'Open glass doors'):(open?'إغلاق الضلف الزجاجية':'فتح الضلف الزجاجية');
+    view.querySelector('img').alt=en?'Walnut dressing wardrobe with warm lighting':'دريسنج من خشب الجوز بإضاءة داخلية دافئة';
   }
-  function draw(){
-    const scale=Math.min(root.clientWidth/505,(root.clientHeight-68)/315);
-    unit.style.transform='scale('+scale+') rotateX(-5deg) rotateY('+angle+'deg)';
-  }
-  function positionDoors(){
-    doors.forEach((door,i)=>{
-      const shift=open?[-2,-73,73,2][i]:0;
-      door.style.transform='translate3d('+shift+'px,0,'+(open?[36,42,42,36][i]:35)+'px) rotateY('+(open?(i<2?-78:78):0)+'deg)';
-    });
-    labels();
-  }
-  toggle.onclick=()=>{open=!open;positionDoors()};
-  function rotate(value){angle=Math.max(-55,Math.min(55,value));draw()}
-  left.onclick=()=>rotate(angle-15);
-  right.onclick=()=>rotate(angle+15);
-  let drag;
-  root.onpointerdown=e=>{
-    if(e.target.closest('button')||!e.isPrimary)return;
-    drag=[e.clientX,angle];
-    root.setPointerCapture(e.pointerId);
+  btn.onclick=()=>{open=!open;render()};
+  view.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    start=e.clientX;
+    view.setPointerCapture(e.pointerId);
   };
-  root.onpointermove=e=>{if(drag&&e.isPrimary)rotate(drag[1]+(e.clientX-drag[0])*.35)};
-  root.onlostpointercapture=()=>{drag=null};
-  new ResizeObserver(draw).observe(root);
-  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  positionDoors();draw();
+  view.onpointercancel=()=>{start=undefined};
+  view.onpointerup=e=>{
+    if(start===undefined||!e.isPrimary)return;
+    const delta=e.clientX-start;
+    start=undefined;
+    open=Math.abs(delta)<12?!open:delta>0;
+    render();
+  };
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new IntersectionObserver(([entry])=>document.body.classList.toggle('room-visible',entry.isIntersecting)).observe(root);
+  render();
 })();
 </script>
     </div>
