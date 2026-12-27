@@ -233,7 +233,29 @@
   "hasMap": "https://www.google.com/maps/search/?api=1&query=31.210389,29.958444"
 }
   </script>
-</head>
+<style>#studio{scroll-margin-top:6rem;padding:clamp(28px,5vw,80px) 5%;background:#faf8f3;color:#183e33}
+.atelier{max-width:1320px;margin:auto;display:grid;grid-template-columns:1.55fr 1fr;gap:4%;align-items:center}
+#studio .stage{position:relative;isolation:isolate;background:linear-gradient(#e3ddd2,#f7f4ed 64%,#ded6c8);border-radius:28px;overflow:hidden}
+#studio .stage:before{content:"";position:absolute;inset:60% 7% 12%;background:radial-gradient(ellipse,#49372850,transparent 68%);z-index:-1}
+#studio canvas,#studio img{width:100%;height:clamp(380px,42vw,620px);object-fit:cover;touch-action:pan-y;cursor:grab}
+#studio canvas:active{cursor:grabbing}
+.studio-mark,.orbit{position:absolute;inset-inline-start:6%;top:5%;font:600 12px system-ui}
+.orbit{top:auto;bottom:5%;display:flex;gap:6px}
+.orbit button{border-radius:30px;background:white;color:#183e33;min-width:46px;height:46px;font-size:18px}
+#studio h2{font-size:clamp(28px,3vw,46px);font-weight:800}
+#studio .options{min-width:0;font-size:14px;line-height:1.8}
+#studio p{color:#58685f}
+#studio label{display:block;margin-top:14px;font-weight:700;min-width:0}
+#studio select,#studio input{display:block;width:100%;accent-color:#204c3a;margin-top:5px}
+#studio select{border-radius:12px;padding:10px;border:1px solid #cec9be;background-color:white;font-weight:500;font-size:16px}
+#studio input{height:26px}
+.finishes,.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#studioWa{display:block;background:#193e33;color:white;text-align:center;font-weight:bold;border-radius:14px;padding:14px;margin:14px 0}
+.more button{text-align:end}
+.more,#checkRoom{text-decoration:underline;text-underline-offset:4px}
+#studio [hidden],#studio.static .explode,#studio.static .orbit{display:none}
+#studio :focus-visible{outline:3px solid #a67636;outline-offset:2px}
+@media(max-width:850px){.atelier{grid-template-columns:100%;gap:20px}#studio canvas,#studio img{height:clamp(300px,80vw,440px)}}</style></head>
 <body class="antialiased selection:bg-aura-orange/20 selection:text-aura-green">
   <div id="scrollProgress" aria-hidden="true"></div>
 
@@ -303,6 +325,7 @@
         <p class="hero-description" data-i18n="heroDesc">نصمّم ونصنّع أثاثًا حسب مقاساتك، بخامات وألوان تختارها لتناسب مساحتك.</p>
         <div class="hero-actions">
           <a href="#collection" class="hero-primary" data-i18n="heroCtaPrimary">تصفح المجموعات</a>
+          <a href="#studio" class="hero-secondary" id="heroStudio"></a>
           <a href="#showroom" class="hero-secondary" data-i18n="heroCtaSecondary">زر معرض سموحة</a>
         </div>
       </div>
@@ -391,7 +414,38 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     </div>
   </section>
 
-  <section id="collection" class="py-16 sm:py-20">
+  <section id="studio" aria-labelledby="studio-title">
+  <div class="atelier">
+    <div class="stage">
+      <div class="studio-mark">A U R A　 /　 3D</div>
+      <canvas tabindex="0" aria-label="تدوير النموذج"></canvas>
+      <img hidden loading="lazy" alt="">
+      <div class="orbit" dir="ltr">
+        <button data-turn="-1">↶</button><button data-turn="0">360°</button><button data-turn="1">↷</button>
+      </div>
+    </div>
+    <div class="options">
+      <h2 id="studio-title" data-copy="صمّم ركنك|Design your space"></h2>
+      <p id="studio-note"></p>
+      <label><span data-copy="موديل للإلهام|Reference model"></span><select id="modelRef"></select></label>
+      <div class="finishes">
+        <label><span data-copy="القماش|Fabric"></span><select id="fabricsPick"></select></label>
+        <label><span data-copy="الخشب|Wood"></span><select id="woodsPick"></select></label>
+      </div>
+      <label><span data-copy="العرض المقترح|Proposed width"></span> <output id="spanValue" for="spanPick"></output>
+        <input id="spanPick" type="range" min="180" max="320" step="5" value="240">
+      </label>
+      <label class="explode"><input type="checkbox" id="roomPick" style="display:inline-block;width:20px;height:20px;vertical-align:middle"> <span data-copy="اعرضها مع السجادة والطاولات|Show rug and tables"></span></label>
+      <label class="explode"><span data-copy="فصل الوسائد|Lift cushions"></span>
+        <input id="liftPick" type="range" min="0" max="100" value="0">
+      </label>
+      <a href="#planner-faq" id="checkRoom"></a>
+      <a id="studioWa" target="_blank" rel="noopener noreferrer" data-copy="اطلب تسعير التصميم عبر واتساب|Get a quote on WhatsApp"></a>
+      <div class="more"><a href="#materials" data-copy="دليل الخامات|Material library"></a><button id="refDetails" data-copy="صورة الموديل وتفاصيله|Model photo and details"></button></div>
+    </div>
+  </div>
+</section>
+<section id="collection" class="py-16 sm:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col gap-6 mb-8">
         <div>
@@ -466,7 +520,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-aura-orange" data-i18n="roomEyebrow">غرف متكاملة • Shop the Room</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-aura-green mt-1" data-i18n="roomTitle">تسوّق الغرفة بالكامل بنقرة واحدة</h2>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-aura-green mt-1" data-i18n="roomTitle">تسوّق الغرفة بالكامل بنقرة واحدة</h2><a href="#studio" class="hero-secondary" id="roomStudio"></a>
           <p class="text-sm text-aura-muted mt-2 max-w-2xl" data-i18n="roomSubtitle">
             اضغط على أي نقطة مضيئة داخل مشهد الغرفة لمعاينة القطعة، أو أضف طقم الغرفة بالكامل إلى قائمة الاستفسار لطلب عرض سعر متكامل.
           </p>
@@ -529,7 +583,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-aura-orange" data-i18n="matEyebrow">Bespoke Material Studio</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-aura-green mt-1" data-i18n="matTitle">Fabric, Wood &amp; Hardware Swatch Books</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-aura-green mt-1" data-i18n="matTitle">Fabric, Wood &amp; Hardware Swatch Books</h2><a href="#studio" class="hero-secondary" id="materialsStudio"></a>
           <p class="text-sm text-aura-muted mt-2 max-w-2xl" data-i18n="matSubtitle">
             Select a swatch from each book to build your bespoke finish palette and send your exact combination straight to our showroom on WhatsApp.
           </p>
@@ -635,7 +689,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
       <!-- Interactive Space & Dimension Fit Calculator -->
       <div class="lg:col-span-6 bg-aura-cream rounded-2xl p-6 sm:p-7 border border-aura-sand shadow-sm">
         <span class="text-xs font-bold uppercase tracking-widest text-aura-orange" data-i18n="calcEyebrow">أداة تفاعلية للمقاسات</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-aura-green mt-1 mb-2" data-i18n="calcTitle">حاسبة ملاءمة المساحة والقطع</h2>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-aura-green mt-1 mb-2" data-i18n="calcTitle">حاسبة ملاءمة المساحة والقطع</h2><a href="#studio" class="hero-secondary" id="planStudio"></a><p id="studioFit" class="text-sm my-3"></p>
         <p class="text-xs sm:text-sm text-aura-muted mb-5" data-i18n="calcDesc">
           أدخل أبعاد الغرفة أو المساحة المتاحة بالمتر لتحصل على توصية فورية بالمقاسات المناسبة ومسارات الحركة المريحة قبل التفصيل أو الشراء.
         </p>
@@ -974,7 +1028,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
           <span id="modalCode" class="px-2.5 py-0.5 rounded-md bg-aura-sand text-aura-green text-xs font-extrabold" dir="ltr"></span>
         </div>
         <h3 id="modalTitle" class="text-xl font-extrabold text-aura-green mt-1 mb-2"></h3>
-        <p id="modalDesc" class="text-sm text-aura-muted leading-relaxed mb-3"></p>
+        <a href="#studio" class="hero-secondary" id="modalStudio"></a><p id="modalDesc" class="text-sm text-aura-muted leading-relaxed mb-3"></p>
         <div id="modalSpecs" class="flex flex-wrap gap-2 mb-4"></div>
 
         <!-- Live Finish & Swatch Preview inside Modal -->
@@ -3172,6 +3226,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     }
 
     function populateModal(item) {
+      document.getElementById('modalStudio').hidden = !['sofas','corners'].includes(item.category);
       const dict = I18N[currentLang];
       const title = currentLang === 'ar' ? item.title_ar : item.title_en;
       const desc = currentLang === 'ar' ? item.desc_ar : item.desc_en;
@@ -4010,5 +4065,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     };
 
   </script>
+<script src="assets/saql.js"></script>
+<script src="assets/studio.js"></script>
 </body>
 </html>
