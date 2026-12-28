@@ -72,8 +72,8 @@ $('copy').onclick=async()=>{
 };
 $('download').onclick=()=>{
  const link=document.createElement('a');
- link.href=URL.createObjectURL(new Blob(['\ufeff',$('draft').value],{type:'text/plain;charset=utf-8'}));
- link.download='Aradina-RFQ.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1200);
+ link.href='data:text/plain;charset=utf-8,'+encodeURIComponent('\ufeff'+$('draft').value);
+ link.download='Aradina-RFQ.txt';link.click();
 };
 const scene=$('product'),poster=$('fallback'),host=$('showcase');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
