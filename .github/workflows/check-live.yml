@@ -63,6 +63,14 @@ jobs:
               page.wait_for_function("()=>window.auraScenes.wardrobe && window.auraScenes.wardrobe.parts.some(p=>p.id.startsWith('glass_'))")
               if not webgl:
                   page.locator('#nativeHero img').evaluate('i=>i.decode()')
+              page.click('#liftHero')
+              assert page.locator('#liftHero').get_attribute('aria-pressed')=='true'
+              if not webgl:
+                  page.locator('#nativeHero img').evaluate('i=>i.decode()')
+                  assert page.locator('#nativeHero img').get_attribute('src')=='generated/wardrobe-open.png'
+              page.click('#liftHero')
+              assert page.locator('#liftHero').get_attribute('aria-pressed')=='false'
+              print("PASS wardrobe open and close in Firefox")
               assert not errors,errors
               print("PASS Firefox 1360x768, WebGL:",webgl,"Poster loaded")
               browser.close()
