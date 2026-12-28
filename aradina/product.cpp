@@ -26,10 +26,10 @@ struct Garden {
                 int count=std::max(5,int(radius(lat)*27+.5));
                 double da=remainder(a-(row%2)*pi/count-row*.022,tau/count)*radius(lat);
                 double dy=(t-lat)*.92;
-                bump+=.042*exp(-da*da/.0024-dy*dy/.0048);
+                bump+=.036*exp(-da*da/.0021-dy*dy/.0044);
             }
         }
-        double ripple=.009*sin(5*a+.4)+.006*sin(8*a-t*2)+.002*sin(39*a+8*t);
+        double ripple=.009*sin(5*a+.4)+.006*sin(8*a-t*2)+.001*sin(24*a+8*t);
         double rr=r*(1+ripple)-bump*cos(t);
         return {rr*sin(a),y-bump*sin(t),rr*cos(a)};
     }
@@ -43,7 +43,7 @@ struct Garden {
             for(int j=0;j<count;j++){
                 double a=tau*(j+.5*(row%2))/count+row*.022;
                 V normal={cos(lat)*sin(a),sin(lat),cos(lat)*cos(a)};
-                V center=peel(a,lat)+normal*.013;
+                V center=peel(a,lat)+normal*.011;
                 V right={cos(a),0,-sin(a)},up=normal.cross(right);
                 s.patch(id("seed").c_str(),7,6,(row+j)%3?0xffbd58:0xe89239,.39,0,{},{},{0,1,0},0,
                     [=](double u,double v){
@@ -54,19 +54,20 @@ struct Garden {
             }
         }
         // A raised calyx reveals the recessed crown without breaking the fruit.
-        for(int i=0;i<12;i++){
-            double a=i*2.40,bend=.15+.37*(.5+.5*cos(4.2*i)),length=.52+.27*(.5+.5*sin(2.7*i));
-            s.patch(id("leaf").c_str(),12,22,i%3?0x447e24:0x67972b,.69,0,{},{.11,.265,0},{0,1,0},0,
+        for(int i=0;i<10;i++){
+            double a=i*2.40,bend=.13+.21*(.5+.5*cos(4.2*i)),length=.53+.21*(.5+.5*sin(2.7*i));
+            s.patch(id("leaf").c_str(),20,26,i%3?0x357123:0x5f9324,.69,0,{},{.11,.265,0},{0,1,0},0,
               [=](double u,double v){
                 double z=(u*2-1),w=(.004+.157*pow(sin(pi*v),.76))*(1+.055*sin(v*62));
-                double y=.793+.077*sin(pi*v)+(.18-bend)*v*v+.047*z*z*sin(v*pi)+.018*cos(v*11+a)*v;
-                double r=.028+length*v;
+                double crease=.015*exp(-z*z*72)+.006*sin(29*v-5*fabs(z))+.031*z*z;
+                double y=.774+(.075+crease)*sin(pi*v)+(.055-bend)*v*v+.021*cos(v*11+a)*v;
+                double r=.012+length*v;
                 return tilt({r*sin(a)+z*w*cos(a),y,r*cos(a)-z*w*sin(a)});
               });
         }
         s.patch("stem",16,12,0x467628,.77,0,{},{.11,.265,0},{0,1,0},0,
           [](double u,double v){
-            double r=.044-.019*v;
+            double r=.048-.023*v;
             return tilt({r*sin(tau*u)-.12*v*v,.741+.314*v,r*cos(tau*u)+v*.043});
           });
     }

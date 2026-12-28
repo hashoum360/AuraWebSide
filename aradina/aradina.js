@@ -17,6 +17,7 @@ function kilos(n){return n.toLocaleString('en-US')+' '+tr('كجم','kg');}
 function redraw(){
  try{localStorage.setItem(lineKey,JSON.stringify(basket));}catch{}
  $('count').textContent=basket.length;
+ $('added').textContent='';
  $('requestTotal').textContent=kilos(total());
  $('lines').replaceChildren();
  $('empty').hidden=!!basket.length;
@@ -87,6 +88,24 @@ const cards={
  strawberry:['اذكر الحجم المطلوب، والوزن الصافي للعبوة، وهل تحتاج الثمار كاملة أم مقطعة.','Specify fruit size, pack weight and whether you require whole or sliced fruit.'],
  broccoli:['حدّد إن كنت تحتاج رؤوسًا كاملة أم زهرات منفصلة، ومقاس الزهرة ووزن الكرتونة.','Specify whole heads or individual florets, the preferred floret size and net carton weight.']
 };
+let hoverFrame=0, tiltX=0, tiltY=0, goalX=0, goalY=0, pointer=null;
+function stopTilt(){
+ cancelAnimationFrame(hoverFrame);
+ hoverFrame=tiltX=tiltY=goalX=goalY=0;
+}
+function track(x,y){
+ goalX=x;goalY=y;
+ if(!visible||reduce.matches||!view||hoverFrame)return;
+ function follow(){
+   hoverFrame=0;
+   if(!view||!visible||reduce.matches){stopTilt();return;}
+   tiltX+=(goalX-tiltX)*.23;tiltY+=(goalY-tiltY)*.23;
+   if(Math.abs(tiltX-goalX)+Math.abs(tiltY-goalY)>.007)hoverFrame=requestAnimationFrame(follow);
+   else{tiltX=goalX;tiltY=goalY;}
+   draw();
+ }
+ hoverFrame=requestAnimationFrame(follow);
+}
 function buttons(){
  const open=target===1;
  $('reveal').textContent=greens()?(open?tr('اجمع الزهرات','Reassemble'):tr('افصل الزهرات','Separate florets')):(open?tr('أعد التاج','Restore crown'):tr('ارفع التاج','Lift crown'));
@@ -109,7 +128,8 @@ function fallback(){
 function draw(){
  if(!view||!visible)return;
  try{
-   view.draw({yaw,pitch:greens() ? .37:.22,distance:greens()?4.12:3.58,progress});
+   view.draw({yaw:yaw+.082*tiltX,pitch:(greens() ? .37:.22)+.064*tiltY,
+     distance:greens()?4.12:3.58,progress,lightX:tiltX,lightY:tiltY});
    poster.hidden=true;
  }catch{view.dispose();view=null;disabled=true;fallback();}
 }
@@ -121,6 +141,7 @@ function mount(){
  }catch{view=null;disabled=true;fallback();}
 }
 function reset(){
+ stopTilt();pointer=null;
  cancelAnimationFrame(frame);progress=target=0;yaw=greens() ? .33:-.16;
  buttons();if(view)draw();else fallback();
 }
@@ -138,18 +159,36 @@ function choose(key){
 $('reveal').onclick=()=>{
  target=1-target;buttons();cancelAnimationFrame(frame);
  if(!view){progress=target;fallback();return;}
+ if(reduce.matches){progress=target;draw();return;}
  const start=performance.now(),from=progress;
  function animate(t){
    const k=reduce.matches||!visible?1:Math.max(0,Math.min(1,(t-start)/610));
    progress=from+(target-from)*k*k*(3-2*k);draw();
-   if(k<1)frame=requestAnimationFrame(animate);
+   if(k<1&&view)frame=requestAnimationFrame(animate);
  }
  animate(start);
 };
 $('reset').onclick=reset;
-scene.onpointerdown=e=>{startX=e.clientX;scene.setPointerCapture(e.pointerId);};
-scene.onpointermove=e=>{if(startX!=null&&Math.abs(e.clientX-startX)>2){yaw+=(e.clientX-startX)*.012;startX=e.clientX;draw();}};
-scene.onlostpointercapture=scene.onpointercancel=()=>startX=null;
+scene.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ pointer=e.pointerId;startX=e.clientX;scene.setPointerCapture(pointer);track(0,0);
+};
+scene.onpointermove=e=>{
+ if(!e.isPrimary)return;
+ if(pointer!==null){
+   if(pointer!==e.pointerId||Math.abs(e.clientX-startX)<4)return;
+   yaw+=(e.clientX-startX)*.012;startX=e.clientX;draw();return;
+ }
+ if(e.pointerType==='mouse'){
+   const r=scene.getBoundingClientRect();
+   track(2*(e.clientX-r.left)/r.width-1,2*(e.clientY-r.top)/r.height-1);
+ }
+};
+scene.onlostpointercapture=scene.onpointercancel=e=>{
+ if(pointer===e.pointerId){pointer=null;startX=null;track(0,0);}
+};
+scene.onpointerleave=()=>track(0,0);
+reduce.addEventListener('change',()=>{stopTilt();cancelAnimationFrame(frame);progress=target;draw();});
 scene.onkeydown=e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){yaw+=e.key==='ArrowLeft'?-.24:.24;draw();}
  else if(e.key===' ')$('reveal').click();
@@ -159,7 +198,7 @@ scene.onkeydown=e=>{
 };
 scene.addEventListener('webglcontextlost',()=>{disabled=true;view=null;fallback();});
 addEventListener('resize',draw);
-if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;draw();}).observe(host);
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(!visible)stopTilt();draw();}).observe(host);
 document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>choose(b.dataset.pick));
 function details(k){
  detailCrop=k;
@@ -175,12 +214,14 @@ $('add').onsubmit=e=>{
  if(!add(detailCrop,$('mode').value,$('amount').valueAsNumber)){
    $('amount').setCustomValidity(tr('راجع الكمية الإجمالية','Check the total quantity'));$('amount').reportValidity();return;
  }
+ $('added').textContent=label(detailCrop)+' · '+kilos($('amount').valueAsNumber)+' · '+tr('أُضيف إلى طلب التصدير','Added to the export inquiry');
  $('detail').close();location.hash='request';$('request').scrollIntoView();
 };
 const translated=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent]);
 function language(lang){
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelector('.picker').setAttribute('aria-label',tr('المحصول','Crop'));
  $('draft').setAttribute('aria-label',tr('ملخص الطلب','Inquiry summary'));
  document.title=tr('أراضينا | تصدير الفراولة والبروكلي من مصر','Aradina | Egyptian strawberry & broccoli exports');
  $('language').textContent=tr('EN','عربي');

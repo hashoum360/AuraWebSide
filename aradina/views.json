@@ -2,9 +2,9 @@
   "hero": {
     "size": [
       1080,
-      1020
+      946
     ],
-    "distance": 3.31,
+    "distance": 3.58,
     "pitch": 0.22,
     "yaw": -0.16
   },
@@ -19,12 +19,12 @@
   },
   "crown": {
     "size": [
-      720,
-      720
+      1080,
+      946
     ],
-    "distance": 3.91,
-    "pitch": 0.27,
-    "yaw": 0.26,
+    "distance": 3.58,
+    "pitch": 0.22,
+    "yaw": -0.16,
     "progress": 1
   }
 }

@@ -54,6 +54,8 @@ with tempfile.TemporaryDirectory(dir=root) as d:
 (out/'greens.js').write_text('window.ARADINA_GREENS='+encode(greens)+';\n',encoding='utf8')
 (out/'scene.js').write_text('window.SAQL_SCENE='+encode(data)+';\n',encoding='utf8')
 report=dict(input=source.name,compiler=Path(cxx).name,build=data['build'],parts=sorted(ids),vertices=vertices,triangles=triangles)
+report['saql_reference']='https://github.com/hashoum360/aradina/tree/715e24f06557063901eadf69426509caae95fe5c/3d/skill'
+report['models']={'strawberry':data['build'],'broccoli':greens['build']}
 report['assets']=assets
 report['sources']={k:digest((root/k).read_bytes()) for k in ['product.cpp','views.json','engine/saql.hpp','engine/render.cpp','engine/viewer.js','native.py','build.py','generated/scene.js','generated/greens.js','greens.json','index.html','aradina.js','styles.css'] if (root/k).is_file()}
 (out/'build.json').write_text(json.dumps(report,indent=2),encoding='utf8')

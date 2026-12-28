@@ -30,7 +30,7 @@
 <div class="sceneTag"><span id="index">01</span> / 02</div>
 <button id="reset" aria-label="إعادة زاوية العرض" title="إعادة زاوية العرض">↺</button>
 <img src="generated/hero.png" id="fallback" data-saql-view="hero" alt="فراولة مصرية">
-<canvas id="product" tabindex="0" hidden></canvas>
+<canvas id="product" aria-keyshortcuts="ArrowLeft ArrowRight Space R" tabindex="0" hidden></canvas>
 <div class="sceneControls"><button id="reveal" type="button"></button><span id="dragHint"></span></div>
 </div>
 <div class="picker" role="group" aria-label="المحصول">
@@ -58,7 +58,7 @@
 <a class="textLink" href="#produce" data-en="+ Add another product">+ أضف محصولًا</a>
 </div>
 <form id="order">
-<div id="lines"></div>
+<span id="added" class="sr-only" role="status"></span><div id="lines"></div>
 <a href="#produce" id="empty" data-en="Choose a product and quantity to start">اختر المحصول والكمية للبدء</a>
 <div id="total"><span data-en="Total weight">إجمالي الوزن</span><strong id="requestTotal" aria-live="polite"></strong></div>
 <div class="fields">

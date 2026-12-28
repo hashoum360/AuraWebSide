@@ -69,7 +69,7 @@ Pixel light(V p,V n,V eye,const Surface &m,double ao,double tint){
         }
         diff*=.46+1.71*exp(-5.8*d);
     }
-    if(m.rough<.38)diff*=.93+.038*cos(p.x*256+p.y*451)+.038*sin(p.z*469+p.y*242);
+    if(m.rough<.38)diff*=.98+.037*cos(177*p.x+138*p.z+7*sin(p.y*35))*sin(194*p.y-28*p.x);
     double gloss=pow(sat(dot(r,key)),4+112*pow(1-m.rough,2));
     double edge=pow(sat(dot(r,V{.8,.46,-.39}.unit())),3+46*pow(1-m.rough,2));
     double spec=(.26+.15*r.y+(5*gloss*vis+2.25*edge)*(1-.78*m.rough))*(.4+.6*ao);

@@ -24,7 +24,7 @@ window.saql = function(canvas, scene=window.SAQL_SCENE) {
   ].join("\n"));
   shader(gl.FRAGMENT_SHADER,[
     "in vec3 obj;in vec3 N; in vec3 V; out vec4 frag;",
-    "uniform vec3 base; uniform float rough,metal;",
+    "uniform vec3 base; uniform float rough,metal,lightX,lightY,lift;",
     "float buds(vec3 p){",
     " vec3 cell=floor(p), f=fract(p); float d=2.;",
     " for(int i=0;i<8;++i){",
@@ -39,22 +39,29 @@ window.saql = function(canvas, scene=window.SAQL_SCENE) {
     " vec3 n=normalize(gl_FrontFacing?N:-N), v=normalize(V), r=reflect(-v,n);",
     " vec3 albedo=pow(base,vec3(2.2));",
     " if(rough>.88){float b=buds(obj*40.);albedo*=vec3(.38,.46,.47)+b*vec3(1.96,1.71,1.28);}",
-    " if(rough<.38){albedo*=vec3(1.02,.76,.72)*(.97+.04*cos(obj.x*278.+obj.y*454.)+.05*sin(obj.z*598.+obj.y*217.));}",
-    " float key=max(0.,dot(n,normalize(vec3(-.7,1.,.6))));",
+    " float height=dot(obj,vec3(.3523,.9359,0.));",
+    " if(rough<.38){",
+    "   float grain=cos(177.*obj.x+138.*obj.z+7.*sin(obj.y*35.))*sin(194.*obj.y-28.*obj.x);",
+    "   float shade=(1.-lift)*smoothstep(.56,.81,height);",
+    "   albedo*=vec3(1.035,.70,.67)*(1.+.037*grain-.32*shade);",
+    " }",
+    " if(rough>.68 && rough<.7)albedo*=.66+.53*smoothstep(.09,.66,length(obj-height*vec3(.3523,.9359,0.)));",
+    " float key=max(0.,dot(n,normalize(vec3(-.7+.2*lightX,1.-.16*lightY,.6))));",
     " float fill=.45+.14*n.y+.075*n.x;",
-    " float band=pow(max(0.,dot(r,normalize(vec3(-.7,.85,.45)))),mix(95.,3.,rough));",
+    " float band=pow(max(0.,dot(r,normalize(vec3(-.7+.2*lightX,.85-.16*lightY,.45)))),mix(95.,3.,rough));",
     " float rim=pow(max(0.,dot(r,normalize(vec3(.86,.3,-.4)))),mix(44.,2.,rough));",
     " vec3 f0=mix(vec3(.042),albedo,metal);",
     " vec3 F=f0+(1.-f0)*pow(1.-clamp(dot(n,v),0.,1.),5.);",
     " vec3 c=albedo*(1.-metal)*(fill+1.1*key)+F*(.25+.18*r.y+(5.*band+2.*rim)*(1.-.78*rough));",
-    " if(rough>.88)c=mix(c,albedo*(fill+1.38*key)*(.94+.2*n.y),.89);",
+    " if(rough>.88)c=mix(c,albedo*(fill+1.32*key)*(.90+.24*n.y),.89);",
+    " if(rough>.71 && rough<.79 && obj.y<.4)c*=1.-.38*smoothstep(-.52,.19,obj.y)*(1.-lift*.62);",
     " frag=vec4(pow(max(c,vec3(0.))/(1.+.32*max(c,vec3(0.))),vec3(1./2.2)),1.);",
     "}"
   ].join("\n"));
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   const u={};
-  for(const k of "pivot travel axis angle t yaw pitch distanceZ aspect base rough metal".split(" "))
+  for(const k of "pivot travel axis angle t yaw pitch distanceZ aspect base rough metal lightX lightY lift".split(" "))
     u[k]=gl.getUniformLocation(program,k);
   const meshes=scene.parts.map(p=>{
     const vao=gl.createVertexArray();gl.bindVertexArray(vao);
@@ -70,7 +77,7 @@ window.saql = function(canvas, scene=window.SAQL_SCENE) {
     return {p,vao,vb,ib};
   });
   let draws=0;
-  function draw({yaw=0,pitch=0,distance=4,progress=0,parts={},colors={}}={}){
+  function draw({yaw=0,pitch=0,distance=4,progress=0,lightX=0,lightY=0,parts={},colors={}}={}){
     const dpr=Math.min(2,window.devicePixelRatio||1);
     const w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
@@ -78,6 +85,7 @@ window.saql = function(canvas, scene=window.SAQL_SCENE) {
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(u.aspect,w/h);gl.uniform1f(u.distanceZ,distance);
     gl.uniform1f(u.yaw,yaw);gl.uniform1f(u.pitch,pitch);
+    gl.uniform1f(u.lightX,lightX);gl.uniform1f(u.lightY,lightY);gl.uniform1f(u.lift,progress);
     for(const {p,vao} of meshes){
       gl.bindVertexArray(vao);
       for(const k of ["axis","pivot","travel"]) gl.uniform3fv(u[k],p[k]);

@@ -24,3 +24,11 @@ The renderer and browser viewer are adapted from [SAQL](https://github.com/Pytho
 ## Before accepting inquiries
 
 Set salesEmail in aradina.js to a verified business address to enable the mail client link. Currently users can copy or download their request. Nothing is transmitted automatically. Only crop selections, format and quantities are saved in local storage. Requested formats and quantities remain subject to availability. Confirm contact details, the English name and product specifications before publishing.
+
+## Reference and visual review
+
+[The supplied SAQL skill](https://github.com/hashoum360/aradina/tree/715e24f06557063901eadf69426509caae95fe5c/3d/skill) and its [studio guide](https://github.com/hashoum360/aradina/blob/715e24f06557063901eadf69426509caae95fe5c/3d/skill/references/studio-polish.md) are the reference for this build. The original audit.py, verify.py and engine/saql.hpp remain unchanged. The project extends build.py and native.py to render two independent meshes and adapts both renderers to the crops.
+
+Run `python3 review.py` after the regular tests. An optional argument points to an extracted earlier Aradina index.html for a side-by-side comparison. The workflow compares against the site from commit a4a2e4601c1e8895b803bd8d16379a9dcf2f6add. Review captures and frame timings live in ../previews/review, outside the web root. Measurements are for headless Chromium in CI. The 390 px tests simulate a mobile viewport.
+
+Run `python3 verify.py` from this folder to regenerate generated/browser.json. Inspect generated/build.json for the source and image hashes.
