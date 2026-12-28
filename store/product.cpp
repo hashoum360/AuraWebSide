@@ -20,8 +20,10 @@ struct Workshop {
         bool soft=finish=="fabric"||finish=="accent", brass=finish=="brass";
         unsigned rgb=finish=="fabric"?fabric:finish=="wood"?wood:brass?hardware:
                      finish=="strip"?0xffdc97:finish=="bronze"?0x392b23:finish=="ink"?0x233932:finish=="linen"?0xf4ebdb:accent;
+        bool pillow=finish=="accent" && lift>.3;
         auto edge=[&](double t,double a){
             // Concentrate samples on the rounded ends, keeping flat panels planar.
+            if(pillow)return a*(2*t-1);
             if(!soft)return (t<.25?-a+r*t*4:t>.75?a-r*(1-t)*4:(t-.5)*4*(a-r));
             if(t<.375)return -a+r*t/.375;
             if(t>.625)return a-r*(1-t)/.375;
@@ -30,7 +32,7 @@ struct Workshop {
         for(int axis=0;axis<3;++axis)for(int sign:{-1,1}){
             int b=(axis+1)%3,c=(axis+2)%3;
             std::string id=finish+"_"+std::to_string(serial++);
-            int steps=soft?8:4;
+            int steps=pillow?16:soft?8:4;
             scene.patch(id.c_str(),steps,steps,rgb,soft?.91:brass?.23:.49,brass?.77:finish=="bronze"?.52:0,
                 swing?hinge:offset+at*scale,{0,lift*scale,0},swing?V{0,1,0}:V{1,0,0},swing,[&](double u,double v){
                     double p[3],core[3],d[3],length=0;
@@ -40,16 +42,38 @@ struct Workshop {
                         d[i]=p[i]-core[i];length+=d[i]*d[i];
                     }
                     for(int i=0;i<3;i++)p[i]=core[i]+r*d[i]/sqrt(length);
-                    if(soft){
-                        double bulge=1;
-                        for(int i:{b,c})bulge*=1-p[i]*p[i]/(h[i]*h[i]);
-                        p[axis]+=sign*.116*r*bulge;
+                    if(pillow){
+                        // Rounded square, closed continuously across the six patches.
+                        double q[3]={};
+                        q[axis]=sign;q[b]=sign*(u*2-1);q[c]=v*2-1;
+                        double d=pow(pow(q[0],6)+pow(q[1],6)+pow(q[2],6),1./6);
+                        double a=q[0]/d,beta=q[1]/d,z=q[2]/d;
+                        double f=pow(fabs(z),2);
+                        double gather=sin(30*beta+4*a)*exp(-12*(1-fabs(a)))+
+                                      cos(30*a-3*beta)*exp(-12*(1-fabs(beta)));
+                        p[0]=a*h[0]*(1+.092*beta*beta-.075*f);
+                        p[1]=beta*h[1]*(1+.084*a*a-.081*f);
+                        p[2]=z*h[2]*(1.24-.57*(a*a+beta*beta)+.066*gather);
+                    }else if(soft){
+                        // Displace in the common fillet normal, including shared edges.
+                        double puff=0;
+                        for(int i=0;i<3;i++){
+                            int j=(i+1)%3,k=(i+2)%3;
+                            double t=1-p[j]*p[j]/(h[j]*h[j]),w=1-p[k]*p[k]/(h[k]*h[k]);
+                            puff+=d[i]*d[i]/length*t*w;
+                        }
+                        for(int i=0;i<3;i++)p[i]+=.144*r*puff*d[i]/sqrt(length);
                     }
                     double x=p[0]*cos(roll)-p[1]*sin(roll);
                     double y=p[1]*cos(roll)+p[0]*sin(roll);
                     return offset+(at+V{x,y*cos(lean)-p[2]*sin(lean),y*sin(lean)+p[2]*cos(lean)})*scale;
                 });
         }
+    }
+    void floorPatch(const char* id,double y,double rx,double rz){
+        scene.patch(id,1,1,0x301e15,1,0,{},{},{0,1,0},0,[=](double u,double v){
+            return V{(u*2-1)*rx,y,(1-v*2)*rz};
+        });
     }
     void sofa(int style,bool corner){
         double a=1.2,z=corner?-.35:0,arm=.15+.018*(style%4);
@@ -78,7 +102,7 @@ struct Workshop {
             piece("fabric",{x,.254,z-.16},{span-.016,.408,.202},.087,.31,-.135);
         }
         for(int side:{-1,1})
-            piece("accent",{side*(a-arm-.223),.245,z+.054},{.374,.353,.181},.087,.34,-.27,-side*.12);
+            piece("accent",{side*(a-arm-.226),.247,z+.063},{.387,.375,.184},.087,.34,-.31,-side*.17);
     }
     void table(int style,bool dining){
         double a=(dining?.84:.55)+style*.032, b=dining?.44:.32, y=dining?.29:-.035;
@@ -145,7 +169,8 @@ struct Workshop {
         piece("brass",{x,top-.03,0},{.018,.012,.368},.005);
     }
     void dressing(){
-        wood=0x754733; hardware=0xd4a368;
+        floorPatch("plinth",-1.103,2.25,1.25);
+        wood=0x553827; hardware=0xd4a368;
         // Recessed base, full back and continuous end panels.
         piece("bronze",{0,-1.053,0},{2.658,.096,.552},.006);
         piece("wood",{0,0,-.31},{2.754,2.076,.038},.006);
@@ -157,11 +182,11 @@ struct Workshop {
                 piece("wood",{side*1.402,0,-.301+.029*i},{.013,1.974,.016},.006);
             piece("wood",{.45*side,0,-.002},{.033,1.979,.618},.004);
         }
-        unsigned palette[]={0xf4e1c2,0xdebd97,0xb58e6c,0x997157,0x6b493c,0x534038,0x393232,0x24272a};
+        unsigned palette[]={0xede4d3,0xc7b8a5,0xa7947b,0x847363,0x695e57,0x42434a,0x383534,0x24272a};
         for(int bay=-1;bay<=1;bay++){
             double x=.9*bay;
             auto shelf=[&](double y){
-                piece("wood",{x,y,-.01},{.876,.031,.56},.004);
+                piece("wood",{x,y,.0},{.876,.031,.574},.004);
                 piece("strip",{x,y-.017,.201},{.824,.005,.014},.001);
             };
             shelf(.659);shelf(-.50);shelf(.952);
@@ -169,7 +194,7 @@ struct Workshop {
                 piece("strip",{x+side*.426,.002,.241},{.006,1.94,.012},.002);
                 // Fabric storage boxes with an inset leather label.
                 double c=x+side*.203;
-                fabric=side<0?0xa18a71:0xc3ac90;
+                fabric=side<0?0x87796b:0x9c8a73;
                 piece("fabric",{c,.785,-.028},{.379,.209,.408},.018);
                 piece("fabric",{c,.902,-.028},{.39,.03,.415},.005);
                 piece("bronze",{c,.796,.179},{.113,.043,.007},.003);
@@ -191,10 +216,10 @@ struct Workshop {
                 for(int level=0;level<3;level++){
                     double y=-.484+level*.379;
                     if(level)shelf(y);
-                    for(int side:{-1,1})for(int i=0;i<3;i++){
-                        fabric=palette[(level*3+(side==1?3:0)+i)%8];
-                        piece("fabric",{side*(.2+.004*sin(level+i)),y+.067+.104*i,.026},
-                            {.365-.009*i,.104,.409-.011*i},.044,0,0,.012*cos(i+level));
+                    for(int side:{-1,1})for(int i=0;i<4;i++){
+                        fabric=palette[(level*2+(side==1?2:0)+i/2)%8];
+                        piece("fabric",{side*(.2+.004*sin(level+i)),y+.052+.068*i,.026},
+                            {.365-.007*i,.067,.409-.011*i},.022,0,0,.012*cos(i+level));
                     }
                 }
             }
@@ -283,5 +308,9 @@ void product(Scene& scene){
             for(int i:{-1,1})w.piece("brass",{i*.451,0,.187},{.071,.07,.24},.019);
             w.piece("brass",{0,0,.33},{1.123,.068,.067},.024);
         }
-    }else w.make(id);
+    }else{
+        if(id.rfind("an-",0)==0)w.floorPatch("floor",-.449,1.95,1.24);
+        if(id.rfind("rk-",0)==0)w.floorPatch("chaise",-.449,1.95,1.56);
+        w.make(id);
+    }
 }

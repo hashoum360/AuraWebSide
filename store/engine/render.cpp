@@ -53,21 +53,33 @@ Pixel light(V p,V n,V eye,const Surface &m,double ao,double tint,V q,bool wardro
     V r=n*(2*dot(v,n))-v;
     double nv=sat(dot(n,v)),k=dot(n,key),vis=visibility(p,k);
     // Material ids follow the native.py protocol. Coordinates remain on the object.
+    if(m.mat>=6){
+        bool baseboard=m.mat==6;
+        double z=q.z+(m.mat==8?.35:0.);
+        double dx=fabs(q.x)-(baseboard?1.32:1.025),dz=fabs(z)-(baseboard?.276:.37);
+        double d=hypot(max(0.,dx),max(0.,dz));
+        if(m.mat==8)d=min(d,hypot(max(0.,fabs(q.x+.69)-.35),max(0.,fabs(q.z-.43)-.36)));
+        double feet=hypot(fabs(q.x)-1.078,fabs(z)-.354);
+        auto bell=[](double x){return exp(-x*x);};
+        double a=baseboard?.58*bell(d*27)+.3*bell(d*5):.4*bell(d*5.9)+.39*bell(feet*16);
+        return {.012f,.004f,.001f,float(a)};
+    }
     if(m.mat==4)return {1.f,.72f,.32f,1.f};
     if(m.mat==5){
         double b=r.x+.27*r.y;
-        double sheen=.06+.18*exp(-pow((b-.38)/.17,2))+.13*exp(-pow((b+.21)/.035,2));
+        double sheen=.008+.39*exp(-pow((b+.32)/.105,2))+.17*exp(-pow((b+.09)/.024,2))+.19*exp(-pow((b-.35)/.13,2));
         double sky=sat(.42+.58*r.y);
         double reflectance=sat(.24+.61*pow(1.-nv,4));
-        return {float(.041+sheen*sky),float(.032+.89*sheen*sky),float(.029+.83*sheen*sky),float(reflectance+.08)};
+        return {float(.012+sheen*sky),float(.009+.89*sheen*sky),float(.007+.83*sheen*sky),float(.55+.43*reflectance)};
     }
     double soft=.425+.115*n.y+.14*n.z+.075*n.x;
     double wrap=.22*m.rough*(1-m.metal);
     double diff=(soft+wrap+.76*sat(k*.75+.25)*(.38+.62*vis))*(.61+.39*ao)*tint;
     if(m.mat==1){
         double u=q.x+q.z*.74, v=q.y;
+        if(!wardrobe && fabs(q.y+.287)<.038){u=q.y*2.;v=q.x;}
         double ring=184*u+2.3*sin(18*u+2*v)+.54*sin(34*u-4*v)+sin(6*v+27*u);
-        diff*=.90+.11*sin(ring)+.047*sin(ring*2.64)+.08*sin(u*47+v*1.6);
+        diff*=.90+.061*sin(ring)+.023*sin(ring*2.64)+.037*sin(u*47+v*1.6);
     }
     if(m.mat==2||m.mat==3)
         diff*=.94+.044*sin(641*q.x+421*q.z)*sin(699*q.y-477*q.z)+.028*cos(913*q.x+557*q.y-364*q.z);
@@ -81,8 +93,8 @@ Pixel light(V p,V n,V eye,const Surface &m,double ao,double tint,V q,bool wardro
         double panel=exp(-fabs(x-.423)*14);
         double fall=exp(-fabs(.642-q.y)*5)+exp(-fabs(.936-q.y)*13);
         if(fabs(q.x)<.44)fall+=exp(-fabs(.256-q.y)*9)+exp(-fabs(-.124-q.y)*9);
-        warmLight=(1.03*panel+.9*fall+.37)*sat((q.y+1)*2.95);
-        diff*=.48+.28*vis;
+        warmLight=(1.52*panel+.67*fall+.26)*sat((q.y+1)*2.95);
+        diff*=.34+.23*vis;
         spec*=.58;
     }
     auto channel=[&](double c,double warm,double bulb){
@@ -120,7 +132,7 @@ int main(){
         for(auto &i:m.idx){i=get<unsigned>();if(i>=n)return 3;}
     }
     lightScale=.485*S/extent;
-    for(auto &m:scene)if(m.mat!=5)for(size_t j=0;j<m.idx.size();j+=3){
+    for(auto &m:scene)if(m.mat<5)for(size_t j=0;j<m.idx.size();j+=3){
         auto a=shadow(m.v[m.idx[j]].p),b=shadow(m.v[m.idx[j+1]].p),c=shadow(m.v[m.idx[j+2]].p);
         triangle(a,b,c,S,S,[&](int i,double u,double v,double w){
             shadeMap[i]=max(shadeMap[i],float(u*a.z+v*b.z+w*c.z));

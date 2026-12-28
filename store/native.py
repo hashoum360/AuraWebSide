@@ -31,7 +31,7 @@ def render(root,exe,scene,out,views_override=None):
             c=colors.get(p['id'],p['color'])
             if isinstance(c,str):c=int(c.lstrip('#'),16)
             progress=transforms.get(p['id'],cfg.get('progress',0))
-            kind={'wood':1,'fabric':2,'accent':2,'coat':3,'strip':4,'glass':5}.get(p['id'].split('_')[0],0)
+            kind={'wood':1,'fabric':2,'accent':2,'coat':3,'strip':4,'glass':5,'plinth':6,'floor':7,'chaise':8}.get(p['id'].split('_')[0],0)
             buf.extend(struct.pack('<IIII13f',n,len(p['indices']),c,kind,p['rough'],p['metal'],*p['pivot'],*p['travel'],*p['axis'],p['angle'],progress))
             buf.extend(array('f',p['vertices']).tobytes())
             detail=p.get('detail')
