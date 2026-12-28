@@ -1,0 +1,70 @@
+name: Verify Aura on the public domain
+on:
+  push:
+    branches: [aura-materials-v2]
+    paths: ['.github/workflows/check-live.yml']
+permissions:
+  contents: read
+  pages: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for native assets to reach production
+        run: |
+          for attempt in $(seq 1 22); do
+            curl --silent --show-error --max-time 12 -L "https://www.aurafurnitureshop.com/generated/hero.png" -o "$RUNNER_TEMP/hero.png" || true
+            if cmp -s generated/hero.png "$RUNNER_TEMP/hero.png"; then
+              echo "LIVE hero matches the verified C++ output"
+              break
+            fi
+            sleep 12
+          done
+      - name: Identify Pages source and inspect public responses
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{status,source,build_type,cname}' || echo "Pages metadata unavailable"
+          for asset in / /generated/hero.png /generated/scene.js /engine/viewer.js /assets/studio.js; do
+            curl -LsS --max-time 12 -o /dev/null -w "LIVE $asset %{http_code} %{content_type} %{size_download}\\n" "https://www.aurafurnitureshop.com$asset" || true
+          done
+      - name: Verify production renders and interactions
+        env:
+          PUBLIC_CHECK: '1'
+        run: |
+          python3 -m pip install -q playwright
+          python3 -m playwright install chromium firefox
+          python3 scripts/check_pages.py
+          for path in generated/wardrobe.png generated/wardrobe-open.png generated/wardrobe.js engine/viewer.js generated/hero.png generated/scene.js; do
+            curl -fsSL "https://www.aurafurnitureshop.com/$path?review=$GITHUB_SHA" -o "$RUNNER_TEMP/asset"
+            cmp "$path" "$RUNNER_TEMP/asset"
+            echo "LIVE matched $path"
+          done
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser=pw.firefox.launch()
+              page=browser.new_page(viewport={'width':1360,'height':768},reduced_motion='reduce')
+              errors=[]
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto("https://www.aurafurnitureshop.com/",wait_until="domcontentloaded")
+              page.wait_for_selector('#firstScene[data-saql-build]:visible, #nativeHero img:visible')
+              webgl=page.locator('#firstScene[data-saql-build]').is_visible()
+              page.locator('#nativeHero img').evaluate('i=>i.decode()')
+              page.click('#liftHero')
+              if not webgl:
+                  page.locator('#nativeHero img').evaluate('i=>i.decode()')
+                  assert page.locator('#nativeHero img').get_attribute('src')=='generated/an-01-open.png'
+              page.click('#heroChoice')
+              page.wait_for_function("()=>window.auraScenes.wardrobe && window.auraScenes.wardrobe.parts.some(p=>p.id.startsWith('glass_'))")
+              if not webgl:
+                  page.locator('#nativeHero img').evaluate('i=>i.decode()')
+              assert not errors,errors
+              print("PASS Firefox 1360x768, WebGL:",webgl,"Poster loaded")
+              browser.close()
+          PY
+          cmp generated/hero.png "$RUNNER_TEMP/hero.png"
