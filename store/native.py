@@ -11,9 +11,9 @@ def png(w,h,rgba):
     rows=b''.join(b'\0'+rgba[y:y+stride] for y in range(0,len(rgba),stride))
     return (b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+
             chunk(b'IDAT',zlib.compress(rows,7))+chunk(b'IEND',b''))
-def render(root,exe,scene,out):
-    views=json.loads((root/'views.json').read_text('utf8'))
-    if 'hero' not in views or len(views)<2:raise ValueError('Define hero and each sellable variant in views.json')
+def render(root,exe,scene,out,views_override=None):
+    views=views_override if views_override is not None else json.loads((root/'views.json').read_text('utf8'))
+    if not views or (views_override is None and ('hero' not in views or len(views)<2)):raise ValueError('Define hero and each sellable variant in views.json')
     ids={p['id'] for p in scene['parts']}
     records={}
     for name,cfg in views.items():

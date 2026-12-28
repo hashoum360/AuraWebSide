@@ -1,0 +1,760 @@
+{
+  "sh-01": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 2.84
+  },
+  "sh-02": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 2.84
+  },
+  "sh-03": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 2.84
+  },
+  "sh-04": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 2.84
+  },
+  "sh-05": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 2.84
+  },
+  "sh-06": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 2.84
+  },
+  "sh-07": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 2.84
+  },
+  "sh-08": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 2.84
+  },
+  "sh-09": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 2.84
+  },
+  "an-02": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.55
+  },
+  "an-03": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.55
+  },
+  "an-04": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.55
+  },
+  "an-05": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.55
+  },
+  "rk-01": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": -0.29,
+    "pitch": 0.238,
+    "distance": 3.98
+  },
+  "rk-02": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": -0.29,
+    "pitch": 0.238,
+    "distance": 3.98
+  },
+  "rk-03": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": -0.29,
+    "pitch": 0.238,
+    "distance": 3.98
+  },
+  "rk-04": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": -0.29,
+    "pitch": 0.238,
+    "distance": 3.98
+  },
+  "rk-05": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": -0.29,
+    "pitch": 0.238,
+    "distance": 3.98
+  },
+  "sb-01": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.47
+  },
+  "sb-02": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.47
+  },
+  "sb-03": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.47
+  },
+  "sb-04": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.47
+  },
+  "dn-01": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.85
+  },
+  "dn-02": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.85
+  },
+  "dn-03": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.85
+  },
+  "dn-04": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.85
+  },
+  "dn-05": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 3.85
+  },
+  "mb-01": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 4.68
+  },
+  "mb-02": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 4.68
+  },
+  "mb-03": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 4.68
+  },
+  "mb-04": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 4.68
+  },
+  "mb-05": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 4.68
+  },
+  "yb-01": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 4.43
+  },
+  "yb-02": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 4.43
+  },
+  "yb-03": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 4.43
+  },
+  "yb-04": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 4.43
+  },
+  "yb-05": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 4.43
+  },
+  "tb-01": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 2.36
+  },
+  "tb-02": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 2.36
+  },
+  "tb-03": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 2.36
+  },
+  "tb-04": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 2.36
+  },
+  "tb-05": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.42,
+    "distance": 2.36
+  },
+  "kt-01": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 4.42
+  },
+  "kt-02": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 4.42
+  },
+  "kt-03": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 4.42
+  },
+  "kt-04": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 4.42
+  },
+  "kt-05": {
+    "size": [
+      640,
+      480
+    ],
+    "yaw": 0.32,
+    "pitch": 0.238,
+    "distance": 4.42
+  },
+  "room-living": {
+    "size": [
+      1080,
+      720
+    ],
+    "pitch": 0.47,
+    "yaw": 0,
+    "distance": 3.41
+  },
+  "room-dining": {
+    "size": [
+      1080,
+      720
+    ],
+    "pitch": 0.47,
+    "yaw": 0,
+    "distance": 3.41
+  },
+  "room-bedroom": {
+    "size": [
+      1080,
+      720
+    ],
+    "pitch": 0.47,
+    "yaw": 0,
+    "distance": 3.41
+  },
+  "FAB-01": {
+    "scene": "sample-fabrics",
+    "color": "#EFEAE1",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-02": {
+    "scene": "sample-fabrics",
+    "color": "#D6C6B2",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-03": {
+    "scene": "sample-fabrics",
+    "color": "#6D7B68",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-04": {
+    "scene": "sample-fabrics",
+    "color": "#B86B4B",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-05": {
+    "scene": "sample-fabrics",
+    "color": "#9A8D82",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-06": {
+    "scene": "sample-fabrics",
+    "color": "#24344D",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-07": {
+    "scene": "sample-fabrics",
+    "color": "#1F4E3D",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-08": {
+    "scene": "sample-fabrics",
+    "color": "#AEB3B8",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-09": {
+    "scene": "sample-fabrics",
+    "color": "#3B3E42",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-10": {
+    "scene": "sample-fabrics",
+    "color": "#9C5E35",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-11": {
+    "scene": "sample-fabrics",
+    "color": "#C29B9B",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "FAB-12": {
+    "scene": "sample-fabrics",
+    "color": "#4B362A",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "WD-01": {
+    "scene": "sample-woods",
+    "color": "#C89F74",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "WD-02": {
+    "scene": "sample-woods",
+    "color": "#6B442A",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "WD-03": {
+    "scene": "sample-woods",
+    "color": "#B98B56",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "WD-04": {
+    "scene": "sample-woods",
+    "color": "#3A261B",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "WD-05": {
+    "scene": "sample-woods",
+    "color": "#F4F2EE",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "WD-06": {
+    "scene": "sample-woods",
+    "color": "#C9BFB2",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "WD-07": {
+    "scene": "sample-woods",
+    "color": "#2E3033",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "WD-08": {
+    "scene": "sample-woods",
+    "color": "#9E6838",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "ACC-01": {
+    "scene": "sample-accessories",
+    "color": "#C5A059",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "ACC-02": {
+    "scene": "sample-accessories",
+    "color": "#232528",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "ACC-03": {
+    "scene": "sample-accessories",
+    "color": "#D4AF37",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "ACC-04": {
+    "scene": "sample-accessories",
+    "color": "#C8CFD6",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "ACC-05": {
+    "scene": "sample-accessories",
+    "color": "#8E969E",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "ACC-06": {
+    "scene": "sample-accessories",
+    "color": "#6E757C",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "ACC-07": {
+    "scene": "sample-accessories",
+    "color": "#474B4F",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  },
+  "ACC-08": {
+    "scene": "sample-accessories",
+    "color": "#E8C476",
+    "size": [
+      336,
+      252
+    ],
+    "yaw": -0.28,
+    "pitch": 0.18,
+    "distance": 2.44
+  }
+}
