@@ -1,0 +1,51 @@
+name: SAQL native storefront
+on:
+  push:
+    branches: [aura-saql-cpp]
+    paths: ['store/**', '.github/workflows/saql.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: store
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile first scene and check native samples
+        run: |
+          python3 build.py > "$RUNNER_TEMP/first.json"
+          test -s generated/hero.png
+          test -s generated/an-01.png
+          python3 audit.py
+      - name: Build all models
+        if: hashFiles('store/catalog.py') != ''
+        run: |
+          python3 catalog.py
+          python3 audit.py
+      - name: Install Chromium for end-to-end tests
+        if: hashFiles('store/journey.json') != ''
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install chromium
+      - name: Test catalog, detail, quote and fallback
+        if: hashFiles('store/journey.json') != ''
+        run: |
+          python3 verify.py
+          python3 interactions.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aura-native
+          path: |
+            store/generated/
+            store/index.html
+            store/assets/
+            store/engine/viewer.js
+            screenshots/
+          retention-days: 7
