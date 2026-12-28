@@ -1,0 +1,61 @@
+name: Stage SAQL for branch-based Pages
+on:
+  push:
+    branches: [saql-pages-repair]
+    paths: ['.github/workflows/stage-pages.yml','scripts/check_pages.py']
+permissions:
+  contents: read
+  pages: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Identify Pages source and inspect public responses
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{status,source,build_type,cname}' || echo "Pages metadata unavailable"
+          for asset in / /generated/hero.png /generated/scene.js /engine/viewer.js /assets/studio.js; do
+            curl -LsS --max-time 12 -o /dev/null -w "LIVE $asset %{http_code} %{content_type} %{size_download}\\n" "https://www.aurafurnitureshop.com$asset" || true
+          done
+      - name: Build immutable native assets
+        run: |
+          npm run build > "$RUNNER_TEMP/build-log"
+          mkdir -p engine generated
+          cp store/engine/viewer.js engine/
+          cp store/generated/* generated/
+          python3 -m pip install -q playwright
+          python3 -m playwright install chromium
+          python3 scripts/check_pages.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-pages-assets
+          path: |
+            engine/viewer.js
+            generated/
+          retention-days: 7
+  stage:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-pages-assets
+      - name: Commit only tested static assets on the staging branch
+        run: |
+          test -s generated/hero.png
+          test -s generated/scene.js
+          test -s engine/viewer.js
+          touch .nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- .nojekyll engine/viewer.js generated
+          git diff --cached --quiet || git commit -m 'Include verified native assets at GitHub Pages paths'
+          git push origin HEAD:refs/heads/saql-pages-repair
