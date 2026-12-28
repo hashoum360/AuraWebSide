@@ -19,9 +19,10 @@ struct Workshop {
         double r=std::min({radius,h[0]*.96,h[1]*.96,h[2]*.96});
         bool soft=finish=="fabric"||finish=="accent", brass=finish=="brass";
         unsigned rgb=finish=="fabric"?fabric:finish=="wood"?wood:brass?hardware:
-                     finish=="ink"?0x233932:finish=="linen"?0xf4ebdb:accent;
+                     finish=="strip"?0xffdc97:finish=="bronze"?0x392b23:finish=="ink"?0x233932:finish=="linen"?0xf4ebdb:accent;
         auto edge=[&](double t,double a){
             // Concentrate samples on the rounded ends, keeping flat panels planar.
+            if(!soft)return (t<.25?-a+r*t*4:t>.75?a-r*(1-t)*4:(t-.5)*4*(a-r));
             if(t<.375)return -a+r*t/.375;
             if(t>.625)return a-r*(1-t)/.375;
             return (t-.5)*8*(a-r);
@@ -29,7 +30,8 @@ struct Workshop {
         for(int axis=0;axis<3;++axis)for(int sign:{-1,1}){
             int b=(axis+1)%3,c=(axis+2)%3;
             std::string id=finish+"_"+std::to_string(serial++);
-            scene.patch(id.c_str(),8,8,rgb,soft?.91:brass?.22:.49,brass?.82:0,
+            int steps=soft?8:4;
+            scene.patch(id.c_str(),steps,steps,rgb,soft?.91:brass?.23:.49,brass?.77:finish=="bronze"?.52:0,
                 swing?hinge:offset+at*scale,{0,lift*scale,0},swing?V{0,1,0}:V{1,0,0},swing,[&](double u,double v){
                     double p[3],core[3],d[3],length=0;
                     p[axis]=sign*h[axis];p[b]=sign*edge(u,h[b]);p[c]=edge(v,h[c]);
@@ -127,33 +129,95 @@ struct Workshop {
         }
         if(kitchen)piece("ink",{.51,.452,.019},{.625,.023,.4},.009);
     }
+    // The drape is narrower at the hanger and flares towards a rippled hem.
+    void coat(double x,double top,double length,unsigned dye,int seed){
+        double phase=seed*1.77;
+        std::string id="coat_"+std::to_string(serial++);
+        scene.patch(id.c_str(),32,16,dye,.92,0,{},{},{0,1,0},0,[=](double u,double v){
+            double t=u*tau, flare=.42+.58*std::min(1.,v*6);
+            double fold=sin(7*t+phase+v*.7)+.41*sin(11*t-phase-v);
+            double width=.024+.022*v+.004*fold;
+            return V{x+width*cos(t)+.014*v*sin(phase),
+                     top-v*length+.009*fold*v*v-.057*fabs(sin(t))*(1-v),
+                     -.008+(.219*flare+.01*fold)*sin(t)};
+        });
+        piece("brass",{x,top+.032,0},{.007,.075,.007},.003);
+        piece("brass",{x,top-.03,0},{.018,.012,.368},.005);
+    }
     void dressing(){
-        wood=0x704630;
-        piece("wood",{0,0,-.263},{2.74,2.16,.055},.01);
-        for(int sign:{-1,1})
-            piece("wood",{0,sign*1.063,0},{2.75,.055,.61},.01);
-        for(int i=0;i<4;i++)piece("wood",{.90*i-1.35,0,0},{.044,2.08,.56},.008);
+        wood=0x754733; hardware=0xd4a368;
+        // Recessed base, full back and continuous end panels.
+        piece("bronze",{0,-1.053,0},{2.658,.096,.552},.006);
+        piece("wood",{0,0,-.31},{2.754,2.076,.038},.006);
+        for(int side:{-1,1}){
+            piece("wood",{0,side*1.01,0},{2.806,.058,.682},.006);
+            piece("brass",{0,side*.988,.342},{2.788,.005,.004},.001);
+            piece("wood",{side*1.373,0,0},{.056,1.982,.665},.008);
+            for(int i=0;i<22;i++)
+                piece("wood",{side*1.402,0,-.301+.029*i},{.013,1.974,.016},.006);
+            piece("wood",{.45*side,0,-.002},{.033,1.979,.618},.004);
+        }
+        unsigned palette[]={0xf4e1c2,0xdebd97,0xb58e6c,0x997157,0x6b493c,0x534038,0x393232,0x24272a};
         for(int bay=-1;bay<=1;bay++){
             double x=.9*bay;
-            for(double y:{-.52,.55}){
-                piece("wood",{x,y,0},{.86,.042,.47},.007);
-                piece("brass",{x,y-.024,.212},{.84,.011,.023},.004);
-            }
-            for(int k=0;k<3;k++){
-                piece("fabric",{x,.63+k*.127,.014},{.57,.126,.339},.049);
-                piece("wood",{x,-.95+k*.165,.198},{.83,.153,.086},.009);
-                piece("brass",{x,-.95+k*.165,.247},{.21,.017,.024},.006);
-            }
-            for(int k=0;k<4;k++)
-                piece(k%2?"accent":"linen",{x-.287+k*.193,.01,0},{.151,.798,.367},.062);
+            auto shelf=[&](double y){
+                piece("wood",{x,y,-.01},{.876,.031,.56},.004);
+                piece("strip",{x,y-.017,.201},{.824,.005,.014},.001);
+            };
+            shelf(.659);shelf(-.50);shelf(.952);
             for(int side:{-1,1}){
-                hinge={x+side*.43,0,.312};
-                swing=side*1.37;
-                piece("wood",{x+side*.22,0,.305},{.427,2.044,.049},.008);
-                piece("ink",{x+side*.22,0,.332},{.369,1.98,.012},.005);
-                piece("brass",{x+side*.057,0,.356},{.019,.447,.046},.007);
+                piece("strip",{x+side*.426,.002,.241},{.006,1.94,.012},.002);
+                // Fabric storage boxes with an inset leather label.
+                double c=x+side*.203;
+                fabric=side<0?0xa18a71:0xc3ac90;
+                piece("fabric",{c,.785,-.028},{.379,.209,.408},.018);
+                piece("fabric",{c,.902,-.028},{.39,.03,.415},.005);
+                piece("bronze",{c,.796,.179},{.113,.043,.007},.003);
+                piece("brass",{c,.796,.184},{.086,.012,.006},.002);
             }
-            swing=0;
+            for(int row=0;row<3;row++){
+                double y=-.895+.154*row;
+                piece("wood",{x,y,.21},{.84,.146,.087},.005);
+                piece("bronze",{x,y+.039,.255},{.262,.02,.005},.002);
+                piece("brass",{x,y+.044,.265},{.23,.012,.023},.003);
+            }
+            if(bay){
+                piece("brass",{x,.544,0},{.869,.019,.019},.009);
+                for(int i=0;i<8;i++){
+                    int k=bay==1?7-i:i;
+                    coat(x+(i-3.5)*.098,.475,.75+.108*sin(i*.64+bay)+.041*cos(i*4.1),palette[k],i+bay);
+                }
+            }else{
+                for(int level=0;level<3;level++){
+                    double y=-.484+level*.379;
+                    if(level)shelf(y);
+                    for(int side:{-1,1})for(int i=0;i<3;i++){
+                        fabric=palette[(level*3+(side==1?3:0)+i)%8];
+                        piece("fabric",{side*(.2+.004*sin(level+i)),y+.067+.104*i,.026},
+                            {.365-.009*i,.104,.409-.011*i},.044,0,0,.012*cos(i+level));
+                    }
+                }
+            }
+        }
+        // Narrow bronze jambs and stiles. Each pull travels with its hinge.
+        for(int bay=-1;bay<=1;bay++)for(int side:{-1,1}){
+            double x=.9*bay+side*.224;
+            hinge={.90*bay+side*.443,0,.328}; swing=side*1.37;
+            for(int edge:{-1,1}){
+                piece("bronze",{x+edge*.212,0,.327},{.021,1.963,.032},.003);
+                piece("bronze",{x,edge*.971,.327},{.409,.021,.032},.003);
+                piece("brass",{x+edge*.218,0,.344},{.003,1.954,.003},.001);
+                piece("brass",{x-side*.187,edge*.22-.04,.361},{.012,.018,.048},.004);
+            }
+            piece("brass",{x-side*.187,-.04,.393},{.017,.531,.022},.008);
+        }
+        swing=0;
+        // Single sheets drawn last for both native compositing and WebGL blending.
+        for(int bay=-1;bay<=1;bay++)for(int side:{-1,1}){
+            std::string id="glass_"+std::to_string(serial++);
+            scene.patch(id.c_str(),1,1,0x392920,.09,.02,
+                {.90*bay+side*.443,0,.328},{},{0,1,0},side*1.37,
+                [=](double u,double v){return V{bay*.9+side*.224+(u-.5)*.411,(v-.5)*1.93,.328};});
         }
     }
     void accessories(){

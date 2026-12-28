@@ -1,0 +1,45 @@
+name: Review Aura surfaces
+on:
+  push:
+    branches: [aura-materials-v2]
+    paths-ignore: ['generated/**','engine/**']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install -q playwright
+          python3 -m playwright install chromium
+          npm run build:pages > "$RUNNER_TEMP/log"
+          python3 scripts/review_materials.py
+          python3 scripts/check_pages.py
+          npm run test:saql
+      - uses: actions/upload-artifact@v4
+        with:
+          name: materials
+          path: |
+            generated/
+            engine/viewer.js
+          retention-days: 7
+  stage:
+    needs: review
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: materials
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- generated engine/viewer.js
+          git diff --cached --quiet || git commit -m 'Stage audited C++ renders and matching live viewer'
+          git push origin HEAD:refs/heads/aura-materials-v2
