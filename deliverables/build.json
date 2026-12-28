@@ -1,7 +1,7 @@
 {
   "input": "product.cpp",
   "compiler": "c++",
-  "build": "c2878c2f5e8d7f05",
+  "build": "0b4d87e520997fef",
   "parts": [
     "base",
     "berry",
@@ -134,8 +134,6 @@
     "leaf_198",
     "leaf_199",
     "leaf_200",
-    "leaf_201",
-    "leaf_202",
     "seed_0",
     "seed_1",
     "seed_10",
@@ -347,20 +345,25 @@
     "twig_88",
     "twig_96"
   ],
-  "vertices": 88643,
-  "triangles": 159672,
+  "vertices": 90725,
+  "triangles": 163736,
+  "saql_reference": "https://github.com/hashoum360/aradina/tree/715e24f06557063901eadf69426509caae95fe5c/3d/skill",
+  "models": {
+    "strawberry": "0b4d87e520997fef",
+    "broccoli": "ebf1afbafb8861ff"
+  },
   "assets": {
     "hero.png": {
-      "sha256": "0e28528efd0363d788e86596ab88e1a1d7986b2e705266432ea0d0f9a6b2460a",
+      "sha256": "6caa8576d1c78e60abfc02ee3c6640cb923c3b38f2a8f16332a41e7314576a29",
       "size": [
         1080,
-        1020
+        946
       ],
       "view": "hero",
       "renderer": "engine/render.cpp"
     },
     "strawberry.png": {
-      "sha256": "07ec7af790684062411ed566c84dec0e5cc14fa2fe466bd44223640484567160",
+      "sha256": "5e016e48c71db9e8c2f1455bba5a7763428b08f3d2612a391b694ad076991238",
       "size": [
         590,
         560
@@ -369,46 +372,46 @@
       "renderer": "engine/render.cpp"
     },
     "crown.png": {
-      "sha256": "978660bf6340d9624e4c272bc051018204c14d6ed955f586cf0467510c098e26",
+      "sha256": "e5dab7398f5d1ce2cb52b628075283591ae744c93023d75ff95811660d88c23d",
       "size": [
-        720,
-        720
+        1080,
+        946
       ],
       "view": "crown",
       "renderer": "engine/render.cpp"
     },
     "broccoli.png": {
-      "sha256": "95180475674553edf919e0a881f9c7f528c7150adb34074a9f0036c70a7c09ee",
+      "sha256": "9f8d373045303bb07e260125550527cae85845976cf1324ce82d924e2cd1400b",
       "size": [
         920,
-        880
+        805
       ],
       "view": "broccoli",
       "renderer": "engine/render.cpp"
     },
     "florets.png": {
-      "sha256": "4ec91763d1931f57fe841c80690864aa2de7712e9ae83f8055f3d5c1a6b97957",
+      "sha256": "b8f4486f44d51f576ed07953971dce216189fc2b4e2f7041ed98231a8af8bc11",
       "size": [
-        810,
-        760
+        920,
+        805
       ],
       "view": "florets",
       "renderer": "engine/render.cpp"
     }
   },
   "sources": {
-    "product.cpp": "14b4139239e0e4e17edb8416c45f828c21c7515cfaaff504be90ddae7c917a06",
-    "views.json": "defa710df2496341f3e8d4a15b3b332738773be50b7326d4a637c3887f4ba97a",
+    "product.cpp": "2d2aa8765303b9c194f9b76983e09a92615dd1c65c606758090b41c24d6a6b88",
+    "views.json": "546c3c1385a073e1b592400ec64e102f66edbce9aa9d44920c29cce1be0afca2",
     "engine/saql.hpp": "bd52d7d306eecd68bed6852d339736e5ca13988a502ab4a73f8c55cea2871a83",
-    "engine/render.cpp": "e4ff033099ed2fd89a9c078ae4f67c788c12358d15ebe270bb84c601adc72014",
-    "engine/viewer.js": "c490f3fab806f73883e73cf5a7ca655a06621768d084579abd095f9eedc2e7ed",
+    "engine/render.cpp": "55a1665b977e0a91b4ad27458218a22e049bb5de10d1788b2fdef56e152f4e64",
+    "engine/viewer.js": "84589d0bd85fdc9f1098aecdd153e509bdb7598160c8a1ae45788d396fea5195",
     "native.py": "dc96745b3f9563057c80b4bea7c17fecc9c6ebe6763f7771c130ad027df98246",
-    "build.py": "e4f8e1d258bad7c1dd8f221145d37709cf59078cb8321caba586e9261da401fb",
-    "generated/scene.js": "fcdd7381aa4c8c1db7b61b44b191d551802c237ea221ac18bb8e8b79ea36a6e9",
+    "build.py": "c07df524868555931e835fcea71b753868c3ad45a7badc21063fb790bf93850e",
+    "generated/scene.js": "d6efd5d4da5d90b2849781efcfe901b59e53bd9abcd9039c57ffb5a6d7957913",
     "generated/greens.js": "2d10de7cfdd171db434bfaf6fdca6b9c1ae976b8764f88f9ee9f8f07752569b5",
-    "greens.json": "47116aff8f656f6cc4b0791c60621b66bfa411aac0cddeb8449ead2cccf87994",
-    "index.html": "9813aa964f9fd43b0082d0229b69e68161fb06369e9c6ec376ca2caad69d7f00",
-    "aradina.js": "67665189a1090b6c32e898207f06f617df78da8f5856428b1d65a558e29a916d",
-    "styles.css": "ad93ba0468934c572a21d6e3f5695be0d8c8e579d2fbbbeac142df8f2519d308"
+    "greens.json": "a6c7a785bc73d92c02291e0874afe10d46285e47b40af73f4516c2e5ee30e3dd",
+    "index.html": "4c69519db749bc085b22f9c494d16d6dc2f073dba03f291c8b2793e04b62bea1",
+    "aradina.js": "204df5b67044ae512a99f6c3e2d4a11bf5583dbe20dcea18b27001701863da98",
+    "styles.css": "707d0d673dfeb9179dc30896f63b5b7c1ba98819885d430c62657748a4b83757"
   }
 }

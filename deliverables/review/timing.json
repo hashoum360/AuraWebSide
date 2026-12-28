@@ -1,0 +1,31 @@
+{
+  "environment": "Headless Chromium in GitHub Actions, 1280 x 900. Not a physical phone.",
+  "before": {
+    "strawberry": {
+      "sample_frames": 20,
+      "median_ms": 50.05,
+      "mean_ms": 56.66,
+      "max_ms": 66.7
+    },
+    "broccoli": {
+      "sample_frames": 20,
+      "median_ms": 183.35,
+      "mean_ms": 185.82,
+      "max_ms": 200.0
+    }
+  },
+  "after": {
+    "strawberry": {
+      "sample_frames": 20,
+      "median_ms": 66.65,
+      "mean_ms": 66.67,
+      "max_ms": 83.4
+    },
+    "broccoli": {
+      "sample_frames": 20,
+      "median_ms": 150.05,
+      "mean_ms": 156.66,
+      "max_ms": 166.7
+    }
+  }
+}
