@@ -1,0 +1,33 @@
+name: Aradina export site
+on:
+  push:
+    branches: [aradina-export]
+    paths: ['aradina/**','.github/workflows/aradina.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: aradina
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and check produce models
+        run: |
+          python3 build.py > "$RUNNER_TEMP/build.log"
+          python3 audit.py
+          du -h generated/*
+      - name: Inspect stills
+        run: |
+          for name in hero broccoli; do
+            echo "FRAME $name $(convert generated/$name.png -background '#f8f6ec' -alpha remove -resize 490x490 -quality 85 jpeg:- | base64 -w 0)"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aradina-3D
+          path: aradina/generated/
+          retention-days: 14

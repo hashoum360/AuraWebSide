@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "size": [
+      1080,
+      1020
+    ],
+    "distance": 3.31,
+    "pitch": 0.22,
+    "yaw": -0.16
+  },
+  "strawberry": {
+    "size": [
+      590,
+      560
+    ],
+    "distance": 3.63,
+    "pitch": 0.18,
+    "yaw": 0.44
+  },
+  "crown": {
+    "size": [
+      720,
+      720
+    ],
+    "distance": 3.91,
+    "pitch": 0.27,
+    "yaw": 0.26,
+    "progress": 1
+  }
+}
