@@ -1,7 +1,9 @@
 """Small preview frames for visual inspection from a remote runner."""
 from playwright.sync_api import sync_playwright
-import base64
+
 from audit import root
+output=root.parent/'screenshots'
+output.mkdir(exist_ok=True)
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     for w,h in [(1440,900),(390,844)]:
@@ -11,11 +13,15 @@ with sync_playwright() as pw:
         p.goto((root/'index.html').as_uri())
         p.wait_for_timeout(500)
         def capture(name):
-            data=p.screenshot(type="jpeg",quality=72)
-            print('AURA-IMAGE',str(w)+name,base64.b64encode(data).decode('ascii'))
+            p.screenshot(path=output/f'{w}-{name}.png')
         capture('closed')
         p.evaluate("document.querySelector('#liftHero').click()")
         capture('lifted')
+        p.focus('#firstScene')
+        for _ in range(8):
+            p.keyboard.press('ArrowRight')
+        capture('side')
+        p.keyboard.press('r')
         p.click('#heroChoice')
         p.wait_for_function("()=>window.auraScenes.wardrobe")
         p.click('#liftHero')

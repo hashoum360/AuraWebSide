@@ -2,7 +2,7 @@ name: SAQL native storefront
 on:
   push:
     branches: [aura-saql-cpp]
-    paths: ['index.html','assets/**','server.js','package.json','store/**', '.github/workflows/saql.yml']
+    paths: ['index.html','assets/**','server.js','prestart.js','package.json','store/**', '.github/workflows/saql.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,13 +24,12 @@ jobs:
           test -s generated/an-01.png
           python3 audit.py
       - name: Build all models
-        if: hashFiles('store/catalog.py') != ''
         run: |
           python3 catalog.py
           python3 audit.py
       - name: Check the production entry point
-        if: hashFiles('store/journey.json') != ''
         run: |
+          node ../prestart.js
           node ../server.js &
           pid=$!
           sleep 1
@@ -38,27 +37,25 @@ jobs:
           curl -fsS localhost:3000/generated/hero.png | cmp - generated/hero.png
           kill "$pid"
       - name: Install Chromium for end-to-end tests
-        if: hashFiles('store/journey.json') != ''
         run: |
           python3 -m pip install playwright
           python3 -m playwright install chromium
       - name: Compare native scenes
         run: python3 review.py
       - name: Test catalog, detail, quote and fallback
-        if: hashFiles('store/journey.json') != ''
         run: |
-          python3 verify.py &
-          check=$!
+          python3 verify.py
           python3 interactions.py
-          wait "$check"
+          cp ../README.md ../screenshots/BUILD.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: aura-native
           path: |
+            store/LICENSE-SAQL
             store/generated/
             store/index.html
             store/assets/
             store/engine/viewer.js
             screenshots/
-          retention-days: 7
+          retention-days: 30

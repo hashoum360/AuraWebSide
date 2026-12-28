@@ -76,4 +76,23 @@ with sync_playwright() as pw:
         assert p.locator('#studio img').get_attribute('src')=='generated/rk-02.png'
         p.close()
         print('Interaction checks passed',width)
+
+    # Interrupt a running transition on a page with standard motion.
+    p=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='no-preference')
+    p.goto((root/'index.html').as_uri())
+    p.wait_for_selector('#firstScene[data-saql-build]')
+    p.click('#liftHero')
+    p.wait_for_timeout(125)
+    p.screenshot(path=snap/'in-motion.png')
+    p.click('#liftHero')
+    p.wait_for_timeout(640)
+    assert p.get_attribute('#liftHero','aria-pressed')=='false'
+    p.click('[data-open-cat="all"]')
+    p.wait_for_function("()=>document.querySelectorAll('#collectionGrid img').length===48")
+    sizes=p.evaluate("""async()=>Promise.all(Array.from(document.querySelectorAll('#collectionGrid img'),async i=>{
+      i.loading='eager'; await i.decode(); return i.naturalWidth;
+    }))""")
+    assert all(n>0 for n in sizes)
+    print('Decoded all catalog renders',len(sizes))
+    p.close()
     browser.close()
