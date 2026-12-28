@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "catalog",
+    "click": "[data-open-cat=\"sofas\"]",
+    "items": [
+      "an-01",
+      "an-02"
+    ]
+  },
+  {
+    "stage": "detail",
+    "click": "#collectionGrid .open-detail-btn[data-item-id=\"an-01\"]",
+    "wait": "#modalImg",
+    "items": [
+      "an-01"
+    ]
+  },
+  {
+    "click": "#modalAddQuoteBtn"
+  },
+  {
+    "click": "#modalCloseSecondary"
+  },
+  {
+    "stage": "cart",
+    "click": "#floatingQuoteBtn",
+    "wait": "#quoteDrawerBody img",
+    "items": [
+      "an-01"
+    ]
+  }
+]

@@ -1,82 +1,110 @@
 (()=>{
-function seating(width,corner,room){
-  const parts=[], half=width/200;
-  // Rounded cuboids with a shared radius along all three axes.
-  function box(id,x,y,z,w,h,d,r,lift=0){
-    const vertices=[], indices=[], size=[w/2,h/2,d/2], center=[x,y,z];
-    const steps=a=>[-a,-a+r*.42,-a+r,0,a-r,a-r*.42,a];
-    for(let i=0;i<3;i++) for(const sign of [-1,1]){
-      const j=(i+1)%3,k=(i+2)%3, start=vertices.length/6;
-      for(const v of steps(size[k])) for(const u of steps(size[j])){
-        const p=[];
-        p[i]=size[i]*sign; p[j]=u*sign; p[k]=v;
-        const core=p.map((a,b)=>Math.sign(a)*Math.min(Math.abs(a),size[b]-r));
-        const delta=p.map((a,b)=>a-core[b]),len=Math.hypot(...delta);
-        const n=delta.map(a=>a/len);
-        vertices.push(...core.map((a,b)=>center[b]+a+r*n[b]),...n);
-      }
-      for(let row=0;row<6;row++) for(let col=0;col<6;col++){
-        const a=start+7*row+col;
-        indices.push(a,a+1,a+7,a+1,a+8,a+7);
-      }
-    }
-    parts.push({id,vertices,indices,axis:[0,1,0],travel:[0,lift,0],pivot:[0,0,0],angle:0,rough:id==='wood' ? .48 : .92,metal:0,color:0xb5a28a});
-  }
-  const z=corner?-.36:0;
-  for(const side of [-1,1]){
-    for(const end of [-1,1]) box('wood',side*(half-.12),-.377,z+end*.34,.085,.15,.085,.009);
-    box('cloth',side*(half-.095),-.05,z,.19,.48,.92,.068,.07);
-  }
-  box('wood',0,-.28,z,half*2-.04,.085,.88,.022);
-  box('cloth',0,-.19,z,half*2-.36,.14,.88,.042);
-  box('cloth',0,.092,z-.36,half*2-.34,.6,.18,.064);
-  const count=width<215?2:3, span=(2*half-.38)/count;
-  for(let i=0;i<count;i++){
-    const x=(i-(count-1)/2)*span, extra=corner&&i===0?.72:0;
-    if(extra){
-      box('wood',x,-.28,z+.8,span,.085,.74,.02);
-      box('cloth',x,-.19,z+.8,span,.14,.74,.04);
-      for(const side of [-1,1]) box('wood',x+side*(span/2-.08),-.377,z+1.08,.085,.15,.085,.009);
-    }
-    box('cloth',x,-.032,z+.09+extra/2,span-.009,.19,.75+extra,.074,.16);
-    box('cloth',x,.255,z-.165,span-.012,.413,.218,.089,.33);
-  }
-  if(room){
-    box('rug',0,-.485,.38,2*half+.72,.045,2.46,.018);
-    const x=corner ? .42 : 0;
-    box('wood',x,-.085,1.04,.94,.055,.49,.024);
-    for(const side of [-1,1]) box('wood',x+side*.32,-.285,1.04,.07,.35,.37,.018);
-    box('paper',x-.19,-.031,1.04,.30,.045,.21,.01);
-    box('cover',x-.16,.01,1.04,.26,.035,.18,.008);
-    box('clay',half+.44,-.18,-.13,.39,.55,.39,.085);
-    box('wood',half+.44,.112,-.13,.32,.04,.32,.015);
-  }
-  return {build:'aura-1',parts};
-}
-const $=id=>document.getElementById(id), root=$('studio'), canvas=root.querySelector('canvas'), photo=root.querySelector('img');
-const model=$('modelRef'), width=$('spanPick'), lift=$('liftPick'), groups=['fabrics','woods'];
-const items=ITEMS.filter(i=>['sofas','corners'].includes(i.category));
+'use strict';
+const $=id=>document.getElementById(id);
 const tr=(ar,en)=>currentLang==='ar'?ar:en;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const hero=$('firstScene'), poster=$('nativeHero').querySelector('img'), button=$('liftHero');
+let first,angle=-.32,progress=0,target=0,frame,tracking,heroVisible=true;
+function label(){
+  button.textContent=target?tr('أعد الوسائد','Replace cushions'):tr('ارفع الوسائد','Lift cushions');
+  button.setAttribute('aria-pressed',String(!!target));
+  hero.setAttribute('aria-label',tr('كنبة أورا. الأسهم للتدوير، مسافة للوسائد، R لإعادة الضبط','Aura sofa. Arrows rotate, Space lifts cushions, R resets'));
+  $('visualNotice').textContent=tr('المجسمات توضيحية. راجع المقاسات وتشطيبات الموديل مع المعرض قبل الطلب.','Illustrative models. Confirm dimensions and finishes with the showroom before ordering.');
+}
+function paint(){
+  if(!first||!heroVisible)return;
+  const aspect=hero.clientWidth/hero.clientHeight;
+  first.draw({yaw:angle,pitch:.245,distance:Math.max(3.25,4.32/aspect),progress});
+  poster.hidden=true;
+}
+function staticHero(){
+  first=null;
+  hero.hidden=true;poster.hidden=false;
+  poster.src=target?'generated/an-01-open.png':'generated/hero.png';
+  poster.dataset.saqlView=target?'an-01-open':'hero';
+}
+function move(next){
+  cancelAnimationFrame(frame);
+  target=next;label();
+  if(!first){staticHero();return;}
+  const from=progress,start=performance.now();
+  function animate(time){
+    const t=reduced.matches||!heroVisible?1:Math.min(1,(time-start)/480);
+    progress=from+(target-from)*t*t*(3-2*t);
+    paint();
+    if(t<1)frame=requestAnimationFrame(animate);
+  }
+  animate(start);
+}
+button.onclick=()=>move(1-target);
+hero.onkeydown=e=>{
+  if(e.key===' ')move(1-target);
+  else if(e.key.toLowerCase()==='r'){angle=-.32;move(0);}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){angle+=e.key==='ArrowRight' ? .23 : -.23;paint();}
+  else return;
+  e.preventDefault();
+};
+hero.onpointerdown=e=>{tracking=e.clientX;hero.setPointerCapture(e.pointerId);};
+hero.onpointermove=e=>{
+  if(tracking==null||Math.abs(e.clientX-tracking)<3)return;
+  angle+=(e.clientX-tracking)/122;tracking=e.clientX;paint();
+};
+hero.onlostpointercapture=hero.onpointercancel=()=>tracking=null;
+hero.addEventListener('webglcontextlost',staticHero);
+try{first=window.saql(hero);paint();}catch(error){staticHero();}
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;paint();}).observe(hero);
+addEventListener('resize',paint);
+const root=$('studio'),canvas=root.querySelector('canvas'),photo=root.querySelector('img'),stage=root.querySelector('.stage');
+const model=$('modelRef'),width=$('spanPick'),lift=$('liftPick'),groups=['fabrics','woods'];
+const items=ITEMS.filter(i=>['sofas','corners'].includes(i.category));
 const item=()=>items.find(i=>i.id===model.value)||items[0];
 const finish=k=>selectedPalette[k]||MATERIALS_DATA[k][0];
 let manual=false,yaw=-.32,view,visible=false,failed=false,geometry='',drag;
+const cache=window.auraScenes={'an-01':window.SAQL_SCENE};
+const pending=new Map();
+function request(id){
+  if(cache[id]||pending.has(id))return;
+  const script=document.createElement('script');
+  script.src='generated/'+id+'.js';
+  pending.set(id,script);
+  script.onload=()=>{pending.delete(id);draw();};
+  script.onerror=()=>{
+    pending.delete(id);
+    if(id===item().id||(id==='styling'&&$('roomPick').checked))fallback();
+  };
+  document.head.appendChild(script);
+}
+let activeParts=[];
 function draw(){
   if(!visible||failed)return;
+  const room=$('roomPick').checked,id=item().id,key=id+room;
   try{
-    const room=$('roomPick').checked, corner=item().category==='corners', key=width.value+corner+room;
-    if(key!==geometry){
+    if(geometry!==key){
+      if(!cache[id]||(room&&!cache.styling)){
+        stage.setAttribute('aria-busy','true');
+        photo.src=item().img;photo.alt=item()['title_'+currentLang];photo.hidden=false;
+        canvas.hidden=true;
+        request(id);if(room)request('styling');
+        return;
+      }
       view?.dispose();
-      view=window.saql(canvas,seating(+width.value,corner,room));
+      activeParts=room?cache[id].parts.concat(cache.styling.parts):cache[id].parts;
+      view=window.saql(canvas,{build:cache[id].build,parts:activeParts});
       geometry=key;
     }
+    stage.setAttribute('aria-busy','false');
+    canvas.hidden=false;photo.hidden=true;
+    const colors={}, cloth=parseInt(finish('fabrics').color.slice(1),16),wood=parseInt(finish('woods').color.slice(1),16);
+    for(const p of cache[id].parts){
+      if(p.id.startsWith('fabric_'))colors[p.id]=cloth;
+      if(p.id.startsWith('wood_'))colors[p.id]=wood;
+    }
     const ratio=canvas.clientWidth/canvas.clientHeight;
-    const extent=room?Math.hypot(width.value/200+.67,1.62):Math.hypot(width.value/200,corner ? .85 : .48);
-    view.draw({yaw,pitch:room ? .46 : .29,distance:1+Math.max(3.1+extent*.74,3.18*extent/ratio),
-      progress:lift.value/100,colors:{rug:0xb79f81,paper:0xf8efdb,cover:0x20493c,clay:0x9e5941,cloth:parseInt(finish('fabrics').color.slice(1),16),wood:parseInt(finish('woods').color.slice(1),16)}});
-  }catch(error){
-    console.warn('Aura 3D',error);
-    fallback();
-  }
+    const extent=Math.hypot(width.value/(room?155:200),room?1.56:id.startsWith('rk') ? .84 : .47);
+    view.draw({yaw,pitch:room ? .46 : .26,spanScale:width.value/240,
+      distance:Math.max(room?5.55:3.54,3.16*extent/ratio+.36),
+      progress:lift.value/100,colors});
+  }catch(error){console.warn('Aura 3D',error);fallback();}
 }
 function fallback(){
   failed=true;
@@ -86,6 +114,7 @@ function fallback(){
   refresh();
 }
 function update(){
+  root.style.setProperty('--sample',finish('fabrics').color+'55');
   const ref=item(), depth=ref.category==='corners'?163:93;
   const cm=tr(' سم',' cm'), dims=width.value+' × '+depth+cm;
   $('spanValue').textContent=width.value+cm;
@@ -103,6 +132,7 @@ function update(){
   draw();
 }
 function refresh(){
+  label();
   const selected=item().id;
   root.querySelectorAll('[data-copy]').forEach(el=>el.textContent=tr(...el.dataset.copy.split('|')));
   $('studio-note').textContent=failed?tr('صورة مرجعية ثابتة. المقاسات والخامات المقترحة تظهر في طلب التسعير.','Static reference photo. Your quote includes the proposed size and finishes.'):
@@ -136,14 +166,16 @@ $('modalStudio').onclick=()=>{
 };
 $('refDetails').onclick=()=>openModal(item().id);
 for(const input of [$('roomPick'),width,lift,model,$('calcLength'),$('calcWidth')])input.addEventListener('input',update);
-function turn(step){manual=true;yaw=step?yaw+step*.32:-.32;draw();}
+function turn(step){manual=true;if(!step){lift.value=0;$('roomPick').checked=false;}yaw=step?yaw+step*.32:-.32;draw();}
 root.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>turn(+b.dataset.turn));
 canvas.onkeydown=e=>{
+  if(e.key===' '){e.preventDefault();lift.value=+lift.value?0:100;draw();}
+  if(e.key.toLowerCase()==='r')turn(0);
   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1);}
 };
 canvas.onpointerdown=e=>{manual=true;drag=e.clientX;canvas.setPointerCapture(e.pointerId);};
 canvas.onpointermove=e=>{
-  if(drag==null)return;
+  if(drag==null||Math.abs(e.clientX-drag)<3)return;
   yaw+=(e.clientX-drag)/110;drag=e.clientX;draw();
 };
 canvas.onlostpointercapture=canvas.onpointercancel=()=>drag=null;

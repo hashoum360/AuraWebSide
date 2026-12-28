@@ -12,13 +12,13 @@ window.saql = function(canvas, scene=window.SAQL_SCENE) {
   }
   shader(gl.VERTEX_SHADER,[
     "layout(location=0) in vec3 position; layout(location=1) in vec3 normal;",
-    "uniform vec3 pivot,travel,axis; uniform float angle,t,yaw,pitch,distanceZ,aspect;",
+    "uniform vec3 pivot,travel,axis; uniform float angle,t,yaw,pitch,distanceZ,aspect,spanScale;",
     "out vec3 N; out vec3 V;",
     "vec3 rot(vec3 v,vec3 a,float r){return v*cos(r)+cross(a,v)*sin(r)+a*dot(a,v)*(1.-cos(r));}",
     "vec3 orbit(vec3 v){return rot(rot(v,vec3(0,1,0),yaw),vec3(1,0,0),pitch);}",
     "void main(){",
-    " vec3 p=orbit(rot(position-pivot,axis,angle*t)+pivot+travel*t);",
-    " N=orbit(rot(normal,axis,angle*t)); V=vec3(0,0,distanceZ)-p;",
+    " vec3 obj=rot(position-pivot,axis,angle*t)+pivot+travel*t; obj.x*=spanScale; vec3 p=orbit(obj);",
+    " N=orbit(normalize(rot(normal,axis,angle*t)/vec3(spanScale,1.,1.))); V=vec3(0,0,distanceZ)-p;",
     " gl_Position=vec4(2.6*p.x/aspect,2.6*p.y,1.002*V.z-.2002,V.z);",
     "}"
   ].join("\n"));
@@ -41,7 +41,7 @@ window.saql = function(canvas, scene=window.SAQL_SCENE) {
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   const u={};
-  for(const k of "pivot travel axis angle t yaw pitch distanceZ aspect base rough metal".split(" "))
+  for(const k of "pivot travel axis angle t yaw pitch distanceZ aspect spanScale base rough metal".split(" "))
     u[k]=gl.getUniformLocation(program,k);
   const meshes=scene.parts.map(p=>{
     const vao=gl.createVertexArray();gl.bindVertexArray(vao);
@@ -57,13 +57,13 @@ window.saql = function(canvas, scene=window.SAQL_SCENE) {
     return {p,vao,vb,ib};
   });
   let draws=0;
-  function draw({yaw=0,pitch=0,distance=4,progress=0,parts={},colors={}}={}){
+  function draw({yaw=0,pitch=0,distance=4,spanScale=1,progress=0,parts={},colors={}}={}){
     const dpr=Math.min(2,window.devicePixelRatio||1);
     const w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     gl.viewport(0,0,w,h);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniform1f(u.aspect,w/h);gl.uniform1f(u.distanceZ,distance);
+    gl.uniform1f(u.spanScale,spanScale);gl.uniform1f(u.aspect,w/h);gl.uniform1f(u.distanceZ,distance);
     gl.uniform1f(u.yaw,yaw);gl.uniform1f(u.pitch,pitch);
     for(const {p,vao} of meshes){
       gl.bindVertexArray(vao);

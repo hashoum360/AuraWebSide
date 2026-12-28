@@ -1,2 +1,7 @@
 node_modules/
 .DS_Store
+store/assets/
+store/index.html
+store/generated/
+store/__pycache__/
+screenshots/

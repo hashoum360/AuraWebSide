@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aura Furniture — Bespoke Furniture | أورا للأثاث</title>
-  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="icon" type="image/png" href="generated/an-01.png" />
   <meta name="description" content="Aura Furniture — Bespoke home furniture handcrafted in Alexandria. Visit our Smouha showroom." />
     <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.aurafurnitureshop.com/" />
@@ -255,7 +255,25 @@
 .more,#checkRoom{text-decoration:underline;text-underline-offset:4px}
 #studio [hidden],#studio.static .explode,#studio.static .orbit{display:none}
 #studio :focus-visible{outline:3px solid #a67636;outline-offset:2px}
-@media(max-width:850px){.atelier{grid-template-columns:100%;gap:20px}#studio canvas,#studio img{height:clamp(300px,80vw,440px)}}</style></head>
+@media(max-width:850px){.atelier{grid-template-columns:100%;gap:20px}#studio canvas,#studio img{height:clamp(300px,80vw,440px)}}</style><style>
+.auraSeal{display:grid;place-items:center;color:#f8efdf;background:#1b4332;border:3px double #d6bc91;border-radius:50%;width:clamp(44px,6vw,74px);aspect-ratio:1;font:italic 36px Georgia}
+.auraAddress{display:block;background:#ede4d6;color:#214331;text-align:center;padding:3rem 1rem;line-height:2;letter-spacing:.12em;font-size:.8rem}
+.roomPlate{background:#eedfca;aspect-ratio:1.5;align-self:center}
+#nativeHero{isolation:isolate;background:linear-gradient(145deg,#faf7f1,#dbc9b0);overflow:hidden}
+#nativeHero:before{content:"";position:absolute;inset:56% 9% 12%;background:radial-gradient(ellipse,#48382b59,transparent 69%)}
+#nativeHero img,#nativeHero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:pan-y;cursor:grab}
+#nativeHero canvas:focus-visible{outline:3px solid #935029;outline-offset:-4px}
+#liftHero,.auraLabel{position:absolute;inset-inline-start:6%;color:#173c2d;font-size:14px;font-weight:700}
+#liftHero{bottom:6%;background:#fffdf5;border-radius:28px;padding:12px 21px}
+.auraLabel{top:7%;left:6%;font:600 12px system-ui;letter-spacing:.16em}
+#studio img{object-fit:contain}
+#studio .stage{background:linear-gradient(140deg,var(--sample,#ece1d1),#faf8f3 53%,#e4d5c2)}
+#studio .stage:before{inset:54% 7% 18%}
+#studio .stage[aria-busy=true] canvas{visibility:hidden}
+#studio select{padding-inline-end:10px}
+@media(max-width:900px){.hero-layout{grid-template-columns:1fr}#nativeHero{grid-row:1;aspect-ratio:auto;min-height:clamp(280px,77vw,455px)}.hero-copy{padding:1.5rem}.roomPlate{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
 <body class="antialiased selection:bg-aura-orange/20 selection:text-aura-green">
   <div id="scrollProgress" aria-hidden="true"></div>
 
@@ -265,7 +283,7 @@
   <header id="siteHeader" class="sticky top-0 z-40 bg-aura-cream/95 backdrop-blur border-b border-aura-sand transition-shadow duration-300">
     <div class="header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
       <a href="#home" class="flex items-center gap-4 shrink-0 group">
-        <img src="assets/images/logo.png" alt="Aura Furniture Logo" class="header-logo-img w-20 h-20 sm:w-24 sm:h-24 rounded-full object-contain shadow-lg ring-2 ring-aura-green/15 group-hover:scale-105" />
+        <span class="auraSeal" aria-hidden="true">A</span>
         <div class="leading-tight">
           <div class="font-extrabold text-xl sm:text-3xl text-aura-green tracking-tight" data-i18n="brandName">Aura Furniture</div>
           <div class="text-[11px] sm:text-xs text-aura-orange font-bold tracking-[0.22em] uppercase mt-1">Bespoke Furniture</div>
@@ -329,62 +347,12 @@
           <a href="#showroom" class="hero-secondary" data-i18n="heroCtaSecondary">زر معرض سموحة</a>
         </div>
       </div>
-<style>
-#dressing {position:relative;overflow:hidden;display:grid;align-items:center;background:#c9ae8f;direction:ltr;min-height:0;aspect-ratio:auto}
-#dressing::before {content:"";position:absolute;inset:-30px;background:url(assets/images/walnut.png) center/cover;filter:blur(20px)}
-#dressing .room-view {position:relative;width:100%;aspect-ratio:3/2;touch-action:pan-y;user-select:none;cursor:grab}
-#dressing .room-view:active {cursor:grabbing}
-#dressing .glass-pair {position:absolute;top:7.3%;height:79.3%;display:flex;perspective:1800px}
-#dressing .glass-pair i {width:50%;height:100%;transform-origin:left;transform:rotateY(calc(-1 * var(--swing)));border:clamp(1px,.19vw,3px) solid #382e24;background:linear-gradient(100deg,#fff6e530,transparent 32%,#110e0c29 72%),linear-gradient(90deg,#ffedd51c 9%,transparent 10% 12%,#ffecd312 13% 35%,transparent 36%),#261e1852;box-shadow:inset 0 0 0 1px #d6b69477,2px 2px 6px #190c0340;transition:transform .85s cubic-bezier(.22,.68,.26,1)}
-#dressing .glass-pair i+i {transform-origin:right;transform:rotateY(var(--swing))}
-#dressing .glass-pair i::after {content:"";position:absolute;right:4%;width:3%;height:19%;top:43%;background:linear-gradient(90deg,#654329,#f5dbac,#946c41);box-shadow:1px 2px 3px #0008}
-#dressing .glass-pair i+i::after {right:auto;left:4%}
-#dressing button {position:absolute;left:50%;bottom:2%;transform:translateX(-50%);border:1px solid #ffffff60;background:#143c30f2;color:white;padding:0 1.2rem;min-height:42px;border-radius:30px;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 3px 16px #261c122b}
-#dressing button:focus-visible {outline:3px solid white}
-body.room-visible #floatingQuoteBtn [data-i18n],body.room-visible #backToTopBtn {display:none}
-body.room-visible #floatingQuoteBtn {padding:8px;gap:4px}
-body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
-@media(max-width:900px){#dressing {padding-bottom:48px;background:#e7d7c3}#dressing::before{display:none}#dressing button{bottom:4px;min-height:40px}}
-@media(prefers-reduced-motion:reduce){#dressing .glass-pair i{transition:none}}
-</style>
-<div class="hero-media" id="dressing" style="--swing:84deg">
-  <div class="room-view">
-    <img src="assets/images/walnut.png" alt="دريسنج من خشب الجوز بإضاءة داخلية دافئة" width="1536" height="1024" draggable="false" fetchpriority="high">
-    <div class="glass-pair" style="left:15.4%;width:23.3%"><i></i><i></i></div>
-    <div class="glass-pair" style="left:38.7%;width:23%"><i></i><i></i></div>
-    <div class="glass-pair" style="left:61.7%;width:23.2%"><i></i><i></i></div>
-  </div>
-  <button type="button"></button>
+<div class="hero-media" id="nativeHero">
+  <img src="generated/hero.png" data-saql-view="hero" alt="كنبة أورا" fetchpriority="high">
+  <canvas id="firstScene" tabindex="0" aria-label="كنبة أورا"></canvas>
+  <div class="auraLabel" dir="ltr">AURA　/　AN–01</div>
+  <button id="liftHero" type="button" aria-pressed="false">ارفع الوسائد</button>
 </div>
-<script>
-(()=>{
-  const root=document.getElementById('dressing'),view=root.querySelector('.room-view'),btn=root.querySelector('button');
-  let open=true,start;
-  function render(){
-    const en=document.documentElement.lang==='en';
-    root.style.setProperty('--swing',open?'84deg':'0deg');
-    btn.textContent=en?(open?'Close glass doors':'Open glass doors'):(open?'إغلاق الضلف الزجاجية':'فتح الضلف الزجاجية');
-    view.querySelector('img').alt=en?'Walnut dressing wardrobe with warm lighting':'دريسنج من خشب الجوز بإضاءة داخلية دافئة';
-  }
-  btn.onclick=()=>{open=!open;render()};
-  view.onpointerdown=e=>{
-    if(!e.isPrimary||e.button!==0)return;
-    start=e.clientX;
-    view.setPointerCapture(e.pointerId);
-  };
-  view.onpointercancel=()=>{start=undefined};
-  view.onpointerup=e=>{
-    if(start===undefined||!e.isPrimary)return;
-    const delta=e.clientX-start;
-    start=undefined;
-    open=Math.abs(delta)<12?!open:delta>0;
-    render();
-  };
-  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  new IntersectionObserver(([entry])=>document.body.classList.toggle('room-visible',entry.isIntersecting)).observe(root);
-  render();
-})();
-</script>
     </div>
   </section>
 
@@ -417,9 +385,9 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
   <section id="studio" aria-labelledby="studio-title">
   <div class="atelier">
     <div class="stage">
-      <div class="studio-mark">A U R A　 /　 3D</div>
+      <div class="studio-mark" dir="ltr">A U R A　 /　 3D</div>
       <canvas tabindex="0" aria-label="تدوير النموذج"></canvas>
-      <img hidden loading="lazy" alt="">
+      <img hidden alt="">
       <div class="orbit" dir="ltr">
         <button data-turn="-1">↶</button><button data-turn="0">360°</button><button data-turn="1">↷</button>
       </div>
@@ -441,7 +409,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
       </label>
       <a href="#planner-faq" id="checkRoom"></a>
       <a id="studioWa" target="_blank" rel="noopener noreferrer" data-copy="اطلب تسعير التصميم عبر واتساب|Get a quote on WhatsApp"></a>
-      <div class="more"><a href="#materials" data-copy="دليل الخامات|Material library"></a><button id="refDetails" data-copy="صورة الموديل وتفاصيله|Model photo and details"></button></div>
+      <div class="more"><a href="#materials" data-copy="دليل الخامات|Material library"></a><button id="refDetails" data-copy="تفاصيل الموديل|Model details"></button></div>
     </div>
   </div>
 </section>
@@ -450,7 +418,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
       <div class="flex flex-col gap-6 mb-8">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-aura-orange" data-i18n="colEyebrow">تشكيلة أورا</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-aura-green mt-1" data-i18n="colTitle">استكشف مجموعاتنا</h2>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-aura-green mt-1" data-i18n="colTitle">استكشف مجموعاتنا</h2><p id="visualNotice" class="text-sm text-aura-muted mt-2"></p>
           <p class="text-sm text-aura-muted mt-2 max-w-xl" data-i18n="colSubtitle">
             اختر القسم للاطلاع على التفاصيل، ويمكنك طلب عرض سعر فوري لأي قطعة بمقاساتك الخاصة عبر واتساب.
           </p>
@@ -535,8 +503,8 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
         <!-- Interactive Image with Hotspots -->
-        <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-aura-sand shadow-lg bg-aura-greenDark min-h-[340px] sm:min-h-[430px]">
-          <img id="shopRoomImg" src="assets/images/hero-living-room.jpg" alt="Shop the Room Scene" loading="lazy" class="w-full h-full object-cover opacity-90 transition-all duration-500" />
+        <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-aura-sand shadow-lg roomPlate">
+          <img id="shopRoomImg" src="generated/room-living.png" alt="Shop the Room Scene" loading="lazy" class="w-full h-full object-cover opacity-90 transition-all duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none"></div>
           <div id="shopRoomHotspots" class="absolute inset-0"></div>
           <div class="absolute bottom-4 start-4 end-4 flex flex-wrap items-center justify-between gap-2 text-white">
@@ -646,7 +614,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
   <section id="craft" class="py-16 bg-aura-sand/60 border-y border-aura-sand">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <div class="rounded-2xl overflow-hidden shadow-xl border border-white">
-        <img loading="lazy" src="assets/images/craft-dining-room.jpg"
+        <img loading="lazy" src="generated/room-dining.png"
              alt="Aura Furniture Bespoke Dining Room Craftsmanship"
              class="w-full h-auto object-cover" />
       </div>
@@ -941,16 +909,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
             فتح في خرائط جوجل ↗
           </a>
         </div>
-        <div class="w-full h-80 sm:h-96 bg-aura-cream">
-          <iframe
-            title="Aura Furniture Smouha Showroom Location"
-            src="https://maps.google.com/maps?q=31.210389,29.958444&hl=ar&z=17&output=embed"
-            class="w-full h-full border-0"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen>
-          </iframe>
-        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=31.210389,29.958444" target="_blank" rel="noopener noreferrer" class="auraAddress" dir="ltr">SMOUHA · ALEXANDRIA　↗<br>31.210389° N　29.958444° E</a>
       </div>
     </div>
   </section>
@@ -986,7 +945,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
   <footer class="bg-aura-greenDark text-white/80 py-8 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
       <div class="flex items-center gap-3.5 font-semibold text-white">
-        <img loading="lazy" src="assets/images/logo.png" alt="Aura Furniture Logo" class="w-16 h-16 rounded-full object-contain shadow-lg ring-2 ring-white/25 bg-aura-cream" />
+        <span class="auraSeal" aria-hidden="true">A</span>
         <div class="leading-snug">
           <div class="font-extrabold text-sm text-white">Aura Furniture <span class="text-aura-orange font-bold text-xs tracking-wider uppercase ms-1">Bespoke Furniture</span></div>
           <div class="text-[11px] text-white/70">© 2026 • <span data-i18n="footerRights">جميع الحقوق محفوظة</span></div>
@@ -1015,7 +974,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
   <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="modal-animate bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-aura-sand my-6">
       <div class="relative">
-        <img loading="lazy" id="modalImg" src="" alt="" class="w-full h-64 sm:h-72 object-contain bg-aura-cream p-3" />
+        <img loading="lazy" id="modalImg" alt="" class="w-full h-64 sm:h-72 object-contain bg-aura-cream p-3" />
         <span id="modalAvailBadge" class="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-extrabold shadow"></span>
         <button id="closeModalBtn" type="button" aria-label="Close"
                 class="absolute top-3 end-3 w-9 h-9 rounded-full bg-black/60 text-white font-bold flex items-center justify-center hover:bg-black/80 transition">
@@ -1107,7 +1066,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sh-01",
     "code": "SH-01",
     "category": "shoes",
-    "img": "assets/images/items/sh-01.jpg",
+    "img": "generated/sh-01.png",
     "title_ar": "جزامة نورديك خشب فاتح وأبيض",
     "title_en": "Nordic Oak & White Shoe Cabinet",
     "desc_ar": "ضلفتان + درج علوي + 4 أرفف جانبية + أرجل خشب مائلة",
@@ -1133,7 +1092,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sh-02",
     "code": "SH-02",
     "category": "shoes",
-    "img": "assets/images/items/sh-02.jpg",
+    "img": "generated/sh-02.png",
     "title_ar": "جزامة مدخل سليم قلاب بمرآة",
     "title_en": "Slim Flip-Door Entryway Cabinet",
     "desc_ar": "تصميم نحيف للممرات الضيقة بأبواب قلاب لامعة وإطار جوزي",
@@ -1159,7 +1118,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sh-03",
     "code": "SH-03",
     "category": "shoes",
-    "img": "assets/images/items/sh-03.jpg",
+    "img": "generated/sh-03.png",
     "title_ar": "جزامة مودرن جوزي وأبيض",
     "title_en": "Modern Walnut & White Cabinet",
     "desc_ar": "ضلفتان + سطح علوي بحافة حماية + رف سفلي مفتوح",
@@ -1185,7 +1144,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sh-04",
     "code": "SH-04",
     "category": "shoes",
-    "img": "assets/images/items/sh-04.jpg",
+    "img": "generated/sh-04.png",
     "title_ar": "جزامة إسبريسو وأبيض برف علوي",
     "title_en": "Espresso & White Display Cabinet",
     "desc_ar": "ضلفتان + رف علوي عرضي للديكور + 4 أرفف جانبية",
@@ -1211,7 +1170,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sh-05",
     "code": "SH-05",
     "category": "shoes",
-    "img": "assets/images/items/sh-05.jpg",
+    "img": "generated/sh-05.png",
     "title_ar": "جزامة جوزي بدون مقابض (5 أرفف)",
     "title_en": "Handleless Walnut 5-Shelf Cabinet",
     "desc_ar": "ضلفتان بفتحة سحب مدمجة + 5 أرفف جانبية بيضاء واسعة",
@@ -1237,7 +1196,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sh-06",
     "code": "SH-06",
     "category": "shoes",
-    "img": "assets/images/items/sh-06.jpg",
+    "img": "generated/sh-06.png",
     "title_ar": "جزامة أبيض مودرن واسعة",
     "title_en": "Pure White Wide Shoe Cabinet",
     "desc_ar": "لون أبيض ناصع بضلفتين + 5 أرفف جانبية بسعة تخزين عالية",
@@ -1263,7 +1222,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sh-07",
     "code": "SH-07",
     "category": "shoes",
-    "img": "assets/images/items/sh-07.jpg",
+    "img": "generated/sh-07.png",
     "title_ar": "جزامة مدخل مدمجة كلاسيك أبيض",
     "title_en": "Compact Classic White Cabinet",
     "desc_ar": "حجم عملي للمساحات الصغيرة بضلفتين + درج علوي للمفاتيح",
@@ -1289,7 +1248,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sh-08",
     "code": "SH-08",
     "category": "shoes",
-    "img": "assets/images/items/sh-08.jpg",
+    "img": "generated/sh-08.png",
     "title_ar": "جزامة جوزي داكن بحفر مخفي",
     "title_en": "Dark Walnut Handleless Cabinet",
     "desc_ar": "درج علوي عريض + ضلفتان بحفر مخفي + رف سفلي مفتوح",
@@ -1315,7 +1274,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sh-09",
     "code": "SH-09",
     "category": "shoes",
-    "img": "assets/images/items/sh-09.jpg",
+    "img": "generated/sh-09.png",
     "title_ar": "جزامة 3 ضلف أبيض بسطح أسود",
     "title_en": "3-Door Glossy White & Black Top",
     "desc_ar": "3 ضلف تخزين واسعة + حافة سحب سوداء عصرية",
@@ -1341,7 +1300,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "an-01",
     "code": "AN-01",
     "category": "sofas",
-    "img": "assets/images/items/an-01.jpg",
+    "img": "generated/an-01.png",
     "title_ar": "طقم أنتريه أورا موديل 1",
     "title_en": "Aura Living Set Model 1",
     "desc_ar": "تصميم مودرن مريح متاح بتشكيلة ألوان وأقمشة مخصصة",
@@ -1367,7 +1326,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "an-02",
     "code": "AN-02",
     "category": "sofas",
-    "img": "assets/images/items/an-02.jpg",
+    "img": "generated/an-02.png",
     "title_ar": "طقم أنتريه أورا موديل 2",
     "title_en": "Aura Living Set Model 2",
     "desc_ar": "تصميم مودرن مريح متاح بتشكيلة ألوان وأقمشة مخصصة",
@@ -1393,7 +1352,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "an-03",
     "code": "AN-03",
     "category": "sofas",
-    "img": "assets/images/items/an-03.jpg",
+    "img": "generated/an-03.png",
     "title_ar": "طقم أنتريه أورا موديل 3",
     "title_en": "Aura Living Set Model 3",
     "desc_ar": "تصميم مودرن مريح متاح بتشكيلة ألوان وأقمشة مخصصة",
@@ -1419,7 +1378,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "an-04",
     "code": "AN-04",
     "category": "sofas",
-    "img": "assets/images/items/an-04.jpg",
+    "img": "generated/an-04.png",
     "title_ar": "طقم أنتريه أورا موديل 4",
     "title_en": "Aura Living Set Model 4",
     "desc_ar": "تصميم مودرن مريح متاح بتشكيلة ألوان وأقمشة مخصصة",
@@ -1445,7 +1404,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "an-05",
     "code": "AN-05",
     "category": "sofas",
-    "img": "assets/images/items/an-05.jpg",
+    "img": "generated/an-05.png",
     "title_ar": "طقم أنتريه أورا موديل 5",
     "title_en": "Aura Living Set Model 5",
     "desc_ar": "تصميم مودرن مريح متاح بتشكيلة ألوان وأقمشة مخصصة",
@@ -1471,7 +1430,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "rk-01",
     "code": "RK-01",
     "category": "corners",
-    "img": "assets/images/items/rk-01.jpg",
+    "img": "generated/rk-01.png",
     "title_ar": "ركنة أنجيلينا (Angelina)",
     "title_en": "Angelina Sectional",
     "desc_ar": "ركنة واسعة مثالية للاستقبال وغرف المعيشة العائلية",
@@ -1497,7 +1456,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "rk-02",
     "code": "RK-02",
     "category": "corners",
-    "img": "assets/images/items/rk-02.jpg",
+    "img": "generated/rk-02.png",
     "title_ar": "ركنة ريلاكس (Relax)",
     "title_en": "Relax Sectional",
     "desc_ar": "أقصى درجات الراحة مع مساند مريحة وتنجيد فاخر",
@@ -1523,7 +1482,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "rk-03",
     "code": "RK-03",
     "category": "corners",
-    "img": "assets/images/items/rk-03.jpg",
+    "img": "generated/rk-03.png",
     "title_ar": "ركنة كابري (Capri)",
     "title_en": "Capri Sectional",
     "desc_ar": "تصميم إيطالي أنيق يناسب المساحات العصرية",
@@ -1549,7 +1508,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "rk-04",
     "code": "RK-04",
     "category": "corners",
-    "img": "assets/images/items/rk-04.jpg",
+    "img": "generated/rk-04.png",
     "title_ar": "ركنة باليرمو (Palermo)",
     "title_en": "Palermo Sectional",
     "desc_ar": "ركنة عملية بتوزيع متوازن وشكل جمالي راقٍ",
@@ -1575,7 +1534,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "rk-05",
     "code": "RK-05",
     "category": "corners",
-    "img": "assets/images/items/rk-05.jpg",
+    "img": "generated/rk-05.png",
     "title_ar": "ركنة فيينا (Vienna)",
     "title_en": "Vienna Sectional",
     "desc_ar": "تفاصيل تنجيد متقنة وخامات عالية التحمل",
@@ -1601,7 +1560,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sb-01",
     "code": "SB-01",
     "category": "sofabeds",
-    "img": "assets/images/items/sb-01.jpg",
+    "img": "generated/sb-01.png",
     "title_ar": "كنبة سرير كارو (Caro)",
     "title_en": "Caro Sofa Bed",
     "desc_ar": "تصميم أنيق يتحول بسهولة إلى سرير مريح للضيوف",
@@ -1627,7 +1586,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sb-02",
     "code": "SB-02",
     "category": "sofabeds",
-    "img": "assets/images/items/sb-02.jpg",
+    "img": "generated/sb-02.png",
     "title_ar": "كنبة سرير زينو (Zeno)",
     "title_en": "Zeno Sofa Bed",
     "desc_ar": "كنبة سرير عملية بتنجيد مريح وخطوط عصرية",
@@ -1653,7 +1612,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sb-03",
     "code": "SB-03",
     "category": "sofabeds",
-    "img": "assets/images/items/sb-03.jpg",
+    "img": "generated/sb-03.png",
     "title_ar": "كنبة سرير سولا بالبف (Sola + Pouf)",
     "title_en": "Sola Sofa Bed with Pouf",
     "desc_ar": "تأتي مع بف إضافي لراحة أكبر ومساحة استرخاء مرنة",
@@ -1679,7 +1638,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "sb-04",
     "code": "SB-04",
     "category": "sofabeds",
-    "img": "assets/images/items/sb-04.jpg",
+    "img": "generated/sb-04.png",
     "title_ar": "كنبة سرير سولا (Sola)",
     "title_en": "Sola Sofa Bed",
     "desc_ar": "موديل سولا الكلاسيكي العصري بتشطيب متين",
@@ -1705,7 +1664,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "dn-01",
     "code": "DN-01",
     "category": "dining",
-    "img": "assets/images/items/dn-01.jpg",
+    "img": "generated/dn-01.png",
     "title_ar": "سفرة لونا (Luna)",
     "title_en": "Luna Dining Set",
     "desc_ar": "تصميم عصري هادئ بلمسة أخشاب دافئة وكراسي مريحة",
@@ -1731,7 +1690,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "dn-02",
     "code": "DN-02",
     "category": "dining",
-    "img": "assets/images/items/dn-02.jpg",
+    "img": "generated/dn-02.png",
     "title_ar": "سفرة توما جراي (Toma Grey)",
     "title_en": "Toma Grey Dining Set",
     "desc_ar": "تناسق أنيق بدرجات الرمادي العصري والتشطيب المتقن",
@@ -1757,7 +1716,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "dn-03",
     "code": "DN-03",
     "category": "dining",
-    "img": "assets/images/items/dn-03.jpg",
+    "img": "generated/dn-03.png",
     "title_ar": "سفرة توما براون (Toma Brown)",
     "title_en": "Toma Brown Dining Set",
     "desc_ar": "درجات البني الدافئ التي تضفي فخامة على غرفة الطعام",
@@ -1783,7 +1742,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "dn-04",
     "code": "DN-04",
     "category": "dining",
-    "img": "assets/images/items/dn-04.jpg",
+    "img": "generated/dn-04.png",
     "title_ar": "سفرة سورد (Sword)",
     "title_en": "Sword Dining Set",
     "desc_ar": "تصميم هندسي مميز لطاولة السفرة والبوفيه",
@@ -1809,7 +1768,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "dn-05",
     "code": "DN-05",
     "category": "dining",
-    "img": "assets/images/items/dn-05.jpg",
+    "img": "generated/dn-05.png",
     "title_ar": "سفرة ميرانو (Mirano)",
     "title_en": "Mirano Dining Set",
     "desc_ar": "سفرة ميرانو الفاخرة بخطوط عصرية متوازنة",
@@ -1835,7 +1794,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "mb-01",
     "code": "MB-01",
     "category": "master",
-    "img": "assets/images/items/mb-01.jpg",
+    "img": "generated/mb-01.png",
     "title_ar": "غرفة نوم رينا (Rena)",
     "title_en": "Rena Master Bedroom",
     "desc_ar": "تصميم هادئ وأنيق يوفر راحة وفخامة لغرفة النوم",
@@ -1861,7 +1820,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "mb-02",
     "code": "MB-02",
     "category": "master",
-    "img": "assets/images/items/mb-02.jpg",
+    "img": "generated/mb-02.png",
     "title_ar": "غرفة نوم برادو (Prado)",
     "title_en": "Prado Master Bedroom",
     "desc_ar": "خطوط عصرية قوية مع تنجيد مريح لظهر السرير",
@@ -1887,7 +1846,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "mb-03",
     "code": "MB-03",
     "category": "master",
-    "img": "assets/images/items/mb-03.jpg",
+    "img": "generated/mb-03.png",
     "title_ar": "غرفة نوم نابولي نيو (Napoli New)",
     "title_en": "Napoli New Master Bedroom",
     "desc_ar": "طابع إيطالي متجدد مع تفاصيل خشبية فاخرة",
@@ -1913,7 +1872,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "mb-04",
     "code": "MB-04",
     "category": "master",
-    "img": "assets/images/items/mb-04.jpg",
+    "img": "generated/mb-04.png",
     "title_ar": "غرفة نوم 3D",
     "title_en": "3D Master Bedroom",
     "desc_ar": "تصميم ثلاثي الأبعاد مميز يعطي حضوراً عصرياً",
@@ -1939,7 +1898,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "mb-05",
     "code": "MB-05",
     "category": "master",
-    "img": "assets/images/items/mb-05.jpg",
+    "img": "generated/mb-05.png",
     "title_ar": "غرفة نوم تورينو (Torino)",
     "title_en": "Torino Master Bedroom",
     "desc_ar": "أناقة متكاملة وتقسيمات تخزين ذكية",
@@ -1965,7 +1924,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "yb-01",
     "code": "YB-01",
     "category": "youth",
-    "img": "assets/images/items/yb-01.jpg",
+    "img": "generated/yb-01.png",
     "title_ar": "غرفة شبابي سانتيدو (Santido)",
     "title_en": "Santido Youth Room",
     "desc_ar": "تصميم عصري متكامل يناسب الشباب والأطفال",
@@ -1991,7 +1950,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "yb-02",
     "code": "YB-02",
     "category": "youth",
-    "img": "assets/images/items/yb-02.jpg",
+    "img": "generated/yb-02.png",
     "title_ar": "غرفة شبابي ميرو (Miro)",
     "title_en": "Miro Youth Room",
     "desc_ar": "ألوان متناسقة وتصميم عملي للمذاكرة والتخزين",
@@ -2017,7 +1976,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "yb-03",
     "code": "YB-03",
     "category": "youth",
-    "img": "assets/images/items/yb-03.jpg",
+    "img": "generated/yb-03.png",
     "title_ar": "غرفة شبابي جراي (Grey)",
     "title_en": "Grey Youth Room",
     "desc_ar": "درجات الرمادي العصرية المناسبة لكل الأذواق",
@@ -2043,7 +2002,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "yb-04",
     "code": "YB-04",
     "category": "youth",
-    "img": "assets/images/items/yb-04.jpg",
+    "img": "generated/yb-04.png",
     "title_ar": "غرفة شبابي روميو (Romeo)",
     "title_en": "Romeo Youth Room",
     "desc_ar": "تصميم أنيق ومتين يتحمل الاستخدام اليومي",
@@ -2069,7 +2028,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "yb-05",
     "code": "YB-05",
     "category": "youth",
-    "img": "assets/images/items/yb-05.jpg",
+    "img": "generated/yb-05.png",
     "title_ar": "غرفة شبابي سولا بينك (Sola Pink)",
     "title_en": "Sola Pink Youth Room",
     "desc_ar": "لمسة وردية ناعمة مثالية لغرف البنات",
@@ -2095,7 +2054,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "tb-01",
     "code": "TB-01",
     "category": "tables",
-    "img": "assets/images/items/tb-01.jpg",
+    "img": "generated/tb-01.png",
     "title_ar": "ترابيزة أورا موديل 1",
     "title_en": "Aura Modern Table Model 1",
     "desc_ar": "تصميم عصري أنيق متاح بتخصيص المقاس ولون الخشب",
@@ -2121,7 +2080,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "tb-02",
     "code": "TB-02",
     "category": "tables",
-    "img": "assets/images/items/tb-02.jpg",
+    "img": "generated/tb-02.png",
     "title_ar": "ترابيزة أورا موديل 2",
     "title_en": "Aura Modern Table Model 2",
     "desc_ar": "تصميم عصري أنيق متاح بتخصيص المقاس ولون الخشب",
@@ -2147,7 +2106,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "tb-03",
     "code": "TB-03",
     "category": "tables",
-    "img": "assets/images/items/tb-03.jpg",
+    "img": "generated/tb-03.png",
     "title_ar": "ترابيزة أورا موديل 3",
     "title_en": "Aura Modern Table Model 3",
     "desc_ar": "تصميم عصري أنيق متاح بتخصيص المقاس ولون الخشب",
@@ -2173,7 +2132,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "tb-04",
     "code": "TB-04",
     "category": "tables",
-    "img": "assets/images/items/tb-04.jpg",
+    "img": "generated/tb-04.png",
     "title_ar": "ترابيزة أورا موديل 4",
     "title_en": "Aura Modern Table Model 4",
     "desc_ar": "تصميم عصري أنيق متاح بتخصيص المقاس ولون الخشب",
@@ -2199,7 +2158,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "tb-05",
     "code": "TB-05",
     "category": "tables",
-    "img": "assets/images/items/tb-05.jpg",
+    "img": "generated/tb-05.png",
     "title_ar": "ترابيزة أورا موديل 5",
     "title_en": "Aura Modern Table Model 5",
     "desc_ar": "تصميم عصري أنيق متاح بتخصيص المقاس ولون الخشب",
@@ -2225,7 +2184,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "kt-01",
     "code": "KT-01",
     "category": "kitchens",
-    "img": "assets/images/items/kt-01.jpg",
+    "img": "generated/kt-01.png",
     "title_ar": "مطبخ أورا العصري — تصميم 1",
     "title_en": "Aura Modern Kitchen Design 1",
     "desc_ar": "تنفيذ مخصص حسب أبعاد مطبخك بأحدث الخامات والألوان",
@@ -2251,7 +2210,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "kt-02",
     "code": "KT-02",
     "category": "kitchens",
-    "img": "assets/images/items/kt-02.jpg",
+    "img": "generated/kt-02.png",
     "title_ar": "مطبخ أورا العصري — تصميم 2",
     "title_en": "Aura Modern Kitchen Design 2",
     "desc_ar": "تنفيذ مخصص حسب أبعاد مطبخك بأحدث الخامات والألوان",
@@ -2277,7 +2236,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "kt-03",
     "code": "KT-03",
     "category": "kitchens",
-    "img": "assets/images/items/kt-03.jpg",
+    "img": "generated/kt-03.png",
     "title_ar": "مطبخ أورا العصري — تصميم 3",
     "title_en": "Aura Modern Kitchen Design 3",
     "desc_ar": "تنفيذ مخصص حسب أبعاد مطبخك بأحدث الخامات والألوان",
@@ -2303,7 +2262,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "kt-04",
     "code": "KT-04",
     "category": "kitchens",
-    "img": "assets/images/items/kt-04.jpg",
+    "img": "generated/kt-04.png",
     "title_ar": "مطبخ أورا العصري — تصميم 4",
     "title_en": "Aura Modern Kitchen Design 4",
     "desc_ar": "تنفيذ مخصص حسب أبعاد مطبخك بأحدث الخامات والألوان",
@@ -2329,7 +2288,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     "id": "kt-05",
     "code": "KT-05",
     "category": "kitchens",
-    "img": "assets/images/items/kt-05.jpg",
+    "img": "generated/kt-05.png",
     "title_ar": "مطبخ أورا العصري — تصميم 5",
     "title_en": "Aura Modern Kitchen Design 5",
     "desc_ar": "تنفيذ مخصص حسب أبعاد مطبخك بأحدث الخامات والألوان",
@@ -2709,38 +2668,38 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     // =========================================================
     const MATERIALS_DATA = {
       fabrics: [
-        { code: 'FAB-01', name_en: 'Ivory Bouclé', name_ar: 'بوكلية أوف وايت', type_en: 'Textured Bouclé', type_ar: 'بوكلية ناعم', spec_en: 'Soft Loop • Cozy Modern', spec_ar: 'ملمس بارز • مودرن دافئ', color: '#EFEAE1', tex: 'swatch-fabric', img: '' },
-        { code: 'FAB-02', name_en: 'Warm Sand Linen', name_ar: 'كتان رملي دافئ', type_en: 'Heavy Linen', type_ar: 'كتان معالج', spec_en: 'Breathable • Daily Use', spec_ar: 'مسامي • عملي يومياً', color: '#D6C6B2', tex: 'swatch-fabric', img: '' },
-        { code: 'FAB-03', name_en: 'Olive Sage Velvet', name_ar: 'قطيفة زيتوني هادئ', type_en: 'Plush Velvet', type_ar: 'قطيفة فاخرة', spec_en: 'Anti-Stain • Soft Sheen', spec_ar: 'مقاومة للبقع • لمعة هادئة', color: '#6D7B68', tex: 'swatch-velvet', img: '' },
-        { code: 'FAB-04', name_en: 'Terracotta Chenille', name_ar: 'شانيل تيراكوتا', type_en: 'Woven Chenille', type_ar: 'شانيل منسوج', spec_en: 'Warm Accent • Durable', spec_ar: 'لون دافئ • عالي التحمل', color: '#B86B4B', tex: 'swatch-fabric', img: '' },
-        { code: 'FAB-05', name_en: 'Taupe Jaguar', name_ar: 'جاكوار تاوب', type_en: 'Jaguar Velvet', type_ar: 'جاكوار تركي', spec_en: 'Easy Clean • Pet Friendly', spec_ar: 'سهل التنظيف • متين', color: '#9A8D82', tex: 'swatch-velvet', img: '' },
-        { code: 'FAB-06', name_en: 'Midnight Navy Velvet', name_ar: 'قطيفة كحلي ملكي', type_en: 'Royal Velvet', type_ar: 'قطيفة ثقيلة', spec_en: 'Deep Tone • Luxury Feel', spec_ar: 'درجة فخمة • ملمس ناعم', color: '#24344D', tex: 'swatch-velvet', img: '' },
-        { code: 'FAB-07', name_en: 'Emerald Forest Velvet', name_ar: 'قطيفة زمردي', type_en: 'Signature Velvet', type_ar: 'قطيفة سيجنتشر', spec_en: 'Rich Depth • Matte Finish', spec_ar: 'لون غني • تشطيب راقي', color: '#1F4E3D', tex: 'swatch-velvet', img: '' },
-        { code: 'FAB-08', name_en: 'Dove Grey Linen', name_ar: 'كتان رمادي فاتح', type_en: 'Belgian Linen', type_ar: 'كتان بلجيكي', spec_en: 'Neutral • Timeless', spec_ar: 'محايد • يناسب كل الديكورات', color: '#AEB3B8', tex: 'swatch-fabric', img: '' },
-        { code: 'FAB-09', name_en: 'Charcoal Waterproof', name_ar: 'وتربروف فحمي', type_en: 'Waterproof Fabric', type_ar: 'قماش وتربروف', spec_en: 'Spill Resistant • Heavy Duty', spec_ar: 'مقاوم للسوائل • شديد التحمل', color: '#3B3E42', tex: 'swatch-fabric', img: '' },
-        { code: 'FAB-10', name_en: 'Caramel Cognac Suede', name_ar: 'شمواه كراميل', type_en: 'Micro Suede', type_ar: 'شمواه مقلوب', spec_en: 'Leather Look • Soft Touch', spec_ar: 'مظهر جلدي • ملمس مخملي', color: '#9C5E35', tex: 'swatch-velvet', img: '' },
-        { code: 'FAB-11', name_en: 'Blush Mauve Velvet', name_ar: 'قطيفة كشمير هادئ', type_en: 'Soft Velvet', type_ar: 'قطيفة ناعمة', spec_en: 'Ideal for Bedrooms & Chairs', spec_ar: 'مثالي للغرف والفوتيهات', color: '#C29B9B', tex: 'swatch-velvet', img: '' },
-        { code: 'FAB-12', name_en: 'Espresso Chenille', name_ar: 'شانيل بني إسبريسو', type_en: 'Heavy Chenille', type_ar: 'شانيل ثقيل', spec_en: 'Classic Warmth • High Rub', spec_ar: 'دفء كلاسيكي • عمر طويل', color: '#4B362A', tex: 'swatch-fabric', img: '' }
+        { code: 'FAB-01', name_en: 'Ivory Bouclé', name_ar: 'بوكلية أوف وايت', type_en: 'Textured Bouclé', type_ar: 'بوكلية ناعم', spec_en: 'Soft Loop • Cozy Modern', spec_ar: 'ملمس بارز • مودرن دافئ', color: '#EFEAE1', tex: 'swatch-fabric', img: 'generated/FAB-01.png' },
+        { code: 'FAB-02', name_en: 'Warm Sand Linen', name_ar: 'كتان رملي دافئ', type_en: 'Heavy Linen', type_ar: 'كتان معالج', spec_en: 'Breathable • Daily Use', spec_ar: 'مسامي • عملي يومياً', color: '#D6C6B2', tex: 'swatch-fabric', img: 'generated/FAB-02.png' },
+        { code: 'FAB-03', name_en: 'Olive Sage Velvet', name_ar: 'قطيفة زيتوني هادئ', type_en: 'Plush Velvet', type_ar: 'قطيفة فاخرة', spec_en: 'Anti-Stain • Soft Sheen', spec_ar: 'مقاومة للبقع • لمعة هادئة', color: '#6D7B68', tex: 'swatch-velvet', img: 'generated/FAB-03.png' },
+        { code: 'FAB-04', name_en: 'Terracotta Chenille', name_ar: 'شانيل تيراكوتا', type_en: 'Woven Chenille', type_ar: 'شانيل منسوج', spec_en: 'Warm Accent • Durable', spec_ar: 'لون دافئ • عالي التحمل', color: '#B86B4B', tex: 'swatch-fabric', img: 'generated/FAB-04.png' },
+        { code: 'FAB-05', name_en: 'Taupe Jaguar', name_ar: 'جاكوار تاوب', type_en: 'Jaguar Velvet', type_ar: 'جاكوار تركي', spec_en: 'Easy Clean • Pet Friendly', spec_ar: 'سهل التنظيف • متين', color: '#9A8D82', tex: 'swatch-velvet', img: 'generated/FAB-05.png' },
+        { code: 'FAB-06', name_en: 'Midnight Navy Velvet', name_ar: 'قطيفة كحلي ملكي', type_en: 'Royal Velvet', type_ar: 'قطيفة ثقيلة', spec_en: 'Deep Tone • Luxury Feel', spec_ar: 'درجة فخمة • ملمس ناعم', color: '#24344D', tex: 'swatch-velvet', img: 'generated/FAB-06.png' },
+        { code: 'FAB-07', name_en: 'Emerald Forest Velvet', name_ar: 'قطيفة زمردي', type_en: 'Signature Velvet', type_ar: 'قطيفة سيجنتشر', spec_en: 'Rich Depth • Matte Finish', spec_ar: 'لون غني • تشطيب راقي', color: '#1F4E3D', tex: 'swatch-velvet', img: 'generated/FAB-07.png' },
+        { code: 'FAB-08', name_en: 'Dove Grey Linen', name_ar: 'كتان رمادي فاتح', type_en: 'Belgian Linen', type_ar: 'كتان بلجيكي', spec_en: 'Neutral • Timeless', spec_ar: 'محايد • يناسب كل الديكورات', color: '#AEB3B8', tex: 'swatch-fabric', img: 'generated/FAB-08.png' },
+        { code: 'FAB-09', name_en: 'Charcoal Waterproof', name_ar: 'وتربروف فحمي', type_en: 'Waterproof Fabric', type_ar: 'قماش وتربروف', spec_en: 'Spill Resistant • Heavy Duty', spec_ar: 'مقاوم للسوائل • شديد التحمل', color: '#3B3E42', tex: 'swatch-fabric', img: 'generated/FAB-09.png' },
+        { code: 'FAB-10', name_en: 'Caramel Cognac Suede', name_ar: 'شمواه كراميل', type_en: 'Micro Suede', type_ar: 'شمواه مقلوب', spec_en: 'Leather Look • Soft Touch', spec_ar: 'مظهر جلدي • ملمس مخملي', color: '#9C5E35', tex: 'swatch-velvet', img: 'generated/FAB-10.png' },
+        { code: 'FAB-11', name_en: 'Blush Mauve Velvet', name_ar: 'قطيفة كشمير هادئ', type_en: 'Soft Velvet', type_ar: 'قطيفة ناعمة', spec_en: 'Ideal for Bedrooms & Chairs', spec_ar: 'مثالي للغرف والفوتيهات', color: '#C29B9B', tex: 'swatch-velvet', img: 'generated/FAB-11.png' },
+        { code: 'FAB-12', name_en: 'Espresso Chenille', name_ar: 'شانيل بني إسبريسو', type_en: 'Heavy Chenille', type_ar: 'شانيل ثقيل', spec_en: 'Classic Warmth • High Rub', spec_ar: 'دفء كلاسيكي • عمر طويل', color: '#4B362A', tex: 'swatch-fabric', img: 'generated/FAB-12.png' }
       ],
       woods: [
-        { code: 'WD-01', name_en: 'Natural Romanian Beech', name_ar: 'زان روماني طبيعي', type_en: 'Solid Beech', type_ar: 'خشب زان أحمر', spec_en: 'Clear Matte Sealer • Natural Grain', spec_ar: 'دهان مط شفاف • ثمرة طبيعية', color: '#C89F74', tex: 'swatch-wood', img: '' },
-        { code: 'WD-02', name_en: 'Warm American Walnut', name_ar: 'قشرة جوز دافئ', type_en: 'Walnut Veneer', type_ar: 'قشرة جوز أمريكي', spec_en: 'Satin Oil • Rich Dark Veins', spec_ar: 'نصف لامع • عروق فاخرة', color: '#6B442A', tex: 'swatch-wood', img: '' },
-        { code: 'WD-03', name_en: 'Honey Natural Oak', name_ar: 'بلوط عسلي طبيعي', type_en: 'Natural Oak', type_ar: 'قشرة أرو طبيعي', spec_en: 'Warm Scandinavian Tone', spec_ar: 'درجة عسلية مودرن', color: '#B98B56', tex: 'swatch-wood', img: '' },
-        { code: 'WD-04', name_en: 'Smoked Espresso Wood', name_ar: 'خشب إسبريسو مدخن', type_en: 'Stained Beech / Oak', type_ar: 'زان / أرو مصبوغ', spec_en: 'Deep Matte • Executive Look', spec_ar: 'مط غامق • طابع فخم', color: '#3A261B', tex: 'swatch-wood', img: '' },
-        { code: 'WD-05', name_en: 'Matte Pure White', name_ar: 'لاكيه أبيض مط', type_en: 'Oven Lacquer / PVC', type_ar: 'دهان دوكو فرن', spec_en: 'Anti-Yellowing • Smooth Finish', spec_ar: 'مقاوم للاصفرار • ملمس ناعم', color: '#F4F2EE', tex: 'swatch-fabric', img: '' },
-        { code: 'WD-06', name_en: 'Champagne Greige', name_ar: 'لاكيه جريج شامبين', type_en: 'Satin Lacquer', type_ar: 'دوكو ساتان', spec_en: 'Popular for Bedrooms & Cabinets', spec_ar: 'الأكثر طلباً للغرف والجزامات', color: '#C9BFB2', tex: 'swatch-fabric', img: '' },
-        { code: 'WD-07', name_en: 'Matte Charcoal Oak', name_ar: 'بلوط فحمي مط', type_en: 'Brushed Dark Oak', type_ar: 'أرو فحمي', spec_en: 'Open Pore Grain • Modern', spec_ar: 'مسام مفتوحة • مودرن عصري', color: '#2E3033', tex: 'swatch-wood', img: '' },
-        { code: 'WD-08', name_en: 'Golden Teak Veneer', name_ar: 'قشرة تيك ذهبي', type_en: 'Teak Finish', type_ar: 'تشطيب تيك طبيعي', spec_en: 'Warm Mid-Century Tone', spec_ar: 'درجة دافئة لطاولات السفرة', color: '#9E6838', tex: 'swatch-wood', img: '' }
+        { code: 'WD-01', name_en: 'Natural Romanian Beech', name_ar: 'زان روماني طبيعي', type_en: 'Solid Beech', type_ar: 'خشب زان أحمر', spec_en: 'Clear Matte Sealer • Natural Grain', spec_ar: 'دهان مط شفاف • ثمرة طبيعية', color: '#C89F74', tex: 'swatch-wood', img: 'generated/WD-01.png' },
+        { code: 'WD-02', name_en: 'Warm American Walnut', name_ar: 'قشرة جوز دافئ', type_en: 'Walnut Veneer', type_ar: 'قشرة جوز أمريكي', spec_en: 'Satin Oil • Rich Dark Veins', spec_ar: 'نصف لامع • عروق فاخرة', color: '#6B442A', tex: 'swatch-wood', img: 'generated/WD-02.png' },
+        { code: 'WD-03', name_en: 'Honey Natural Oak', name_ar: 'بلوط عسلي طبيعي', type_en: 'Natural Oak', type_ar: 'قشرة أرو طبيعي', spec_en: 'Warm Scandinavian Tone', spec_ar: 'درجة عسلية مودرن', color: '#B98B56', tex: 'swatch-wood', img: 'generated/WD-03.png' },
+        { code: 'WD-04', name_en: 'Smoked Espresso Wood', name_ar: 'خشب إسبريسو مدخن', type_en: 'Stained Beech / Oak', type_ar: 'زان / أرو مصبوغ', spec_en: 'Deep Matte • Executive Look', spec_ar: 'مط غامق • طابع فخم', color: '#3A261B', tex: 'swatch-wood', img: 'generated/WD-04.png' },
+        { code: 'WD-05', name_en: 'Matte Pure White', name_ar: 'لاكيه أبيض مط', type_en: 'Oven Lacquer / PVC', type_ar: 'دهان دوكو فرن', spec_en: 'Anti-Yellowing • Smooth Finish', spec_ar: 'مقاوم للاصفرار • ملمس ناعم', color: '#F4F2EE', tex: 'swatch-fabric', img: 'generated/WD-05.png' },
+        { code: 'WD-06', name_en: 'Champagne Greige', name_ar: 'لاكيه جريج شامبين', type_en: 'Satin Lacquer', type_ar: 'دوكو ساتان', spec_en: 'Popular for Bedrooms & Cabinets', spec_ar: 'الأكثر طلباً للغرف والجزامات', color: '#C9BFB2', tex: 'swatch-fabric', img: 'generated/WD-06.png' },
+        { code: 'WD-07', name_en: 'Matte Charcoal Oak', name_ar: 'بلوط فحمي مط', type_en: 'Brushed Dark Oak', type_ar: 'أرو فحمي', spec_en: 'Open Pore Grain • Modern', spec_ar: 'مسام مفتوحة • مودرن عصري', color: '#2E3033', tex: 'swatch-wood', img: 'generated/WD-07.png' },
+        { code: 'WD-08', name_en: 'Golden Teak Veneer', name_ar: 'قشرة تيك ذهبي', type_en: 'Teak Finish', type_ar: 'تشطيب تيك طبيعي', spec_en: 'Warm Mid-Century Tone', spec_ar: 'درجة دافئة لطاولات السفرة', color: '#9E6838', tex: 'swatch-wood', img: 'generated/WD-08.png' }
       ],
       accessories: [
-        { code: 'ACC-01', name_en: 'Brushed Brass Handles', name_ar: 'مقابض نحاس مطفي', type_en: 'Cabinet Hardware', type_ar: 'مقابض دواليب وجزامات', spec_en: 'Solid Alloy • Anti-Tarnish', spec_ar: 'معدن صلب • مقاوم للأكسدة', color: '#C5A059', tex: 'swatch-metal', badge: 'HANDLE', img: '' },
-        { code: 'ACC-02', name_en: 'Matte Black Handles', name_ar: 'مقابض أسود مط', type_en: 'Minimalist Pulls', type_ar: 'مقابض مودرن', spec_en: 'Electrostatic Powder Coat', spec_ar: 'دهان إلكتروستاتيك مقاوم للخدش', color: '#232528', tex: 'swatch-metal', badge: 'MATTE', img: '' },
-        { code: 'ACC-03', name_en: 'Brushed Gold Stainless', name_ar: 'ستانلس ذهبي مطفي', type_en: '304 Stainless Trim', type_ar: 'شرائح وأرجل ستانلس', spec_en: 'PVD Gold • Rust Proof', spec_ar: 'ستانلس 304 • مقاوم للصدأ', color: '#D4AF37', tex: 'swatch-metal', badge: '304 PVD', img: '' },
-        { code: 'ACC-04', name_en: 'Mirror Chrome Stainless', name_ar: 'ستانلس كروم لامع', type_en: '304 Stainless', type_ar: 'ستانلس فضي لامع', spec_en: 'Polished Finish • Table Bases', spec_ar: 'لامع • لقواعد الترابيزات', color: '#C8CFD6', tex: 'swatch-metal', badge: 'CHROME', img: '' },
-        { code: 'ACC-05', name_en: 'Soft-Close Hinges', name_ar: 'مفصلات سوفت كلوز', type_en: 'Hydraulic Hinges', type_ar: 'مفصلات باكم أوروبي', spec_en: 'Silent Close • 50,000+ Cycles', spec_ar: 'غلق هادئ • عمر افتراضي طويل', color: '#8E969E', tex: 'swatch-metal', badge: 'SOFT', img: '' },
-        { code: 'ACC-06', name_en: 'Telescopic Drawer Slides', name_ar: 'مجاري أدراج هيدروليك', type_en: 'Full-Extension Rail', type_ar: 'مجرى تلسكوب تقيل', spec_en: 'Heavy Load • Smooth Glide', spec_ar: 'تحمل عالي • حركة سلسة', color: '#6E757C', tex: 'swatch-metal', badge: 'RAIL', img: '' },
-        { code: 'ACC-07', name_en: 'Smoked Tempered Glass', name_ar: 'زجاج فاميه سيكوريت', type_en: '8mm Safety Glass', type_ar: 'زجاج أمان 8 مم', spec_en: 'Bronze / Grey Tint • Beveled', spec_ar: 'برونزي أو رمادي • حواف مصقولة', color: '#474B4F', tex: 'swatch-metal', badge: 'GLASS', img: '' },
-        { code: 'ACC-08', name_en: 'Concealed Warm LED', name_ar: 'إضاءة ليد بروفايل', type_en: '3000K Warm Strip', type_ar: 'إضاءة دافئة مخفية', spec_en: 'Aluminum Channel • Sensor Opt.', spec_ar: 'مجرى ألومنيوم • حساس حركة', color: '#E8C476', tex: 'swatch-metal', badge: '3000K', img: '' }
+        { code: 'ACC-01', name_en: 'Brushed Brass Handles', name_ar: 'مقابض نحاس مطفي', type_en: 'Cabinet Hardware', type_ar: 'مقابض دواليب وجزامات', spec_en: 'Solid Alloy • Anti-Tarnish', spec_ar: 'معدن صلب • مقاوم للأكسدة', color: '#C5A059', tex: 'swatch-metal', badge: 'HANDLE', img: 'generated/ACC-01.png' },
+        { code: 'ACC-02', name_en: 'Matte Black Handles', name_ar: 'مقابض أسود مط', type_en: 'Minimalist Pulls', type_ar: 'مقابض مودرن', spec_en: 'Electrostatic Powder Coat', spec_ar: 'دهان إلكتروستاتيك مقاوم للخدش', color: '#232528', tex: 'swatch-metal', badge: 'MATTE', img: 'generated/ACC-02.png' },
+        { code: 'ACC-03', name_en: 'Brushed Gold Stainless', name_ar: 'ستانلس ذهبي مطفي', type_en: '304 Stainless Trim', type_ar: 'شرائح وأرجل ستانلس', spec_en: 'PVD Gold • Rust Proof', spec_ar: 'ستانلس 304 • مقاوم للصدأ', color: '#D4AF37', tex: 'swatch-metal', badge: '304 PVD', img: 'generated/ACC-03.png' },
+        { code: 'ACC-04', name_en: 'Mirror Chrome Stainless', name_ar: 'ستانلس كروم لامع', type_en: '304 Stainless', type_ar: 'ستانلس فضي لامع', spec_en: 'Polished Finish • Table Bases', spec_ar: 'لامع • لقواعد الترابيزات', color: '#C8CFD6', tex: 'swatch-metal', badge: 'CHROME', img: 'generated/ACC-04.png' },
+        { code: 'ACC-05', name_en: 'Soft-Close Hinges', name_ar: 'مفصلات سوفت كلوز', type_en: 'Hydraulic Hinges', type_ar: 'مفصلات باكم أوروبي', spec_en: 'Silent Close • 50,000+ Cycles', spec_ar: 'غلق هادئ • عمر افتراضي طويل', color: '#8E969E', tex: 'swatch-metal', badge: 'SOFT', img: 'generated/ACC-05.png' },
+        { code: 'ACC-06', name_en: 'Telescopic Drawer Slides', name_ar: 'مجاري أدراج هيدروليك', type_en: 'Full-Extension Rail', type_ar: 'مجرى تلسكوب تقيل', spec_en: 'Heavy Load • Smooth Glide', spec_ar: 'تحمل عالي • حركة سلسة', color: '#6E757C', tex: 'swatch-metal', badge: 'RAIL', img: 'generated/ACC-06.png' },
+        { code: 'ACC-07', name_en: 'Smoked Tempered Glass', name_ar: 'زجاج فاميه سيكوريت', type_en: '8mm Safety Glass', type_ar: 'زجاج أمان 8 مم', spec_en: 'Bronze / Grey Tint • Beveled', spec_ar: 'برونزي أو رمادي • حواف مصقولة', color: '#474B4F', tex: 'swatch-metal', badge: 'GLASS', img: 'generated/ACC-07.png' },
+        { code: 'ACC-08', name_en: 'Concealed Warm LED', name_ar: 'إضاءة ليد بروفايل', type_en: '3000K Warm Strip', type_ar: 'إضاءة دافئة مخفية', spec_en: 'Aluminum Channel • Sensor Opt.', spec_ar: 'مجرى ألومنيوم • حساس حركة', color: '#E8C476', tex: 'swatch-metal', badge: '3000K', img: 'generated/ACC-08.png' }
       ]
     };
 
@@ -2840,7 +2799,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
             const t = currentLang === 'ar' ? q.title_ar : q.title_en;
             return `
               <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-aura-sand shadow-sm">
-                <img loading="lazy" src="${q.img}" alt="${t}" class="w-16 h-14 object-contain bg-aura-cream rounded-lg p-1 shrink-0" />
+                <img loading="lazy" data-saql-view="${q.id}" src="${q.img}" alt="${t}" class="w-16 h-14 object-contain bg-aura-cream rounded-lg p-1 shrink-0" />
                 <div class="flex-1 min-w-0">
                   <div class="text-[11px] font-extrabold text-aura-orange" dir="ltr">${q.code}</div>
                   <div class="text-xs sm:text-sm font-extrabold text-aura-green truncate">${t}</div>
@@ -2903,11 +2862,11 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
         name_en: 'Modern Living & Reception Set (3 Pieces)',
         hint_ar: 'اضغط على النقاط البرتقالية لمعاينة الركنة، الكنبة، والترابيزة',
         hint_en: 'Tap any glowing dot to inspect the sectional, sofa, and coffee table',
-        img: ITEMS.find((x) => x.id === 'rk-01')?.img || '',
+        img: 'generated/room-living.png',
         hotspots: [
-          { x: 34, y: 56, itemId: 'rk-01' },
-          { x: 66, y: 52, itemId: 'an-01' },
-          { x: 52, y: 74, itemId: 'tb-01' }
+          { x: 32, y: 45, itemId: 'rk-01' },
+          { x: 68, y: 45, itemId: 'an-01' },
+          { x: 50, y: 67, itemId: 'tb-01' }
         ]
       },
       dining: {
@@ -2915,11 +2874,11 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
         name_en: 'Modern Dining Room + Matching Entryway Cabinet',
         hint_ar: 'اضغط على النقاط لمعاينة السفرة، الترابيزة الجانبية، وجزامة المدخل',
         hint_en: 'Tap hotspots to inspect the dining table, accent table, and shoe cabinet',
-        img: ITEMS.find((x) => x.id === 'dn-01')?.img || '',
+        img: 'generated/room-dining.png',
         hotspots: [
           { x: 48, y: 54, itemId: 'dn-01' },
-          { x: 22, y: 62, itemId: 'sh-01' },
-          { x: 78, y: 64, itemId: 'tb-02' }
+          { x: 21, y: 51, itemId: 'sh-01' },
+          { x: 79, y: 60, itemId: 'tb-02' }
         ]
       },
       bedroom: {
@@ -2927,11 +2886,11 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
         name_en: 'Complete Master Bedroom Suite',
         hint_ar: 'اضغط على النقاط لمعاينة غرفة النوم الماستر، كنبة الاسترخاء، ووحدة التخزين',
         hint_en: 'Tap hotspots to inspect the master bedroom set, lounge sofa bed, and storage',
-        img: ITEMS.find((x) => x.id === 'mb-01')?.img || '',
+        img: 'generated/room-bedroom.png',
         hotspots: [
           { x: 46, y: 50, itemId: 'mb-01' },
-          { x: 74, y: 66, itemId: 'sb-01' },
-          { x: 24, y: 64, itemId: 'sh-03' }
+          { x: 79, y: 54, itemId: 'sb-01' },
+          { x: 24, y: 51, itemId: 'sh-03' }
         ]
       }
     };
@@ -2992,7 +2951,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
         return `
           <div class="flex items-center gap-3 p-3 rounded-xl bg-aura-cream/60 border border-aura-sand hover:border-aura-green/40 transition">
             <div class="relative w-16 h-14 rounded-lg bg-white p-1 border border-aura-sand shrink-0 flex items-center justify-center">
-              <img src="${item.img}" alt="${t}" loading="lazy" class="max-w-full max-h-full object-contain" />
+              <img data-saql-view="${item.id || item.code}" src="${item.img}" alt="${t}" loading="lazy" class="max-w-full max-h-full object-contain" />
               <span class="absolute -top-1.5 -start-1.5 w-5 h-5 rounded-full bg-aura-orange text-white text-[10px] font-extrabold flex items-center justify-center">${idx + 1}</span>
             </div>
             <div class="flex-1 min-w-0">
@@ -3018,7 +2977,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
       const dict = I18N[currentLang];
       document.documentElement.lang = currentLang;
       document.querySelector('.hero-media img').alt = currentLang === 'ar'
-        ? 'غرفة معيشة من أورا للأثاث' : 'Aura Furniture living room';
+        ? 'كنبة أورا، تصوّر تقريبي' : 'Aura sofa, illustrative render';
       document.getElementById('mobileMenuBtn').setAttribute('aria-label', currentLang === 'ar' ? 'القائمة' : 'Menu');
       document.getElementById('catalogSearch').setAttribute('aria-label', currentLang === 'ar' ? 'ابحث في المجموعات' : 'Search the collection');
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
@@ -3094,7 +3053,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
           <button type="button" data-open-cat="${catKey}"
                   class="cat-tile card-lift group bg-white rounded-2xl overflow-hidden border border-aura-sand hover:border-aura-orange text-center flex flex-col shadow-sm transition">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-aura-cream flex items-center justify-center p-1.5">
-              <img src="${coverImg}" alt="${label}" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105" />
+              <img data-saql-view="${catItems[0].id}" src="${coverImg}" alt="${label}" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105" />
             </div>
             <div class="category-caption px-4 py-4 flex flex-col items-start text-start w-full">
               <span class="text-sm font-extrabold text-aura-green group-hover:text-aura-orange transition">${label}</span>
@@ -3201,7 +3160,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
         return `
           <article class="card-lift bg-white rounded-2xl overflow-hidden border border-aura-sand flex flex-col">
             <div class="relative aspect-[4/3] overflow-hidden bg-aura-cream flex items-center justify-center p-2">
-              <img src="${item.img}" alt="${title}" loading="lazy" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg" />
+              <img data-saql-view="${item.id || item.code}" src="${item.img}" alt="${title}" loading="lazy" class="max-w-full max-h-full w-auto h-auto object-contain rounded-lg" />
               <span class="absolute top-3 start-3 px-2.5 py-1 rounded-full ${isReady ? 'bg-emerald-700/90' : 'bg-aura-green/90'} text-white text-[11px] font-bold backdrop-blur shadow-sm">${availLbl}</span>
               <span class="absolute top-3 end-3 px-2.5 py-1 rounded-lg bg-aura-orange text-white text-[11px] font-extrabold shadow-sm" dir="ltr">${item.code}</span>
             </div>
@@ -3233,6 +3192,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
       const specs = currentLang === 'ar' ? item.specs_ar : item.specs_en;
       const isReady = item.availability === 'ready';
 
+      document.getElementById('modalImg').dataset.saqlView = item.id;
       document.getElementById('modalImg').src = item.img;
       document.getElementById('modalImg').alt = title;
       document.getElementById('modalCat').textContent = dict.catNames[item.category] || item.category;
@@ -3606,12 +3566,7 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
         const type = currentLang === 'ar' ? item.type_ar : item.type_en;
         const spec = currentLang === 'ar' ? item.spec_ar : item.spec_en;
         const isSelected = selectedPalette[activeMatTab] && selectedPalette[activeMatTab].code === item.code;
-        const swatchVisual = item.img
-          ? `<img src="${item.img}" alt="${name}" loading="lazy" class="w-full h-full object-cover" />`
-          : `<div class="w-full h-full ${item.tex} flex items-end justify-between p-2.5" style="background-color: ${item.color};">
-               <span class="px-2 py-0.5 rounded-md bg-black/55 text-white text-[10px] font-extrabold tracking-wide backdrop-blur-sm" dir="ltr">${item.code}</span>
-               ${item.badge ? `<span class="px-2 py-0.5 rounded-md bg-white/85 text-aura-ink text-[10px] font-extrabold shadow-sm" dir="ltr">${item.badge}</span>` : ''}
-             </div>`;
+        const swatchVisual = `<img src="${item.img}" alt="${name}" data-saql-view="${item.code}" loading="lazy" class="w-full h-full object-contain" />`;
 
         return `
           <div class="card-lift bg-white rounded-2xl overflow-hidden border ${isSelected ? 'border-aura-orange ring-2 ring-aura-orange/35 shadow-md' : 'border-aura-sand'} flex flex-col">
@@ -4065,7 +4020,8 @@ body.room-visible #floatingQuoteBtn::before {content:"☰";font-size:16px}
     };
 
   </script>
-<script src="assets/saql.js"></script>
+<script src="engine/viewer.js"></script>
+<script src="generated/scene.js"></script>
 <script src="assets/studio.js"></script>
 </body>
 </html>

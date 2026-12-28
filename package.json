@@ -4,12 +4,11 @@
   "description": "Static website for Aura Furniture (www.aurafurnitureshop.com) with precompiled Tailwind CSS.",
   "scripts": {
     "start": "node server.js",
-    "build": "echo build",
+    "build": "cd store && python3 build.py && python3 catalog.py && python3 audit.py",
     "build:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
-    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch"
-  },
-  "dependencies": {
-    "express": "^4.18.2"
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch",
+    "prestart": "node -e \"if(!require('fs').existsSync('store/generated/build.json') || !require('fs').existsSync('store/index.html')) require('child_process').execSync('npm run build',{stdio:'inherit'})\"",
+    "test:saql": "cd store && python3 verify.py && python3 interactions.py"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"

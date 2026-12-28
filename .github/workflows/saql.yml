@@ -2,7 +2,7 @@ name: SAQL native storefront
 on:
   push:
     branches: [aura-saql-cpp]
-    paths: ['store/**', '.github/workflows/saql.yml']
+    paths: ['index.html','assets/**','server.js','package.json','store/**', '.github/workflows/saql.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +28,15 @@ jobs:
         run: |
           python3 catalog.py
           python3 audit.py
+      - name: Check the production entry point
+        if: hashFiles('store/journey.json') != ''
+        run: |
+          node ../server.js &
+          pid=$!
+          sleep 1
+          curl -fsS localhost:3000/ | cmp - index.html
+          curl -fsS localhost:3000/generated/hero.png | cmp - generated/hero.png
+          kill "$pid"
       - name: Install Chromium for end-to-end tests
         if: hashFiles('store/journey.json') != ''
         run: |
@@ -36,8 +45,10 @@ jobs:
       - name: Test catalog, detail, quote and fallback
         if: hashFiles('store/journey.json') != ''
         run: |
-          python3 verify.py
+          python3 verify.py &
+          check=$!
           python3 interactions.py
+          wait "$check"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
