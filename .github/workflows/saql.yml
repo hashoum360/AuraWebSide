@@ -27,9 +27,16 @@ jobs:
         run: |
           python3 catalog.py
           python3 audit.py
+      - name: Rebuild in place and compare all native asset checksums
+        run: |
+          sha256sum generated/*.png generated/*.js > "$RUNNER_TEMP/native.sha"
+          npm run build > "$RUNNER_TEMP/rebuild.log"
+          sha256sum -c "$RUNNER_TEMP/native.sha" --quiet
+          python3 audit.py
       - name: Check the production entry point
         run: |
-          node ../prestart.js
+          node ../prestart.js > "$RUNNER_TEMP/prestart.log"
+          test ! -s "$RUNNER_TEMP/prestart.log"
           node ../server.js &
           pid=$!
           sleep 1

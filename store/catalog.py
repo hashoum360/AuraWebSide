@@ -6,7 +6,16 @@ from audit import audit
 
 root = Path(__file__).resolve().parent
 out = root / 'generated'
-report = audit()
+# On an incremental build, existing catalog PNGs are still in generated/.
+# Validate the first scene's inputs and outputs now. Audit the entire tree
+# once both render passes have populated the same manifest.
+report = json.loads((out/'build.json').read_text(encoding='utf8'))
+for file, sha in report['sources'].items():
+    if digest((root/file).read_bytes()) != sha:
+        raise SystemExit('Rebuild stale source: '+file)
+for file, record in report['assets'].items():
+    if digest((out/file).read_bytes()) != record['sha256']:
+        raise SystemExit('Rebuild stale render: '+file)
 sources = report['sources']
 def encode(data):
     return json.dumps(data, allow_nan=False, separators=(',', ':'))

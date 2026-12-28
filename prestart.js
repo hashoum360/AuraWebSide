@@ -1,4 +1,5 @@
 // Rebuild if any native source, UI file or generated output is missing or stale.
+process.chdir(__dirname);
 const fs = require('node:fs');
 const {createHash} = require('node:crypto');
 function fresh(){
