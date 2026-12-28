@@ -60,6 +60,7 @@ $('order').onsubmit=e=>{
  e.preventDefault();
  if(!basket.length){$('produceWarning').hidden=false;$('empty').focus();return;}
  const msg=requestText();
+ $('copy').textContent=tr('نسخ الطلب','Copy');
  $('draft').value=msg;
  $('result').hidden=false;
  $('send').hidden=!salesEmail;
@@ -177,6 +178,7 @@ const translated=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.te
 function language(lang){
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('draft').setAttribute('aria-label',tr('ملخص الطلب','Inquiry summary'));
  document.title=tr('أراضينا | تصدير الفراولة والبروكلي من مصر','Aradina | Egyptian strawberry & broccoli exports');
  $('language').textContent=tr('EN','عربي');
  translated.forEach(([el,ar])=>el.textContent=tr(ar,el.dataset.en));

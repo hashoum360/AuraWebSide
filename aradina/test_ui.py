@@ -1,11 +1,11 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import base64
+Path('../previews').mkdir(exist_ok=True)
 root=Path('index.html').resolve().as_uri()
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     for w,h in [(1440,940),(390,844)]:
-        p=b.new_page(viewport={'width':w,'height':h},device_scale_factor=.60 if w>500 else .84,reduced_motion='reduce')
+        p=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,reduced_motion='reduce')
         p.set_default_timeout(10000)
         errors=[]
         p.on('pageerror',lambda e:errors.append(str(e)))
@@ -13,8 +13,11 @@ with sync_playwright() as pw:
         p.wait_for_selector('#product[data-saql-build]')
         p.wait_for_timeout(450)
         def snap(name):
-            print('FRAME',name+str(w),base64.b64encode(p.screenshot(type='jpeg',quality=79)).decode('ascii'))
+            p.screenshot(path='../previews/'+name+str(w)+'.png')
+        p.evaluate('document.fonts.ready')
         snap('start')
+        if w==1440:
+            p.screenshot(path='../previews/Aradina-full.png',full_page=True)
         assert p.evaluate("document.body.scrollWidth<=innerWidth")
         p.focus('#product')
         p.keyboard.press('ArrowLeft')
@@ -26,6 +29,10 @@ with sync_playwright() as pw:
         p.evaluate("scrollTo({top:0,behavior:'instant'})")
         p.wait_for_timeout(160)
         snap('greens')
+        p.click('#reveal')
+        assert p.get_attribute('#reveal','aria-pressed')=='true'
+        p.click('#reset')
+        assert p.get_attribute('#reveal','aria-pressed')=='false'
         assert p.evaluate("document.body.scrollWidth<=innerWidth")
         for i in ['broccoli','strawberry']:
             p.click('[data-add='+i+']')

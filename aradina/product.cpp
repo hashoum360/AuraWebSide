@@ -95,13 +95,13 @@ struct Garden {
             for(int j=0;j<7;j++){
                 double b=tau*(j-1)/6+a,dx=j?.169*cos(b):0,dz=j?.169*sin(b):0;
                 V head=center+V{dx,(j?0.:.085)-.67*(dx*center.x+dz*center.z),dz};
-                const unsigned colors[]={0x376e20,0x447f24,0x558b25,0x326921,0x467f27};
+                const unsigned colors[]={0x35702f,0x3e7f31,0x51892f,0x2e672c,0x427d29};
                 s.patch(id("floret").c_str(),24,16,colors[(j+2*i)%5],.9,0,{},slide,{0,1,0},0,
                   [=](double u,double v){
                     double t=tau*u,p=(v-.5)*(pi-.016);
-                    double bump=.024*sin(t*9+2*j+sin(p*4))*cos(p*11)+.015*cos(13*t+p*16);
-                    bump+=.016*sin(5*t+2.45*i)*cos(7*p-1.1*j);
-                    double f=.146+.024*sin(i*1.87+j*4.33)+bump*cos(p);
+                    double bump=.012*sin(t*7+2*j+sin(p*4))*cos(p*8)+.007*cos(9*t+p*11);
+                    bump+=.013*sin(5*t+2.45*i)*cos(7*p-1.1*j);
+                    double f=.153+.024*sin(i*1.87+j*4.33)+bump*cos(p);
                     return head+V{f*sin(t)*cos(p),f*sin(p)*1.14,f*cos(t)*cos(p)};
                 });
             }

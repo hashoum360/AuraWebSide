@@ -56,14 +56,24 @@ Pixel light(V p,V n,V eye,const Surface &m,double ao,double tint){
     double wrap=.22*m.rough*(1-m.metal);
     double diff=(soft+wrap+.76*sat(k*.75+.25)*(.38+.62*vis))*(.61+.39*ao)*tint;
     if(m.rough>.88){
-        auto bead=[](double q){return q-floor(q)-.5;};
-        double x=bead(p.x*66+sin(p.y*24)),y=bead(p.y*66+sin(p.z*51)),z=bead(p.z*66);
-        diff*=.48+1.15*exp(-9*(x*x+y*y+z*z))+.15*sin(p.y*625+p.x*485);
+        auto fract=[](double x){ return x-floor(x); };
+        V q=p*40, cell={floor(q.x),floor(q.y),floor(q.z)};
+        double d=2;
+        for(int i=0;i<8;i++){
+            V c=cell+V{double(i&1),double((i>>1)&1),double(i>>2)};
+            V h={fract(c.x*.1031),fract(c.y*.11369),fract(c.z*.13787)};
+            double t=dot(h,V{h.y+19.19,h.z+19.19,h.x+19.19});
+            h=h+V{t,t,t};
+            V delta=q-c-V{fract((h.x+h.y)*h.z)-.5,fract(2*h.x*h.y)-.5,fract((h.y+h.x)*h.x)-.5}*.72;
+            d=std::min(d,dot(delta,delta));
+        }
+        diff*=.46+1.71*exp(-5.8*d);
     }
     if(m.rough<.38)diff*=.93+.038*cos(p.x*256+p.y*451)+.038*sin(p.z*469+p.y*242);
     double gloss=pow(sat(dot(r,key)),4+112*pow(1-m.rough,2));
     double edge=pow(sat(dot(r,V{.8,.46,-.39}.unit())),3+46*pow(1-m.rough,2));
     double spec=(.26+.15*r.y+(5*gloss*vis+2.25*edge)*(1-.78*m.rough))*(.4+.6*ao);
+    if(m.rough>.88)spec*=.14;
     auto channel=[&](double c,double warm){
         double f0=.036*(1-m.metal)+c*m.metal;
         double base=c*diff*(1-m.metal)*warm+(f0+(1-f0)*pow(1-nv,5))*.85*spec;
