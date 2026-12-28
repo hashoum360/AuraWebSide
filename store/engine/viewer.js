@@ -156,7 +156,7 @@ void main(){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   let draws=0;
   function draw({yaw=0,pitch=0,distance=4,spanScale=1,progress=0,parts={},colors={}}={}){
-    const dpr=Math.min(2,window.devicePixelRatio||1);
+    const dpr=Math.min(2,Math.max(isCabinet?1.5:1,window.devicePixelRatio||1));
     const w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     gl.viewport(0,0,w,h);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);

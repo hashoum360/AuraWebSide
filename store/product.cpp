@@ -104,6 +104,17 @@ struct Workshop {
         for(int side:{-1,1})
             piece("accent",{side*(a-arm-.226),.247,z+.063},{.387,.375,.184},.087,.34,-.31,-side*.17);
     }
+    // Turned ceramic, brass and timber profiles, with a continuous closed lip.
+    void turned(V center,double r,double h,unsigned dye,double flare=0,double metal=0){
+        auto id="pot_"+std::to_string(serial++);
+        scene.patch(id.c_str(),40,16,dye,metal?.23:.51,metal,{},{},{0,1,0},0,[=](double u,double v){
+            double t=tau*u, a=tau*v;
+            double y=.5*h*tanh(4*sin(a));
+            double radius=.505+.495*tanh(4*cos(a));
+            radius*=1+flare*(y/h);
+            return offset+(center+V{r*radius*cos(t),y,-r*radius*sin(t)})*scale;
+        });
+    }
     void table(int style,bool dining){
         double a=(dining?.84:.55)+style*.032, b=dining?.44:.32, y=dining?.29:-.035;
         piece("wood",{0,y,0},{a*2,.075,b*2},.032);
@@ -113,13 +124,30 @@ struct Workshop {
             if(!dining)continue;
             for(int side:{-1,1}){
                 double x=sign*a*.56,z=side*.643;
+                turned({x,y+.052,side*.241},.149,.017,0xe9d7ba,.19);
+                turned({x,y+.067,side*.241},.114,.015,0xf9f4e9,.12);
+                piece("brass",{x+.177,y+.049,side*.241},{.012,.009,.195},.004);
                 piece("fabric",{x,.02,z},{.44,.11,.43},.048);
                 piece("accent",{x,.224,z+side*.18},{.445,.42,.094},.042);
                 for(int i:{-1,1})for(int j:{-1,1})
                     piece("wood",{x+i*.163,-.242,z+j*.155},{.043,.418,.043},.008);
             }
         }
-        if(!dining)piece("linen",{0,y+.063,0},{.32,.05,.21},.009);
+        if(dining){
+            piece("accent",{0,y+.041,0},{.252,.005,2*b+.002},.002);
+            turned({0,y+.149,0},.088,.208,0x564837,-.42);
+            turned({0,y+.274,0},.047,.053,0xb89061,.0,.55);
+            for(int i=-2;i<=2;i++){
+                double x=i*.056;
+                piece("wood",{x/2,y+.385,0},{.008,.255,.008},.003,0,-.08*i,-x*3.9);
+                piece("accent",{x,y+.499-.021*fabs(i),-.008*i},{.072,.131,.049},.023,0,0,-x*6.);
+            }
+        }else{
+            piece("linen",{-.129,y+.063,0},{.31,.05,.219},.009);
+            piece("ink",{-.118,y+.101,.006},{.285,.03,.203},.008,0,0,.015);
+            turned({.225,y+.064,-.02},.143,.054,0xbfa57b,.26,.37);
+            turned({.222,y+.151,-.02},.067,.127,0xffedcf);
+        }
     }
     void bed(int style,bool youth){
         double a=(youth?.52:.82)+style*.018;
@@ -131,8 +159,21 @@ struct Workshop {
             piece("accent",{a*((2.*i+1)/ribs-1),.264,-.944},{2*a/ribs-.013,.599,.096},.044);
         piece("fabric",{0,-.029,.379},{2*a+.05,.14,1.276},.056);
         piece("accent",{0,.05,.629},{2*a+.055,.036,.36},.015);
+        piece("linen",{0,.05,-.218},{a*2+.036,.083,.24},.036);
+        for(int i=0;i<5;i++)
+            piece("accent",{0,.072,.54+i*.046},{2*a+.041,.011,.008},.003);
+        for(int side:{-1,1}){
+            if(youth&&side<0)continue;
+            double x=side*(a+.265);
+            piece("wood",{x,-.29,-.75},{.385,.313,.44},.024);
+            piece("linen",{x,-.232,-.521},{.353,.131,.025},.008);
+            piece("brass",{x,-.228,-.492},{.091,.012,.031},.005);
+            turned({x,-.115,-.75},.103,.037,hardware,.0,.72);
+            turned({x,.013,-.75},.014,.224,hardware,.0,.72);
+            turned({x,.194,-.75},.135,.172,0xf4dfbc,-.35);
+        }
         int count=youth?1:2;
-        for(int i=0;i<count;i++) piece("linen",{a*((2.*i+1)/count-1),.087,-.632},
+        for(int i=0;i<count;i++) piece("linen",{a*((2.*i+1)/count-1),.097,-.666},
             {2*a/count-.09,.193,.516},.088,.16,-.19);
     }
     void cabinet(int style,bool kitchen){
@@ -151,7 +192,39 @@ struct Workshop {
                 piece("brass",{x,.994,.077},{.134,.02,.019},.005);
             }
         }
-        if(kitchen)piece("ink",{.51,.452,.019},{.625,.023,.4},.009);
+        if(kitchen){
+            piece("linen",{0,.695,-.114},{2*a-.01,.503,.023},.003);
+            piece("strip",{0,.925,.042},{2*a-.04,.014,.018},.004);
+            piece("bronze",{.51,.452,.032},{.59,.016,.332},.007);
+            for(int side:{-1,1}){
+                piece("brass",{.51+side*.293,.462,.032},{.009,.01,.346},.003);
+                piece("brass",{.51,.462,.032+side*.172},{.594,.01,.009},.003);
+            }
+            piece("brass",{.51,.578,-.158},{.026,.275,.026},.009);
+            piece("brass",{.51,.712,-.067},{.026,.026,.203},.009);
+            piece("brass",{.51,.691,.026},{.026,.051,.026},.009);
+            piece("bronze",{-.488,-.005,.37},{.463,.63,.043},.012);
+            piece("ink",{-.488,-.071,.394},{.397,.401,.012},.005);
+            piece("brass",{-.488,.169,.412},{.379,.027,.042},.008);
+            for(int i:{-1,1})for(int j:{-1,1})
+                turned({-.488+i*.118,.455,.062+j*.105},.084,.015,0x101213);
+            for(int k=0;k<3;k++)turned({-.002+k*.076,.54,-.02},.035,.187-.03*k,0xe3bf93,-.23);
+        }else{
+            for(int i=0;i<doors;i++){
+                double span=2*a/doors,x=-a+(i+.5)*span;
+                if(i%2||style==5){
+                    for(int j=0;j<15;j++)
+                        piece("wood",{x+span*(j-7)/16.,-.085,b+.044},{span/24.,.602,.012},.005);
+                }else{
+                    piece("wood",{x,.17,b+.044},{span-.018,.005,.004},.001);
+                    piece("brass",{x,.084,b+.06},{.107,.013,.027},.005);
+                }
+            }
+            turned({a*.55,.56,0},.089,.24,0xb6997a,-.3);
+            turned({a*.55,.708,0},.047,.057,0x8b7054);
+            piece("ink",{-.45*a,.463,.018},{.3,.04,.193},.008);
+            piece("linen",{-.44*a,.502,.021},{.276,.038,.19},.007);
+        }
     }
     // The drape is narrower at the hanger and flares towards a rippled hem.
     void coat(double x,double top,double length,unsigned dye,int seed){
@@ -231,7 +304,7 @@ struct Workshop {
             for(int edge:{-1,1}){
                 piece("bronze",{x+edge*.212,0,.327},{.021,1.963,.032},.003);
                 piece("bronze",{x,edge*.971,.327},{.409,.021,.032},.003);
-                piece("brass",{x+edge*.218,0,.344},{.003,1.954,.003},.001);
+                piece("brass",{x+edge*.217,0,.344},{.005,1.954,.004},.001);
                 piece("brass",{x-side*.187,edge*.22-.04,.361},{.012,.018,.048},.004);
             }
             piece("brass",{x-side*.187,-.04,.393},{.017,.531,.022},.008);
@@ -311,6 +384,13 @@ void product(Scene& scene){
     }else{
         if(id.rfind("an-",0)==0)w.floorPatch("floor",-.449,1.95,1.24);
         if(id.rfind("rk-",0)==0)w.floorPatch("chaise",-.449,1.95,1.56);
+        if(id.rfind("an-",0)!=0&&id.rfind("rk-",0)!=0){
+            double y=id.substr(0,2)=="kt"?-.959:id.substr(0,2)=="sh"?-.499:id.substr(0,2)=="sb"?-.389:-.452;
+            auto key=id.substr(0,2);
+            auto floor=key=="kt"?"kfloor":key=="mb"?"bedfloor":key=="yb"?"youthfloor":
+                       key=="tb"?"lowfloor":key=="dn"?"dinefloor":key=="sb"?"sbfloor":"carpet";
+            w.floorPatch(floor,y,1.9,1.51);
+        }
         w.make(id);
     }
 }

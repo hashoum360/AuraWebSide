@@ -54,6 +54,12 @@ Pixel light(V p,V n,V eye,const Surface &m,double ao,double tint,V q,bool wardro
     double nv=sat(dot(n,v)),k=dot(n,key),vis=visibility(p,k);
     // Material ids follow the native.py protocol. Coordinates remain on the object.
     if(m.mat>=6){
+        if(m.mat>=9){
+            static constexpr double extents[][2]={{.577,.169},{1.125,.257},{.867,.947},{.53,.947},{.411,.211},{.59,.691},{.892,.323}};
+            auto margin=extents[m.mat-9];
+            double d=hypot(max(0.,fabs(q.x)-margin[0]),max(0.,fabs(q.z)-margin[1]));
+            return {.012f,.004f,.001f,float(.34*exp(-d*d*67)+.15*exp(-d*d*330))};
+        }
         bool baseboard=m.mat==6;
         double z=q.z+(m.mat==8?.35:0.);
         double dx=fabs(q.x)-(baseboard?1.32:1.025),dz=fabs(z)-(baseboard?.276:.37);
@@ -117,7 +123,7 @@ int main(){
     for(auto &m:scene){
         unsigned n=get<unsigned>(),q=get<unsigned>(),c=get<unsigned>();
         if(n<3||n>5000000||q%3||q>30000000)return 3;
-        m.mat=get<unsigned>();wardrobe|=m.mat==5;m.rough=f();m.metal=f();
+        m.mat=get<unsigned>();if(m.mat>15)return 3;wardrobe|=m.mat==5;m.rough=f();m.metal=f();
         auto linear=[](unsigned x){return pow((x&255)/255.,2.2);};
         m.color={linear(c>>16),linear(c>>8),linear(c)};
         V pivot=readV(),travel=readV(),axis=readV();double angle=f(),t=f();
