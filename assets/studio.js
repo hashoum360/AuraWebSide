@@ -92,7 +92,7 @@ swap.onclick=()=>{
 function request(id){
   if(cache[id]||pending.has(id))return;
   const script=document.createElement('script');
-  script.src='generated/'+id+'.js';
+  script.src='generated/'+id+'.js?finish=2';
   pending.set(id,script);
   script.onload=()=>{
     pending.delete(id);

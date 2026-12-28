@@ -263,6 +263,8 @@
 #nativeHero{isolation:isolate;background:linear-gradient(145deg,#faf7f1,#dbc9b0);overflow:hidden}
 #nativeHero:before{content:"";position:absolute;inset:59% 10% 17%;transform:rotate(6deg);background:radial-gradient(ellipse,#48382b79,transparent 71%)}
 #nativeHero img,#nativeHero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:pan-y;cursor:grab}
+#nativeHero:has(#heroChoice[aria-pressed=true]){background:linear-gradient(166deg,#f6f0e6 0%,#d2bd9f 67%,#e6d7c4 82%,#f3e9db 100%)}
+#nativeHero:has(#heroChoice[aria-pressed=true]):before{inset:73% 13% 12%;transform:rotate(1deg);background:radial-gradient(ellipse,#331a0cc9 0%,#371b1055 39%,transparent 70%)}
 #nativeHero canvas:focus-visible{outline:3px solid #935029;outline-offset:-4px}
 #liftHero,#heroChoice,.auraLabel{position:absolute;inset-inline-start:6%;color:#173c2d;font-size:14px;font-weight:700}
 #nativeHero:has(#heroChoice[aria-pressed=true]) canvas,#nativeHero:has(#heroChoice[aria-pressed=true]) img{height:90%;top:1%}
@@ -296,6 +298,7 @@
 }
 @media(max-height:610px){#studio .stage{position:relative;top:auto}}
 @media(max-width:360px){.auraSeal{display:none}}
+#nativeHero:before,#nativeHero:has(#heroChoice[aria-pressed=true]):before,#studio .stage:before{content:none}
 </style></head>
 <body class="antialiased selection:bg-aura-orange/20 selection:text-aura-green">
   <div id="scrollProgress" aria-hidden="true"></div>
@@ -4059,8 +4062,8 @@
     };
 
   </script>
-<script src="engine/viewer.js"></script>
-<script src="generated/scene.js"></script>
-<script src="assets/studio.js"></script>
+<script src="engine/viewer.js?finish=2"></script>
+<script src="generated/scene.js?finish=2"></script>
+<script src="assets/studio.js?finish=2"></script>
 </body>
 </html>

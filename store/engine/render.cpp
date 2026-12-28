@@ -17,8 +17,8 @@ V readV(){return {f(),f(),f()};}
 double dot(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}
 V rotate(V v,V a,double t){return v*cos(t)+a.cross(v)*sin(t)+a*(dot(v,a)*(1-cos(t)));}
 double sat(double x){return clamp(x,0.,1.);}
-struct Vert{V p,n;double ao,shade;};
-struct Surface{vector<Vert> v;vector<unsigned> idx;V color;double rough,metal;};
+struct Vert{V p,n,local;double ao,shade;};
+struct Surface{vector<Vert> v;vector<unsigned> idx;V color;double rough,metal;unsigned mat;};
 struct Point{double x,y,z;};
 struct Pixel{float r,g,b,alpha;};
 constexpr int S=1536,AA=2;
@@ -47,23 +47,68 @@ template<class Draw>void triangle(Point a,Point b,Point c,int W,int H,Draw draw)
         if(u>=-1e-8&&v>=-1e-8&&w>=-1e-8)draw(y*W+x,u,v,w);
     }
 }
-Pixel light(V p,V n,V eye,const Surface &m,double ao,double tint){
+Pixel light(V p,V n,V eye,const Surface &m,double ao,double tint,V q,bool wardrobe){
     V v=(eye-p).unit();
     if(dot(n,v)<0)n=n*(-1);
     V r=n*(2*dot(v,n))-v;
     double nv=sat(dot(n,v)),k=dot(n,key),vis=visibility(p,k);
+    // Material ids follow the native.py protocol. Coordinates remain on the object.
+    if(m.mat>=6){
+        if(m.mat>=9){
+            static constexpr double extents[][2]={{.577,.169},{1.125,.257},{.867,.947},{.53,.947},{.411,.211},{.59,.691},{.892,.323}};
+            auto margin=extents[m.mat-9];
+            double d=hypot(max(0.,fabs(q.x)-margin[0]),max(0.,fabs(q.z)-margin[1]));
+            return {.012f,.004f,.001f,float(.34*exp(-d*d*67)+.15*exp(-d*d*330))};
+        }
+        bool baseboard=m.mat==6;
+        double z=q.z+(m.mat==8?.35:0.);
+        double dx=fabs(q.x)-(baseboard?1.32:1.025),dz=fabs(z)-(baseboard?.276:.37);
+        double d=hypot(max(0.,dx),max(0.,dz));
+        if(m.mat==8)d=min(d,hypot(max(0.,fabs(q.x+.69)-.35),max(0.,fabs(q.z-.43)-.36)));
+        double feet=hypot(fabs(q.x)-1.078,fabs(z)-.354);
+        auto bell=[](double x){return exp(-x*x);};
+        double a=baseboard?.58*bell(d*27)+.3*bell(d*5):.4*bell(d*5.9)+.39*bell(feet*16);
+        return {.012f,.004f,.001f,float(a)};
+    }
+    if(m.mat==4)return {1.f,.72f,.32f,1.f};
+    if(m.mat==5){
+        double b=r.x+.27*r.y;
+        double sheen=.008+.39*exp(-pow((b+.32)/.105,2))+.17*exp(-pow((b+.09)/.024,2))+.19*exp(-pow((b-.35)/.13,2));
+        double sky=sat(.42+.58*r.y);
+        double reflectance=sat(.24+.61*pow(1.-nv,4));
+        return {float(.012+sheen*sky),float(.009+.89*sheen*sky),float(.007+.83*sheen*sky),float(.55+.43*reflectance)};
+    }
     double soft=.425+.115*n.y+.14*n.z+.075*n.x;
     double wrap=.22*m.rough*(1-m.metal);
     double diff=(soft+wrap+.76*sat(k*.75+.25)*(.38+.62*vis))*(.61+.39*ao)*tint;
+    if(m.mat==1){
+        double u=q.x+q.z*.74, v=q.y;
+        if(!wardrobe && fabs(q.y+.287)<.038){u=q.y*2.;v=q.x;}
+        double ring=184*u+2.3*sin(18*u+2*v)+.54*sin(34*u-4*v)+sin(6*v+27*u);
+        diff*=.90+.061*sin(ring)+.023*sin(ring*2.64)+.037*sin(u*47+v*1.6);
+    }
+    if(m.mat==2||m.mat==3)
+        diff*=.94+.044*sin(641*q.x+421*q.z)*sin(699*q.y-477*q.z)+.028*cos(913*q.x+557*q.y-364*q.z);
     double gloss=pow(sat(dot(r,key)),4+112*pow(1-m.rough,2));
     double edge=pow(sat(dot(r,V{.8,.46,-.39}.unit())),3+46*pow(1-m.rough,2));
     double spec=(.26+.15*r.y+(5*gloss*vis+2.25*edge)*(1-.78*m.rough))*(.4+.6*ao);
-    auto channel=[&](double c,double warm){
+    if(m.metal>.5)spec+=.44+1.5*exp(-pow((r.x+.21*r.y+.23)/.19,2));
+    double warmLight=0;
+    if(wardrobe && q.z<.305 && q.z>-.307 && fabs(q.x)<1.349){
+        double x=fabs(remainder(q.x,.9));
+        double panel=exp(-fabs(x-.423)*14);
+        double fall=exp(-fabs(.642-q.y)*5)+exp(-fabs(.936-q.y)*13);
+        if(fabs(q.x)<.44)fall+=exp(-fabs(.256-q.y)*9)+exp(-fabs(-.124-q.y)*9);
+        warmLight=(1.52*panel+.67*fall+.26)*sat((q.y+1)*2.95);
+        diff*=.34+.23*vis;
+        spec*=.58;
+    }
+    auto channel=[&](double c,double warm,double bulb){
         double f0=.036*(1-m.metal)+c*m.metal;
-        double base=c*diff*(1-m.metal)*warm+(f0+(1-f0)*pow(1-nv,5))*.85*spec;
+        double base=c*(diff*warm+warmLight*bulb)*(1-m.metal)+(f0+(1-f0)*pow(1-nv,5))*.85*spec;
         return float(base<.76?base:1.-.24*exp(-4.166667*(base-.76)));
     };
-    return {channel(m.color.x,1.03),channel(m.color.y,1.),channel(m.color.z,.986),1};
+    return {channel(m.color.x,1.03,1.36),channel(m.color.y,1.,.76),channel(m.color.z,.986,.35),1};
 }
 int main(){
 #ifdef _WIN32
@@ -74,17 +119,17 @@ int main(){
     double yaw=f(),pitch=f(),dist=f(),extent=.01;
     V eye{0,0,dist};
     auto orbit=[&](V x){return rotate(rotate(x,{0,1,0},yaw),{1,0,0},pitch);};
-    vector<Surface> scene(N);
+    vector<Surface> scene(N);bool wardrobe=false;
     for(auto &m:scene){
         unsigned n=get<unsigned>(),q=get<unsigned>(),c=get<unsigned>();
         if(n<3||n>5000000||q%3||q>30000000)return 3;
-        m.rough=f();m.metal=f();
+        m.mat=get<unsigned>();if(m.mat>15)return 3;wardrobe|=m.mat==5;m.rough=f();m.metal=f();
         auto linear=[](unsigned x){return pow((x&255)/255.,2.2);};
         m.color={linear(c>>16),linear(c>>8),linear(c)};
         V pivot=readV(),travel=readV(),axis=readV();double angle=f(),t=f();
         m.v.resize(n);m.idx.resize(q);
         for(auto &w:m.v){
-            w.p=orbit(rotate(readV()-pivot,axis,angle*t)+pivot+travel*t);
+            w.local=readV();w.p=orbit(rotate(w.local-pivot,axis,angle*t)+pivot+travel*t);
             w.n=orbit(rotate(readV(),axis,angle*t));
             extent=max(extent,sqrt(dot(w.p,w.p)));
             if(w.p.z>=dist-.1){fprintf(stderr,"Increase camera distance\n");return 4;}
@@ -93,7 +138,7 @@ int main(){
         for(auto &i:m.idx){i=get<unsigned>();if(i>=n)return 3;}
     }
     lightScale=.485*S/extent;
-    for(auto &m:scene)for(size_t j=0;j<m.idx.size();j+=3){
+    for(auto &m:scene)if(m.mat<5)for(size_t j=0;j<m.idx.size();j+=3){
         auto a=shadow(m.v[m.idx[j]].p),b=shadow(m.v[m.idx[j+1]].p),c=shadow(m.v[m.idx[j+2]].p);
         triangle(a,b,c,S,S,[&](int i,double u,double v,double w){
             shadeMap[i]=max(shadeMap[i],float(u*a.z+v*b.z+w*c.z));
@@ -110,7 +155,13 @@ int main(){
             depth[i]=float(z);u/=z;v/=z;w/=z;
             V p=A.p*u+B.p*v+C.p*w,n=A.n*u+B.n*v+C.n*w;
             if(dot(n,n)<1e-16)n=A.n;
-            pixels[i]=light(p,n.unit(),eye,m,A.ao*u+B.ao*v+C.ao*w,A.shade*u+B.shade*v+C.shade*w);
+            auto sample=light(p,n.unit(),eye,m,A.ao*u+B.ao*v+C.ao*w,A.shade*u+B.shade*v+C.shade*w,A.local*u+B.local*v+C.local*w,wardrobe);
+            if(m.mat==5){
+                auto dst=pixels[i];float f=sample.alpha;
+                float a=f+(1-f)*dst.alpha;
+                auto mix=[&](float top,float bottom){return (top*f+bottom*dst.alpha*(1-f))/a;};
+                pixels[i]={mix(sample.r,dst.r),mix(sample.g,dst.g),mix(sample.b,dst.b),a};
+            }else pixels[i]=sample;
         });
     }
     int count=0;
