@@ -20,6 +20,12 @@ with sync_playwright() as pw:
         p.keyboard.press('ArrowLeft')
         p.keyboard.press('r')
         assert p.get_attribute('#liftHero','aria-pressed')=='false'
+        p.click('#heroChoice')
+        p.wait_for_function("()=>window.auraScenes.wardrobe && document.querySelector('#firstScene').dataset.saqlBuild===window.auraScenes.wardrobe.build")
+        p.click('#liftHero')
+        assert p.get_attribute('#liftHero','aria-pressed')=='true'
+        p.screenshot(path=snap/f'dressing-{width}.png')
+        p.click('#heroChoice')
         p.locator('#studio').scroll_into_view_if_needed()
         p.wait_for_selector('#studio canvas[data-saql-build]')
         p.select_option('#modelRef','rk-03')
@@ -42,6 +48,14 @@ with sync_playwright() as pw:
         p.click('#langToggle')
         assert p.locator('html').get_attribute('lang')=='en'
         assert p.input_value('#modelRef')=='rk-05'
+        p.click('#saveDesign')
+        assert '320' in p.inner_text('#quoteDrawerBody')
+        p.reload()
+        p.click('#floatingQuoteBtn')
+        assert 'FAB-03' in p.inner_text('#quoteDrawerBody')
+        p.click('#quoteDrawerBody [data-remove-quote="rk-05"]')
+        p.click('#closeQuoteDrawerBtn')
+        p.select_option('#modelRef','rk-05')
         p.click('#refDetails')
         p.click('#modalAddQuoteBtn')
         p.click('#modalCloseSecondary')

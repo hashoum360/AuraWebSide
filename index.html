@@ -250,6 +250,7 @@
 #studio select{border-radius:12px;padding:10px;border:1px solid #cec9be;background-color:white;font-weight:500;font-size:16px}
 #studio input{height:26px}
 .finishes,.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#saveDesign{width:100%;padding:10px;border:1px solid #ac9a7d;border-radius:14px;margin-bottom:14px;font-weight:700}
 #studioWa{display:block;background:#193e33;color:white;text-align:center;font-weight:bold;border-radius:14px;padding:14px;margin:14px 0}
 .more button{text-align:end}
 .more,#checkRoom{text-decoration:underline;text-underline-offset:4px}
@@ -260,11 +261,12 @@
 .auraAddress{display:block;background:#ede4d6;color:#214331;text-align:center;padding:3rem 1rem;line-height:2;letter-spacing:.12em;font-size:.8rem}
 .roomPlate{background:#eedfca;aspect-ratio:1.5;align-self:center}
 #nativeHero{isolation:isolate;background:linear-gradient(145deg,#faf7f1,#dbc9b0);overflow:hidden}
-#nativeHero:before{content:"";position:absolute;inset:56% 9% 12%;background:radial-gradient(ellipse,#48382b59,transparent 69%)}
+#nativeHero:before{content:"";position:absolute;inset:59% 10% 17%;transform:rotate(6deg);background:radial-gradient(ellipse,#48382b79,transparent 71%)}
 #nativeHero img,#nativeHero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:pan-y;cursor:grab}
 #nativeHero canvas:focus-visible{outline:3px solid #935029;outline-offset:-4px}
-#liftHero,.auraLabel{position:absolute;inset-inline-start:6%;color:#173c2d;font-size:14px;font-weight:700}
-#liftHero{bottom:6%;background:#fffdf5;border-radius:28px;padding:12px 21px}
+#liftHero,#heroChoice,.auraLabel{position:absolute;inset-inline-start:6%;color:#173c2d;font-size:14px;font-weight:700}
+#heroChoice{inset-inline-start:auto;inset-inline-end:6%;border:1px solid #6c796b}
+#liftHero,#heroChoice{bottom:6%;background:#fffdf5;border-radius:28px;padding:12px 21px}
 .auraLabel{top:7%;left:6%;font:600 12px system-ui;letter-spacing:.16em}
 #studio img{object-fit:contain}
 #studio .stage{background:linear-gradient(140deg,var(--sample,#ece1d1),#faf8f3 53%,#e4d5c2)}
@@ -273,6 +275,26 @@
 #studio select{padding-inline-end:10px}
 @media(max-width:900px){.hero-layout{grid-template-columns:1fr}#nativeHero{grid-row:1;aspect-ratio:auto;min-height:clamp(280px,77vw,455px)}.hero-copy{padding:1.5rem}.roomPlate{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important}}
+#floatingQuoteBtn{min-width:40px;min-height:42px;justify-content:center;padding:.32rem .5rem}
+#floatingQuoteBtn [data-i18n]{display:none}
+#floatingQuoteBtn:before{content:"";border:1.5px solid currentColor;border-radius:2px;width:13px;height:16px;background:linear-gradient(white,white) center 36%/7px 1px no-repeat,linear-gradient(white,white) center 63%/7px 1px no-repeat}
+#quoteCountBadge{background:transparent;padding:.1rem}
+.in-studio .quick-actions{display:none}
+@media(max-width:850px){
+  #siteHeader .header-inner{gap:6px}
+  #siteHeader .header-inner>a{gap:8px}
+  .auraSeal{width:37px;font-size:27px}
+  #siteHeader [data-i18n=brandName]{font-size:17px}
+  #studio .stage{position:sticky;top:78px;z-index:2;box-shadow:0 5px 14px #14261712}
+  #studio canvas,#studio img{height:clamp(208px,34svh,340px)}
+  #studio .orbit{bottom:3%}
+  #studio .orbit button{height:42px;min-width:42px}
+  #studio .options>*{scroll-margin-top:calc(36svh + 88px)}
+  #studio .options{padding-bottom:12px}
+  #studio .finishes{grid-template-columns:1fr}
+}
+@media(max-height:610px){#studio .stage{position:relative;top:auto}}
+@media(max-width:360px){.auraSeal{display:none}}
 </style></head>
 <body class="antialiased selection:bg-aura-orange/20 selection:text-aura-green">
   <div id="scrollProgress" aria-hidden="true"></div>
@@ -301,6 +323,12 @@
       </nav>
 
       <div class="flex items-center gap-2">
+        <button id="floatingQuoteBtn" type="button" aria-label="Quote List"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-aura-green hover:bg-aura-greenDark text-white text-xs font-extrabold shadow-xl border border-white/15 transition-transform hover:scale-105">
+      
+      <span data-i18n="quoteListBtn">قائمة الاستفسار</span>
+      <span id="quoteCountBadge" aria-live="polite" class="px-2 py-0.5 rounded-full bg-aura-orange text-white text-[11px] font-extrabold">0</span>
+    </button>
         <button id="langToggle" type="button" class="px-3 py-1.5 rounded-lg border border-aura-green/20 bg-white text-xs font-bold text-aura-green hover:bg-aura-green hover:text-white transition">
           EN
         </button>
@@ -351,6 +379,7 @@
   <img src="generated/hero.png" data-saql-view="hero" alt="كنبة أورا" fetchpriority="high">
   <canvas id="firstScene" tabindex="0" aria-label="كنبة أورا"></canvas>
   <div class="auraLabel" dir="ltr">AURA　/　AN–01</div>
+  <button id="heroChoice" type="button" aria-pressed="false">الدريسنج</button>
   <button id="liftHero" type="button" aria-pressed="false">ارفع الوسائد</button>
 </div>
     </div>
@@ -409,6 +438,7 @@
       </label>
       <a href="#planner-faq" id="checkRoom"></a>
       <a id="studioWa" target="_blank" rel="noopener noreferrer" data-copy="اطلب تسعير التصميم عبر واتساب|Get a quote on WhatsApp"></a>
+      <button id="saveDesign" data-copy="احفظ التصميم في قائمة الاستفسار|Save design to inquiry list"></button>
       <div class="more"><a href="#materials" data-copy="دليل الخامات|Material library"></a><button id="refDetails" data-copy="تفاصيل الموديل|Model details"></button></div>
     </div>
   </div>
@@ -921,12 +951,7 @@
 
   <!-- Floating Quick Actions (Quote List + Back-to-Top + WhatsApp) -->
   <div class="quick-actions fixed bottom-5 end-5 z-40 flex flex-col items-end gap-2.5">
-    <button id="floatingQuoteBtn" type="button" aria-label="Quote List"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-aura-green hover:bg-aura-greenDark text-white text-xs font-extrabold shadow-xl border border-white/15 transition-transform hover:scale-105">
-      
-      <span data-i18n="quoteListBtn">قائمة الاستفسار</span>
-      <span id="quoteCountBadge" class="px-2 py-0.5 rounded-full bg-aura-orange text-white text-[11px] font-extrabold">0</span>
-    </button>
+    
     <button id="backToTopBtn" type="button" aria-label="Back to top"
             class="opacity-0 pointer-events-none translate-y-3 transition-all duration-300 w-11 h-11 rounded-full bg-aura-green hover:bg-aura-greenDark text-white shadow-lg flex items-center justify-center border border-white/15">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -2715,6 +2740,16 @@
     // =========================================================
     // MULTI-ITEM QUOTE LIST STATE & RENDERING
     // =========================================================
+    // Restore only known IDs and validated configuration codes. Never restore HTML.
+    try {
+      const saved = JSON.parse(localStorage.getItem('aura-inquiries-v1') || '[]');
+      for (const row of saved) {
+        const item = ITEMS.find(i => i.id === row.id);
+        if (!item || quoteItems.some(q => q.id === item.id)) continue;
+        const note = typeof row.note === 'string' && !/[<>&]/.test(row.note) ? row.note.slice(0,160) : '';
+        quoteItems.push({...item,note});
+      }
+    } catch {}
     function toggleQuoteItem(itemId, customNote) {
       const item = ITEMS.find((x) => x.id === itemId);
       if (!item) return;
@@ -2762,6 +2797,9 @@
     }
 
     function updateQuoteUI() {
+      try {
+        localStorage.setItem('aura-inquiries-v1',JSON.stringify(quoteItems.map(({id,note})=>({id,note}))));
+      } catch {}
       const badge = document.getElementById('quoteCountBadge');
       if (badge) badge.textContent = String(quoteItems.length);
 
@@ -2805,7 +2843,7 @@
                   <div class="text-xs sm:text-sm font-extrabold text-aura-green truncate">${t}</div>
                   ${q.note ? `<div class="text-[11px] text-aura-muted mt-0.5">${q.note}</div>` : ''}
                 </div>
-                <button type="button" data-remove-quote="${q.id}" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">✕</button>
+                <button type="button" aria-label="${currentLang === 'ar' ? 'حذف' : 'Remove'} ${t}" data-remove-quote="${q.id}" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">✕</button>
               </div>
             `;
           }).join('');

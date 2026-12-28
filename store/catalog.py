@@ -1,5 +1,5 @@
 """Run after build.py. Extend its manifest with individually compiled scene outputs."""
-import hashlib, json, os, re, shutil, subprocess, tempfile
+import json, os, re, shutil, subprocess, tempfile
 from pathlib import Path
 from native import render, digest
 from audit import audit
@@ -42,7 +42,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check_mesh(scene)
         scene['build'] = digest(encode(scene).encode())[:16]
         report['scenes'][name] = dict(model=key,build=scene['build'],camera=spec,color=color)
-        if name.startswith(('an-','rk-')) or name=='styling':
+        if name.startswith(('an-','rk-')) or name in ('styling','wardrobe'):
             path = out/(name+'.js')
             path.write_text('window.auraScenes['+encode(name)+']='+encode(scene)+';\n')
             sources['generated/'+path.name]=digest(path.read_bytes())
@@ -55,10 +55,6 @@ with tempfile.TemporaryDirectory() as tmp:
 
 for rel in ['catalog.py','catalog-views.json']:
     sources[rel]=digest((root/rel).read_bytes())
-if not (root/'journey.json').exists():
-    (out/'build.json').write_text(json.dumps(report,indent=2))
-    print('Catalog renders:',len(audit()['assets']))
-    raise SystemExit(0)
 for rel in ['index.html','assets/studio.js','assets/styles.css']:
     target=root/rel
     target.parent.mkdir(exist_ok=True)

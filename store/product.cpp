@@ -7,12 +7,14 @@ namespace {
 struct Workshop {
     Scene& scene;
     int serial=0;
+    double swing=0;
+    V hinge{0,0,0};
     V offset{0,0,0};
     double scale=1;
     unsigned hardware=0xc69956;
     unsigned fabric=0xEFEAE1, wood=0xC89F74, accent=0x6D7B68;
     // Metres. Each patch samples the same fillet on shared edges.
-    void piece(std::string finish,V at,V size,double radius,double lift=0,double lean=0){
+    void piece(std::string finish,V at,V size,double radius,double lift=0,double lean=0,double roll=0){
         double h[]={size.x/2,size.y/2,size.z/2};
         double r=std::min({radius,h[0]*.96,h[1]*.96,h[2]*.96});
         bool soft=finish=="fabric"||finish=="accent", brass=finish=="brass";
@@ -28,7 +30,7 @@ struct Workshop {
             int b=(axis+1)%3,c=(axis+2)%3;
             std::string id=finish+"_"+std::to_string(serial++);
             scene.patch(id.c_str(),8,8,rgb,soft?.91:brass?.22:.49,brass?.82:0,
-                offset+at*scale,{0,lift*scale,0},{1,0,0},0,[&](double u,double v){
+                swing?hinge:offset+at*scale,{0,lift*scale,0},swing?V{0,1,0}:V{1,0,0},swing,[&](double u,double v){
                     double p[3],core[3],d[3],length=0;
                     p[axis]=sign*h[axis];p[b]=sign*edge(u,h[b]);p[c]=edge(v,h[c]);
                     for(int i=0;i<3;i++){
@@ -39,9 +41,11 @@ struct Workshop {
                     if(soft){
                         double bulge=1;
                         for(int i:{b,c})bulge*=1-p[i]*p[i]/(h[i]*h[i]);
-                        p[axis]+=sign*.075*r*bulge;
+                        p[axis]+=sign*.116*r*bulge;
                     }
-                    return offset+(at+V{p[0],p[1]*cos(lean)-p[2]*sin(lean),p[1]*sin(lean)+p[2]*cos(lean)})*scale;
+                    double x=p[0]*cos(roll)-p[1]*sin(roll);
+                    double y=p[1]*cos(roll)+p[0]*sin(roll);
+                    return offset+(at+V{x,y*cos(lean)-p[2]*sin(lean),y*sin(lean)+p[2]*cos(lean)})*scale;
                 });
         }
     }
@@ -72,7 +76,7 @@ struct Workshop {
             piece("fabric",{x,.254,z-.16},{span-.016,.408,.202},.087,.31,-.135);
         }
         for(int side:{-1,1})
-            piece("accent",{side*(a-arm-.218),.218,z+.045},{.398,.327,.153},.069,.34,-.26);
+            piece("accent",{side*(a-arm-.223),.245,z+.054},{.374,.353,.181},.087,.34,-.27,-side*.12);
     }
     void table(int style,bool dining){
         double a=(dining?.84:.55)+style*.032, b=dining?.44:.32, y=dining?.29:-.035;
@@ -123,6 +127,35 @@ struct Workshop {
         }
         if(kitchen)piece("ink",{.51,.452,.019},{.625,.023,.4},.009);
     }
+    void dressing(){
+        wood=0x704630;
+        piece("wood",{0,0,-.263},{2.74,2.16,.055},.01);
+        for(int sign:{-1,1})
+            piece("wood",{0,sign*1.063,0},{2.75,.055,.61},.01);
+        for(int i=0;i<4;i++)piece("wood",{.90*i-1.35,0,0},{.044,2.08,.56},.008);
+        for(int bay=-1;bay<=1;bay++){
+            double x=.9*bay;
+            for(double y:{-.52,.55}){
+                piece("wood",{x,y,0},{.86,.042,.47},.007);
+                piece("brass",{x,y-.024,.212},{.84,.011,.023},.004);
+            }
+            for(int k=0;k<3;k++){
+                piece("fabric",{x,.63+k*.127,.014},{.57,.126,.339},.049);
+                piece("wood",{x,-.95+k*.165,.198},{.83,.153,.086},.009);
+                piece("brass",{x,-.95+k*.165,.247},{.21,.017,.024},.006);
+            }
+            for(int k=0;k<4;k++)
+                piece(k%2?"accent":"linen",{x-.287+k*.193,.01,0},{.151,.798,.367},.062);
+            for(int side:{-1,1}){
+                hinge={x+side*.43,0,.312};
+                swing=side*1.37;
+                piece("wood",{x+side*.22,0,.305},{.427,2.044,.049},.008);
+                piece("ink",{x+side*.22,0,.332},{.369,1.98,.012},.005);
+                piece("brass",{x+side*.057,0,.356},{.019,.447,.046},.007);
+            }
+            swing=0;
+        }
+    }
     void accessories(){
         piece("accent",{0,-.465,.339},{3.09,.031,2.45},.014);
         piece("wood",{.412,-.093,1.039},{.95,.055,.5},.023);
@@ -171,7 +204,8 @@ void product(Scene& scene){
         w.make("mb-01",{0,-.006,0},.58);
         w.make("sh-03",{-.974,-.021,0},.51);
         w.make("sb-01",{1.078,-.03,.138},.468);
-    }else if(id=="styling")w.accessories();
+    }else if(id=="wardrobe")w.dressing();
+    else if(id=="styling")w.accessories();
     else if(id.rfind("sample-",0)==0){
         unsigned rgb=strtoul(getenv("AURA_RGB")?getenv("AURA_RGB"):"0",nullptr,16);
         w.hardware=w.fabric=w.wood=w.accent=rgb;

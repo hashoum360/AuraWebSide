@@ -4,24 +4,33 @@ const $=id=>document.getElementById(id);
 const tr=(ar,en)=>currentLang==='ar'?ar:en;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const hero=$('firstScene'), poster=$('nativeHero').querySelector('img'), button=$('liftHero');
+let wardrobe=false;
+const swap=$('heroChoice');
 let first,angle=-.32,progress=0,target=0,frame,tracking,heroVisible=true;
 function label(){
   button.textContent=target?tr('أعد الوسائد','Replace cushions'):tr('ارفع الوسائد','Lift cushions');
+  if(wardrobe)button.textContent=target?tr('اقفل الأبواب','Close doors'):tr('افتح الأبواب','Open doors');
+  swap.textContent=wardrobe?tr('الكنبة','Sofa'):tr('الدريسنج','Wardrobe');
+  swap.setAttribute('aria-pressed',String(wardrobe));
+  $('nativeHero').querySelector('.auraLabel').textContent=wardrobe?'AURA　/　DRESSING':'AURA　/　AN–01';
   button.setAttribute('aria-pressed',String(!!target));
   hero.setAttribute('aria-label',tr('كنبة أورا. الأسهم للتدوير، مسافة للوسائد، R لإعادة الضبط','Aura sofa. Arrows rotate, Space lifts cushions, R resets'));
+  if(wardrobe)hero.setAttribute('aria-label',tr('خزانة أورا. الأسهم للتدوير ومسافة لفتح الأبواب','Wardrobe. Arrows rotate and Space toggles doors'));
+  poster.alt=hero.getAttribute('aria-label');
   $('visualNotice').textContent=tr('المجسمات توضيحية. راجع المقاسات وتشطيبات الموديل مع المعرض قبل الطلب.','Illustrative models. Confirm dimensions and finishes with the showroom before ordering.');
 }
 function paint(){
   if(!first||!heroVisible)return;
   const aspect=hero.clientWidth/hero.clientHeight;
-  first.draw({yaw:angle,pitch:.245,distance:Math.max(3.25,4.32/aspect),progress});
+  first.draw({yaw:angle,pitch:wardrobe ? .09 : .245,distance:wardrobe?Math.max(4.47,4.9/aspect):Math.max(3.25,4.32/aspect),progress});
   poster.hidden=true;
 }
 function staticHero(){
   first=null;
   hero.hidden=true;poster.hidden=false;
-  poster.src=target?'generated/an-01-open.png':'generated/hero.png';
-  poster.dataset.saqlView=target?'an-01-open':'hero';
+  const name=wardrobe?(target?'wardrobe-open':'wardrobe'):(target?'an-01-open':'hero');
+  poster.dataset.saqlView=name;
+  poster.src='generated/'+name+'.png';
 }
 function move(next){
   cancelAnimationFrame(frame);
@@ -62,12 +71,34 @@ const finish=k=>selectedPalette[k]||MATERIALS_DATA[k][0];
 let manual=false,yaw=-.32,view,visible=false,failed=false,geometry='',drag;
 const cache=window.auraScenes={'an-01':window.SAQL_SCENE};
 const pending=new Map();
+function switchHero(){
+  first?.dispose();
+  first=null;hero.hidden=false;
+  try{
+    first=window.saql(hero,cache[wardrobe?'wardrobe':'an-01']);
+    paint();
+  }catch{staticHero();}
+}
+swap.onclick=()=>{
+  wardrobe=!wardrobe;
+  cancelAnimationFrame(frame);
+  angle=wardrobe?-.18:-.32;
+  progress=target=0;
+  label();
+  if(wardrobe&&!cache.wardrobe){
+    first?.dispose();staticHero();request('wardrobe');
+  }else switchHero();
+};
 function request(id){
   if(cache[id]||pending.has(id))return;
   const script=document.createElement('script');
   script.src='generated/'+id+'.js';
   pending.set(id,script);
-  script.onload=()=>{pending.delete(id);draw();};
+  script.onload=()=>{
+    pending.delete(id);
+    if(id==='wardrobe'){if(wardrobe)switchHero();}
+    else draw();
+  };
   script.onerror=()=>{
     pending.delete(id);
     if(id===item().id||(id==='styling'&&$('roomPick').checked))fallback();
@@ -127,6 +158,10 @@ function update(){
   $('studioFit').textContent=$('checkRoom').textContent.replace(' ↗','');
   const message=[tr('ممكن تسعير تصميم مستوحى من ','Please quote a design inspired by ')+ref.code,dims,
     ...groups.map(k=>finish(k)['name_'+currentLang]+' '+finish(k).code)].join('\n');
+  $('saveDesign').onclick=()=>{
+    toggleQuoteItem(ref.id,[dims,...groups.map(k=>finish(k).code)].join(' · '));
+    openQuoteDrawer();
+  };
   $('studioWa').href='https://wa.me/201118388380?text='+encodeURIComponent(message);
   if(failed){photo.src=ref.img; photo.alt=ref['title_'+currentLang];}
   draw();
@@ -184,6 +219,9 @@ new MutationObserver(refresh).observe(document.documentElement,{attributes:true,
 new MutationObserver(refresh).observe($('selectedPaletteSummary'),{childList:true});
 refresh();
 window.addEventListener('resize',draw);
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  document.body.classList.toggle('in-studio',entry.isIntersecting);
+}).observe(root);
 let queued=false;
 window.addEventListener('scroll',()=>{
   if(queued||manual||!visible||failed||matchMedia('(prefers-reduced-motion: reduce)').matches)return;

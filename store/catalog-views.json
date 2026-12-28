@@ -756,5 +756,25 @@
     "yaw": -0.28,
     "pitch": 0.18,
     "distance": 2.44
+  },
+  "wardrobe": {
+    "size": [
+      900,
+      690
+    ],
+    "yaw": -0.18,
+    "pitch": 0.09,
+    "distance": 4.47
+  },
+  "wardrobe-open": {
+    "size": [
+      900,
+      690
+    ],
+    "yaw": -0.18,
+    "pitch": 0.09,
+    "distance": 4.47,
+    "scene": "wardrobe",
+    "progress": 1
   }
 }
