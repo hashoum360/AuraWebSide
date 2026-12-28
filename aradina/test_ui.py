@@ -19,6 +19,10 @@ with sync_playwright() as pw:
         if w==1440:
             p.screenshot(path='../previews/Aradina-full.png',full_page=True)
         assert p.evaluate("document.body.scrollWidth<=innerWidth")
+        assert p.is_hidden('#produceWarning')
+        p.click('#order [type=submit]')
+        assert p.is_visible('#produceWarning')
+        p.evaluate("scrollTo({top:0,behavior:'instant'})")
         p.focus('#product')
         p.keyboard.press('ArrowLeft')
         p.keyboard.press('Space')
@@ -38,8 +42,11 @@ with sync_playwright() as pw:
             p.click('[data-add='+i+']')
             p.click('[data-kg="500"]')
             p.click('#add [type=submit]')
+        assert p.is_hidden('#produceWarning')
         p.reload()
         assert p.inner_text('#count')=='2'
+        p.locator('#lines input').first.fill('725')
+        assert '1,225' in p.inner_text('#requestTotal')
         p.locator('.remove').first.click()
         assert p.inner_text('#count')=='1'
         for f,v in [('company','Demo'),('mail','buyer@example.org'),('country','Italy'),('port','Genoa')]:

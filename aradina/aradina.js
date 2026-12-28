@@ -20,7 +20,7 @@ function redraw(){
  $('requestTotal').textContent=kilos(total());
  $('lines').replaceChildren();
  $('empty').hidden=!!basket.length;
- $('produceWarning').hidden=!!basket.length;
+ $('produceWarning').hidden=true;
  for(const [idx,i] of basket.entries()){
     const row=document.createElement('div');
     row.className='line';
@@ -56,6 +56,9 @@ function requestText(){
  tr('برجاء تأكيد التوافر والسعر وشروط الشحن.','Please confirm availability, pricing and shipment terms.')].filter(Boolean).join('\n');
 }
 $('order').addEventListener('input',()=>{$('result').hidden=true;});
+$('order').querySelector('[type=submit]').onclick=e=>{
+ if(!basket.length){e.preventDefault();$('produceWarning').hidden=false;$('empty').focus();}
+};
 $('order').onsubmit=e=>{
  e.preventDefault();
  if(!basket.length){$('produceWarning').hidden=false;$('empty').focus();return;}
