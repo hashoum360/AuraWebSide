@@ -74,14 +74,14 @@ struct Garden {
     void broccoli(){
         s.patch("stalk",32,14,0xa6c95b,.72,0,{},{},{0,1,0},0,
           [](double u,double v){
-            double t=u*tau, r=.205+.06*v*v+.013*cos(t*8);
+            double t=u*tau, r=.182+.093*v*v+.013*cos(t*8);
             return V{r*sin(t),-1.10+.95*v,r*cos(t)};
           });
         s.patch("base",24,2,0xd4e7a1,.72,0,{},{},{0,1,0},0,
-          [](double u,double v){double t=u*tau,r=(.205+.013*cos(t*8))*(.001+.999*v);
+          [](double u,double v){double t=u*tau,r=(.182+.013*cos(t*8))*(.001+.999*v);
             return V{r*sin(t),-1.10,r*cos(t)};});
         for(int i=0;i<17;i++){
-            double a=i*2.39996,r=.808*sqrt(i/16.);
+            double a=i*2.39996,r=.851*sqrt(i/16.);
             V center={r*cos(a),.69-.565*r*r,r*sin(a)};
             V root={.067*cos(a),-.194-.29*r,.067*sin(a)};
             V slide={.297*r*cos(a),.315-.37*r,.297*r*sin(a)};
@@ -99,8 +99,9 @@ struct Garden {
                 s.patch(id("floret").c_str(),24,16,colors[(j+2*i)%5],.9,0,{},slide,{0,1,0},0,
                   [=](double u,double v){
                     double t=tau*u,p=(v-.5)*(pi-.016);
-                    double bump=.011*sin(t*9+2*j+sin(p*4))*cos(p*11)+.008*cos(13*t+p*16);
-                    double f=.153+.022*cos(i*j*1.67)+bump*cos(p);
+                    double bump=.024*sin(t*9+2*j+sin(p*4))*cos(p*11)+.015*cos(13*t+p*16);
+                    bump+=.016*sin(5*t+2.45*i)*cos(7*p-1.1*j);
+                    double f=.146+.024*sin(i*1.87+j*4.33)+bump*cos(p);
                     return head+V{f*sin(t)*cos(p),f*sin(p)*1.14,f*cos(t)*cos(p)};
                 });
             }

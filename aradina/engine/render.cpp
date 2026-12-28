@@ -55,6 +55,12 @@ Pixel light(V p,V n,V eye,const Surface &m,double ao,double tint){
     double soft=.425+.115*n.y+.14*n.z+.075*n.x;
     double wrap=.22*m.rough*(1-m.metal);
     double diff=(soft+wrap+.76*sat(k*.75+.25)*(.38+.62*vis))*(.61+.39*ao)*tint;
+    if(m.rough>.88){
+        auto bead=[](double q){return q-floor(q)-.5;};
+        double x=bead(p.x*66+sin(p.y*24)),y=bead(p.y*66+sin(p.z*51)),z=bead(p.z*66);
+        diff*=.48+1.15*exp(-9*(x*x+y*y+z*z))+.15*sin(p.y*625+p.x*485);
+    }
+    if(m.rough<.38)diff*=.93+.038*cos(p.x*256+p.y*451)+.038*sin(p.z*469+p.y*242);
     double gloss=pow(sat(dot(r,key)),4+112*pow(1-m.rough,2));
     double edge=pow(sat(dot(r,V{.8,.46,-.39}.unit())),3+46*pow(1-m.rough,2));
     double spec=(.26+.15*r.y+(5*gloss*vis+2.25*edge)*(1-.78*m.rough))*(.4+.6*ao);

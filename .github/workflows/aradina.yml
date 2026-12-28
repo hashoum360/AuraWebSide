@@ -25,22 +25,15 @@ jobs:
         run: |
           python3 -m pip install -q playwright
           python3 -m playwright install chromium
-          python3 - <<'PY'
-          from pathlib import Path
-          from playwright.sync_api import sync_playwright
-          import base64
-          with sync_playwright() as pw:
-              b=pw.chromium.launch()
-              p=b.new_page(viewport={'width':500,'height':480})
-              p.goto(Path('generated').resolve().as_uri()+'/')
-              for name in ['hero','broccoli']:
-                  p.set_content('<body style="margin:0;background:#fbf8ed"><img style="width:100%;height:100%;object-fit:contain" src="'+Path('generated/'+name+'.png').resolve().as_uri()+'">')
-                  p.locator('img').evaluate('i=>i.decode()')
-                  print('FRAME',name,base64.b64encode(p.screenshot(type='jpeg',quality=83)).decode('ascii'))
-              b.close()
-          PY
+          python3 test_ui.py
+          python3 verify.py
+      - name: Collect independent web root
+        run: |
+          mkdir -p ../web/engine
+          cp -r index.html styles.css aradina.js generated LICENSE-SAQL ../web
+          cp engine/viewer.js ../web/engine/
       - uses: actions/upload-artifact@v4
         with:
-          name: Aradina-3D
-          path: aradina/generated/
-          retention-days: 14
+          name: Aradina
+          path: web/
+          retention-days: 30
