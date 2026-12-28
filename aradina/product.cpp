@@ -68,7 +68,7 @@ struct Garden {
         s.patch("stem",16,12,0x467628,.77,0,{},{.11,.265,0},{0,1,0},0,
           [](double u,double v){
             double r=.048-.023*v;
-            return tilt({r*sin(tau*u)-.12*v*v,.741+.314*v,r*cos(tau*u)+v*.043});
+            return tilt({r*sin(tau*u)-.12*v*v,.741+.279*v,r*cos(tau*u)+v*.043});
           });
     }
     // One continuous main stalk, with independent stalk / floret groups.
@@ -93,14 +93,20 @@ struct Garden {
                     double w=.085+.084*v*v;
                     return root+branch*v+X*(w*sin(tau*u))+Z*(w*cos(tau*u))+V{0,-.109*sin(pi*v),0};
                 });
+            // Close the cut stem exposed when the florets separate.
+            s.patch(id("cut").c_str(),15,2,0xb9d882,.81,0,{},slide,{0,1,0},0,
+                [=](double u,double v){
+                    double w=.085*(.0001+.9999*v);
+                    return root+X*(w*sin(tau*u))+Z*(w*cos(tau*u));
+                });
             for(int j=0;j<7;j++){
                 double b=tau*(j-1)/6+a,dx=j?.169*cos(b):0,dz=j?.169*sin(b):0;
                 V head=center+V{dx,(j?0.:.085)-.67*(dx*center.x+dz*center.z),dz};
                 const unsigned colors[]={0x35702f,0x3e7f31,0x51892f,0x2e672c,0x427d29};
-                s.patch(id("floret").c_str(),24,16,colors[(j+2*i)%5],.9,0,{},slide,{0,1,0},0,
+                s.patch(id("floret").c_str(),16,12,colors[(j+2*i)%5],.9,0,{},slide,{0,1,0},0,
                   [=](double u,double v){
                     double t=tau*u,p=(v-.5)*(pi-.016);
-                    double bump=.012*sin(t*7+2*j+sin(p*4))*cos(p*8)+.007*cos(9*t+p*11);
+                    double bump=.012*sin(t*6+2*j+sin(p*4))*cos(p*7)+.007*cos(6*t+p*9);
                     bump+=.013*sin(5*t+2.45*i)*cos(7*p-1.1*j);
                     double f=.153+.024*sin(i*1.87+j*4.33)+bump*cos(p);
                     return head+V{f*sin(t)*cos(p),f*sin(p)*1.14,f*cos(t)*cos(p)};

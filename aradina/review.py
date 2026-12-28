@@ -20,11 +20,11 @@ def check_scene(browser, file, name):
             page.wait_for_function("()=>window.ARADINA_GREENS && scene.dataset.saqlBuild===ARADINA_GREENS.build")
         page.evaluate("reset()")
         for pose,amount,angle in [('neutral',0,0),('start',0,0),('half',.5,0),('open',1,0),('side',1,1.57)]:
-            page.evaluate("""([t,r,grey])=>{
+            page.evaluate("""([t,r,grey,current])=>{
               const model=greens()?ARADINA_GREENS:SAQL_SCENE;
               const colors=grey?Object.fromEntries(model.parts.map(p=>[p.id,0x999999])):{};
-              view.draw({yaw:yaw+r,pitch:greens() ? .37:.22,distance:greens()?4.12:3.58,progress:t,colors});
-            }""",[amount,angle,pose=='neutral'])
+              view.draw({yaw:yaw+r,pitch:greens() ? .37:.22,distance:greens()?4.12:3.58+(current ? .33*t:0),progress:t,colors});
+            }""",[amount,angle,pose=='neutral',name=='after'])
             page.locator('#product').screenshot(path=str(out/f'{name}-{key}-{pose}.png'))
         deltas=page.evaluate("""async()=>{
            const seq=[];
@@ -58,6 +58,7 @@ def interaction(browser):
     p.mouse.move(1,1)
     p.wait_for_function("()=>tiltX===0&&tiltY===0&&pointer===null")
     assert p.evaluate('Math.abs(yaw+.16)>.3')
+    assert p.evaluate('scene.width===Math.round(scene.clientWidth*devicePixelRatio)')
     p.evaluate("""()=>{reset();document.querySelector('#reveal').click()}""")
     p.wait_for_function("()=>progress>0&&progress<1")
     p.evaluate("document.querySelector('#reveal').click()")

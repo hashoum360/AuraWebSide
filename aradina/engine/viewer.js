@@ -77,16 +77,22 @@ window.saql = function(canvas, scene=window.SAQL_SCENE) {
     return {p,vao,vb,ib};
   });
   let draws=0;
-  function draw({yaw=0,pitch=0,distance=4,progress=0,lightX=0,lightY=0,parts={},colors={}}={}){
-    const dpr=Math.min(2,window.devicePixelRatio||1);
+  function draw({yaw=0,pitch=0,distance=4,progress=0,moving=false,lightX=0,lightY=0,parts={},colors={}}={}){
+    const fullDpr=Math.min(2,window.devicePixelRatio||1);
+    // Bound the transient pixel cost. Always settle on full device detail.
+    const dpr=moving ? Math.min(fullDpr,410/Math.max(1,canvas.clientWidth)) : fullDpr;
     const w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     gl.viewport(0,0,w,h);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+    gl.cullFace(gl.BACK);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(u.aspect,w/h);gl.uniform1f(u.distanceZ,distance);
     gl.uniform1f(u.yaw,yaw);gl.uniform1f(u.pitch,pitch);
     gl.uniform1f(u.lightX,lightX);gl.uniform1f(u.lightY,lightY);gl.uniform1f(u.lift,progress);
     for(const {p,vao} of meshes){
+      // Closed outward-wound patches never need their far side shaded.
+      if(p.id==='berry'||p.id.startsWith('floret_')||p.id.startsWith('seed_'))gl.enable(gl.CULL_FACE);
+      else gl.disable(gl.CULL_FACE);
       gl.bindVertexArray(vao);
       for(const k of ["axis","pivot","travel"]) gl.uniform3fv(u[k],p[k]);
       for(const k of ["angle","rough","metal"]) gl.uniform1f(u[k],p[k]);

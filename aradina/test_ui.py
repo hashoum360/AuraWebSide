@@ -27,6 +27,7 @@ with sync_playwright() as pw:
         p.keyboard.press('ArrowLeft')
         p.keyboard.press('Space')
         assert p.get_attribute('#reveal','aria-pressed')=='true'
+        snap('crown')
         p.click('[data-pick=broccoli]')
         p.wait_for_function("()=>window.ARADINA_GREENS && document.querySelector('canvas').dataset.saqlBuild===ARADINA_GREENS.build")
         p.click('#language')

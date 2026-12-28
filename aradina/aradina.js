@@ -129,7 +129,8 @@ function draw(){
  if(!view||!visible)return;
  try{
    view.draw({yaw:yaw+.082*tiltX,pitch:(greens() ? .37:.22)+.064*tiltY,
-     distance:greens()?4.12:3.58,progress,lightX:tiltX,lightY:tiltY});
+     distance:greens()?4.12:3.58+.33*progress,progress,
+     moving:(progress>0&&progress<1)||!!hoverFrame||pointer!==null,lightX:tiltX,lightY:tiltY});
    poster.hidden=true;
  }catch{view.dispose();view=null;disabled=true;fallback();}
 }
@@ -185,7 +186,7 @@ scene.onpointermove=e=>{
  }
 };
 scene.onlostpointercapture=scene.onpointercancel=e=>{
- if(pointer===e.pointerId){pointer=null;startX=null;track(0,0);}
+ if(pointer===e.pointerId){pointer=null;startX=null;track(0,0);if(reduce.matches)draw();}
 };
 scene.onpointerleave=()=>track(0,0);
 reduce.addEventListener('change',()=>{stopTilt();cancelAnimationFrame(frame);progress=target;draw();});
