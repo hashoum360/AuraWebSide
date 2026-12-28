@@ -69,18 +69,31 @@ void main(){
   vec3 n=normalize(gl_FrontFacing?N:-N),v=normalize(V),r=reflect(-v,n);
   vec3 albedo=pow(base,vec3(2.2)),p=localPoint;
   float nv=clamp(dot(n,v),0.,1.);
+  if(material>=6){
+    bool baseboard=material==6;
+    float z=p.z+(material==8?.35:0.);
+    float dx=abs(p.x)-(baseboard?1.32:1.025);
+    float dz=abs(z)-(baseboard?.276:.37);
+    float d=length(max(vec2(dx,dz),0.));
+    if(material==8)d=min(d,length(max(vec2(abs(p.x+.69)-.35,abs(p.z-.43)-.36),0.)));
+    float foot=length(vec2(abs(p.x)-1.078,abs(z)-.354));
+    float a=baseboard?.58*bell(d*27.)+.3*bell(d*5.):.4*bell(d*5.9)+.39*bell(foot*16.);
+    frag=vec4(vec3(.135,.074,.041)*a,a);
+    return;
+  }
   if(material==4){frag=vec4(1.,.865,.595,1.);return;}
   if(material==5){
     float b=r.x+.27*r.y;
-    float sheen=.06+.21*bell((b-.38)/.17)+.17*bell((b+.21)/.035);
+    float sheen=.008+.39*bell((b+.32)/.105)+.17*bell((b+.09)/.024)+.19*bell((b-.35)/.13);
     float sky=clamp(.42+.58*r.y,0.,1.);
-    vec3 reflected=vec3(.041,.032,.029)+sheen*sky*vec3(1.,.89,.83);
-    frag=vec4(pow(reflected,vec3(.4545)),.40+.55*pow(1.-nv,4.));return;
+    vec3 reflected=vec3(.012,.009,.007)+sheen*sky*vec3(1.,.89,.83);
+    frag=vec4(pow(reflected,vec3(.4545)),.46+.48*pow(1.-nv,4.));return;
   }
   if(material==1){
     float u=p.x+p.z*.74, y=p.y;
+    if(!cabinet && abs(p.y+.287)<.038){u=p.y*2.; y=p.x;}
     float ring=184.*u+2.3*sin(18.*u+2.*y)+.54*sin(34.*u-4.*y)+sin(6.*y+27.*u);
-    albedo*=.9+.11*sin(ring)+.047*sin(ring*2.64)+.08*sin(u*47.+y*1.6);
+    albedo*=.9+.061*sin(ring)+.023*sin(ring*2.64)+.037*sin(u*47.+y*1.6);
   }
   if(material==2||material==3){
     float weave=sin(641.*p.x+421.*p.z)*sin(699.*p.y-477.*p.z);
@@ -100,8 +113,8 @@ void main(){
     float panel=exp(-abs(x-.423)*14.);
     float fall=exp(-abs(.642-p.y)*5.)+exp(-abs(.936-p.y)*13.);
     if(abs(p.x)<.44)fall+=exp(-abs(.256-p.y)*9.)+exp(-abs(-.124-p.y)*9.);
-    warm=(1.03*panel+.9*fall+.37)*clamp((p.y+1.)*2.95,0.,1.);
-    diff*=.48+.28*lit;
+    warm=(1.52*panel+.67*fall+.26)*clamp((p.y+1.)*2.95,0.,1.);
+    diff*=.34+.23*lit;
     spec*=.58;
   }
   vec3 F=mix(vec3(.036),albedo,metal);
@@ -127,7 +140,7 @@ void main(){
     for(let i=0;i<2;i++){
       gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12);
     }
-    const material=({wood:1,fabric:2,accent:2,coat:3,strip:4,glass:5})[p.id.split('_')[0]]||0;
+    const material=({wood:1,fabric:2,accent:2,coat:3,strip:4,glass:5,plinth:6,floor:7,chaise:8})[p.id.split('_')[0]]||0;
     return {p,vao,vb,ib,material};
   });
   const isCabinet=meshes.some(m=>m.material===5);
@@ -158,6 +171,7 @@ void main(){
       gl.viewport(0,0,shadow?1536:w,shadow?1536:h);
       if(shadow)gl.clear(gl.DEPTH_BUFFER_BIT);
       for(const {p,vao,material} of meshes){
+      if(material>=6&&shadow)continue;
       if(material===5){
         if(shadow)continue;
         gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
